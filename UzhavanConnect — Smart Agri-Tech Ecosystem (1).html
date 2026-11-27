@@ -1,0 +1,2032 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UzhavanConnect — Smart Agri-Tech Ecosystem</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#14532d',
+            emeraldbrand: '#15803d',
+            amberharvest: '#d97706',
+            offwhite: '#f8faf9'
+          },
+          fontFamily: {
+            sans: ['Inter', 'Noto Sans Tamil', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8faf9;
+      color: #0f172a;
+      font-family: 'Inter', 'Noto Sans Tamil', sans-serif;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.65); }
+      70% { transform: scale(1); box-shadow: 0 0 0 14px rgba(217, 119, 6, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(217, 119, 6, 0); }
+    }
+    .pulse-mic {
+      animation: pulseRing 2.2s infinite;
+    }
+    @keyframes sirenFlash {
+      0%, 100% { box-shadow: inset 0 0 28px rgba(220, 38, 38, 0.85); border-color: #ef4444; }
+      50% { box-shadow: inset 0 0 28px rgba(217, 119, 6, 0.85); border-color: #fbbf24; }
+    }
+    .siren-active {
+      animation: sirenFlash 0.75s infinite;
+    }
+    @keyframes cctvPan {
+      0% { transform: scale(1.05) translate(0px, 0px); }
+      50% { transform: scale(1.1) translate(-6px, -4px); }
+      100% { transform: scale(1.05) translate(0px, 0px); }
+    }
+    .live-cctv-motion {
+      animation: cctvPan 12s ease-in-out infinite;
+    }
+    .night-vision-filter {
+      filter: grayscale(100%) contrast(140%) brightness(82%) sepia(100%) hue-rotate(74deg) saturate(350%);
+    }
+    .cctv-scanlines {
+      background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 25, 0, 0.35) 50%),
+                  linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.03), rgba(0, 0, 255, 0.03));
+      background-size: 100% 4px, 6px 100%;
+    }
+    @keyframes waveBar {
+      0%, 100% { height: 8px; }
+      50% { height: 26px; }
+    }
+    .wave-bar {
+      animation: waveBar 0.7s ease-in-out infinite;
+    }
+    .wave-bar:nth-child(2) { animation-delay: 0.15s; }
+    .wave-bar:nth-child(3) { animation-delay: 0.3s; }
+    .wave-bar:nth-child(4) { animation-delay: 0.45s; }
+    .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- TOP STICKY NAVIGATION HEADER                              -->
+  <!-- ========================================================= -->
+  <header class="sticky top-0 z-40 bg-[#14532d] text-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <!-- Brand Identity -->
+      <button type="button" onclick="navigateTo('marketplace')" class="flex items-center gap-3 text-left focus:outline-none">
+        <div class="w-10 h-10 rounded-xl bg-[#15803d] border border-emerald-400/40 flex items-center justify-center shadow-inner relative">
+          <!-- Sprout SVG -->
+          <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20V10m0 0c0-4.418 3.582-8 8-8 0 4.418-3.582 8-8 8zm0 0c0-3.314-2.686-6-6-6 0 3.314 2.686 6 6 6z" />
+          </svg>
+          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#d97706] flex items-center justify-center text-[9px] font-bold">AI</span>
+        </div>
+        <div>
+          <span class="font-extrabold text-lg sm:text-xl tracking-tight block leading-none">UzhavanConnect</span>
+          <span class="text-[11px] text-emerald-200 font-medium" data-i18n="tagline">Smart Agri-Tech Ecosystem</span>
+        </div>
+      </button>
+
+      <!-- Right Actions: Role Login Buttons / Active Session Pill + Language + Basket -->
+      <div class="flex items-center gap-2 order-2 sm:order-3">
+        <!-- Quick Role Login Pills (Shown when Guest) -->
+        <div id="guest-role-buttons" class="flex items-center gap-1.5">
+          <button type="button" onclick="openLoginModal('buyer')" class="bg-sky-700 hover:bg-sky-600 border border-sky-400/40 text-white px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+            <span class="hidden sm:inline" data-i18n="navBuyerLogin">Buyer Login</span>
+            <span class="sm:hidden">Buyer</span>
+          </button>
+          <button type="button" onclick="openLoginModal('farmer')" class="bg-[#15803d] hover:bg-emerald-600 border border-emerald-400/40 text-white px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/></svg>
+            <span class="hidden sm:inline" data-i18n="navFarmerLogin">Farmer Login</span>
+            <span class="sm:hidden">Farmer</span>
+          </button>
+          <button type="button" onclick="openLoginModal('admin')" class="bg-[#d97706] hover:bg-amber-600 border border-amber-300/40 text-white px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span class="hidden sm:inline" data-i18n="navAdminLogin">Admin Login</span>
+            <span class="sm:hidden">Admin</span>
+          </button>
+        </div>
+
+        <!-- Active Session Pill (Shown when Logged In as Buyer/Farmer/Admin) -->
+        <button type="button" id="active-session-pill" onclick="openProfileModal()" class="hidden bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/50 text-white px-3 py-1.5 rounded-xl text-xs font-semibold items-center gap-2 transition shadow-sm">
+          <span id="session-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+          <span id="session-pill-text">Farmer • Murugan K.</span>
+          <span class="text-[10px] bg-white/15 px-1.5 py-0.5 rounded-md">Account</span>
+        </button>
+
+        <!-- Language Switcher -->
+        <div class="bg-[#0e3a20] p-1 rounded-xl flex items-center border border-emerald-700/60">
+          <button type="button" id="btn-lang-en" onclick="setLanguage('en')" class="px-2 py-1 rounded-lg text-xs font-semibold transition bg-[#15803d] text-white">
+            EN
+          </button>
+          <button type="button" id="btn-lang-ta" onclick="setLanguage('ta')" class="px-2 py-1 rounded-lg text-xs font-semibold transition text-emerald-200 hover:text-white">
+            தமிழ்
+          </button>
+        </div>
+
+        <!-- Consumer Basket Button -->
+        <button type="button" onclick="toggleBasketDrawer(true)" class="relative bg-[#d97706] hover:bg-amber-600 text-white px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center gap-1.5 shadow transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <span class="hidden md:inline" data-i18n="cartBtn">Basket</span>
+          <span id="basket-count-badge" class="bg-[#14532d] text-white text-xs font-bold px-2 py-0.5 rounded-full">2</span>
+        </button>
+      </div>
+
+      <!-- Main Portal Navigation Tabs -->
+      <nav class="w-full sm:w-auto order-3 sm:order-2 flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
+        <button type="button" id="nav-tab-marketplace" onclick="navigateTo('marketplace')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap bg-[#15803d] text-white transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h18v4H3V3zm2 4v14h14V7M9 14h6"/></svg>
+          <span data-i18n="navMarket">Direct Marketplace</span>
+        </button>
+        <button type="button" id="nav-tab-farmer" onclick="navigateTo('farmer')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-emerald-100 hover:bg-emerald-800/70 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+          <span data-i18n="navFarmer">Farmer Portal & IoT</span>
+        </button>
+        <button type="button" id="nav-tab-admin" onclick="navigateTo('admin')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-emerald-100 hover:bg-emerald-800/70 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+          <span data-i18n="navAdmin">Smart Agri-Card (Admin)</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- GLOBAL NOTIFICATION TOAST -->
+  <div id="global-toast" class="fixed top-20 right-5 z-50 hidden max-w-sm bg-[#14532d] text-white border-2 border-[#d97706] rounded-2xl p-4 shadow-2xl items-start gap-3">
+    <div class="w-8 h-8 rounded-xl bg-[#15803d] flex items-center justify-center shrink-0 mt-0.5">
+      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+    </div>
+    <div class="flex-1 text-xs space-y-1">
+      <div id="toast-title" class="font-extrabold text-amber-300">Notification</div>
+      <div id="toast-body" class="text-emerald-100 leading-relaxed"></div>
+    </div>
+    <button type="button" onclick="hideToast()" class="text-emerald-200 hover:text-white p-1">✕</button>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MAIN APPLICATION CONTAINER                                -->
+  <!-- ========================================================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-8">
+
+    <!-- ======================================================= -->
+    <!-- VIEW 1: DIRECT FARM-TO-CONSUMER MARKETPLACE             -->
+    <!-- ======================================================= -->
+    <section id="view-marketplace" class="space-y-6">
+      <!-- Hero Banner -->
+      <div class="rounded-2xl bg-[#14532d] text-white shadow-lg relative overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        <div class="lg:col-span-7 p-6 sm:p-8 flex flex-col justify-center space-y-3.5 relative z-10">
+          <span class="inline-flex items-center gap-1.5 bg-amber-500/20 border border-amber-300/40 text-amber-200 text-xs font-semibold px-3 py-1 rounded-full w-fit">
+            <span>●</span> <span data-i18n="heroBadge">100% Farmer Direct Settlement • Zero Middlemen</span>
+          </span>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight" data-i18n="heroTitle">
+            Direct Farm-to-Table: Fair Prices Fixed by Farmers, Fresh to Your Home.
+          </h1>
+          <p class="text-sm sm:text-base text-emerald-100" data-i18n="heroSub">
+            Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or as an Admin to settle offline Smart Agri-Cards.
+          </p>
+          <div class="pt-2 flex flex-wrap gap-2.5">
+            <button type="button" onclick="openLoginModal('buyer')" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+              <span data-i18n="heroBuyerBtn">Buyer Login (Shop & Track)</span>
+            </button>
+            <button type="button" onclick="openLoginModal('farmer')" class="bg-[#15803d] hover:bg-emerald-600 border border-emerald-400/40 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+              <span data-i18n="heroFarmerBtn">Farmer Login (Fix Prices & CCTV)</span>
+            </button>
+            <button type="button" onclick="openLoginModal('admin')" class="bg-[#d97706] hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+              <span data-i18n="heroAdminBtn">Admin Login (Smart Agri-Card)</span>
+            </button>
+          </div>
+        </div>
+        <div class="lg:col-span-5 relative min-h-[220px] lg:min-h-full bg-emerald-950">
+          <img
+            src="https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=900&q=80"
+            onerror="this.onerror=null;this.src='https://placehold.co/900x600/14532d/FFFFFF?text=Fresh+Tamil+Nadu+Harvest';"
+            alt="Fresh organic vegetables harvested directly from farm"
+            class="w-full h-full object-cover"
+          />
+          <div class="absolute inset-0 bg-gradient-to-t lg:bg-gradient-to-r from-[#14532d] via-[#14532d]/30 to-transparent"></div>
+          <div class="absolute bottom-4 right-4 bg-black/75 backdrop-blur-sm text-white px-3.5 py-2 rounded-xl text-xs border border-white/15">
+            <div class="font-bold text-amber-300">+38% Farmer Income</div>
+            <div class="text-[11px] text-emerald-200">IoT Soil & AI Verified Produce</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Buyer Welcome & Orders Strip (Shown when logged in as Buyer) -->
+      <div id="buyer-dashboard-strip" class="hidden bg-white rounded-2xl p-5 border-2 border-sky-500/40 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-3.5">
+          <div class="w-12 h-12 rounded-2xl bg-sky-700 text-white font-extrabold text-lg flex items-center justify-center shrink-0">
+            PN
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="bg-sky-100 text-sky-900 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Verified Direct Consumer</span>
+              <span id="buyer-strip-phone" class="text-xs font-mono text-slate-500">98401 22410</span>
+            </div>
+            <h3 id="buyer-strip-title" class="text-lg font-extrabold text-[#14532d]">Welcome, Priya Natarajan — Chennai</h3>
+            <p class="text-xs text-slate-600">100% of your payment goes directly to farmers with zero middleman commission.</p>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <div class="bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs">
+            <div class="text-[10px] font-bold uppercase text-emerald-800">Middleman Savings</div>
+            <div id="buyer-total-saved" class="text-base font-extrabold text-[#14532d]">₹122</div>
+          </div>
+          <button type="button" onclick="openOrdersModal()" class="bg-sky-700 hover:bg-sky-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+            <span>My Direct Orders</span>
+            <span id="buyer-orders-badge" class="bg-white text-sky-900 text-xs font-extrabold px-2 py-0.5 rounded-full">1</span>
+          </button>
+          <button type="button" onclick="signOutUser()" class="px-3 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Filter Pills & Search Input -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex flex-wrap items-center gap-2" id="category-filter-bar">
+          <button type="button" onclick="setCategoryFilter('All')" data-cat="All" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#14532d] text-white shadow-sm transition" data-i18n="catAll">All Produce</button>
+          <button type="button" onclick="setCategoryFilter('Vegetables')" data-cat="Vegetables" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-[#14532d] border border-emerald-200 hover:bg-emerald-50 transition" data-i18n="catVeg">Vegetables</button>
+          <button type="button" onclick="setCategoryFilter('Fruits')" data-cat="Fruits" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-[#14532d] border border-emerald-200 hover:bg-emerald-50 transition" data-i18n="catFruit">Fruits</button>
+          <button type="button" onclick="setCategoryFilter('Grains')" data-cat="Grains" class="cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-[#14532d] border border-emerald-200 hover:bg-emerald-50 transition" data-i18n="catGrain">Grains</button>
+        </div>
+
+        <div class="relative w-full sm:w-72">
+          <input id="market-search-input" type="text" oninput="renderMarketplace()" placeholder="Search crop, Tamil name, or village..." class="w-full pl-9 pr-4 py-2 rounded-xl bg-white border border-emerald-200 text-xs sm:text-sm focus:outline-none focus:border-[#15803d]" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-2.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+      </div>
+
+      <!-- Marketplace Produce Cards Grid -->
+      <div id="marketplace-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Populated dynamically by renderMarketplace() -->
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 2: FARMER PORTAL (PRICE CONTROL + IOT + NIGHT CAM) -->
+    <!-- ======================================================= -->
+    <section id="view-farmer" class="hidden space-y-6">
+      <!-- Farmer Login Prompt Banner (Shown if NOT logged in as Farmer) -->
+      <div id="farmer-locked-banner" class="bg-amber-50 border-2 border-amber-400 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-amber-800" data-i18n="farmerLockBadge">Farmer Authentication Required for Price Control</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#14532d]" data-i18n="farmerLockTitle">Sign in as Farmer Murugan K. to Fix Crop Prices & Manage Harvests</h2>
+          <p class="text-xs sm:text-sm text-slate-700" data-i18n="farmerLockDesc">
+            Farmers control their own selling rates without middlemen. Log in with 1 click below to adjust prices or list new produce live on the marketplace.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="instantDemoLogin('farmer')" class="bg-[#14532d] hover:bg-emerald-900 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+            Login as Farmer Murugan (1-Click)
+          </button>
+          <button type="button" onclick="openLoginModal('farmer')" class="bg-[#d97706] hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+            Custom Farmer Login
+          </button>
+        </div>
+      </div>
+
+      <!-- Authenticated Farmer Header (Shown when logged in as Farmer) -->
+      <div id="farmer-active-banner" class="hidden bg-white rounded-2xl p-5 sm:p-6 border border-emerald-200 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-[#14532d] text-white font-extrabold text-xl flex items-center justify-center shrink-0">
+            MK
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-[#15803d]">Authenticated Farmer • ID: FRM-TN-8821</span>
+              <span class="bg-emerald-100 text-[#14532d] text-[10px] font-bold px-2.5 py-0.5 rounded-full">Price Control Unlocked</span>
+            </div>
+            <h2 id="farmer-banner-name" class="text-xl sm:text-2xl font-extrabold text-[#14532d]">Murugan K. — Pollachi, Coimbatore</h2>
+            <p class="text-xs text-slate-500">Land: 4.5 Acres (Organic) • Bank: Indian Bank •••• 7734 (Direct DBT Linked)</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 bg-emerald-50 text-[#14532d] border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+            <span>IoT Sensors & Night CCTV Live</span>
+          </span>
+          <button type="button" onclick="signOutUser()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- FARMER DIRECT PRICE & STOCK CONTROL PANEL (Visible when logged in as Farmer) -->
+      <div id="farmer-pricing-panel" class="hidden bg-white rounded-2xl p-5 sm:p-6 border-2 border-[#15803d]/40 shadow-sm space-y-6">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-4">
+          <div>
+            <span class="inline-block bg-emerald-100 text-[#14532d] text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+              Zero Middlemen • Farmer-Fixed Pricing
+            </span>
+            <h3 class="text-xl font-extrabold text-[#14532d]" data-i18n="pricePanelTitle">
+              My Harvest Pricing & Stock Control (என் விளைபொருள் விலை நிர்ணயம்)
+            </h3>
+            <p class="text-xs text-slate-600">Adjust your direct rate or stock below. Changes sync immediately to the Consumer Marketplace.</p>
+          </div>
+          <button type="button" onclick="navigateTo('marketplace')" class="bg-[#14532d] hover:bg-[#15803d] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+            View Live Marketplace →
+          </button>
+        </div>
+
+        <!-- Farmer's Own Crops Grid -->
+        <div id="farmer-owned-crops-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <!-- Populated dynamically by renderFarmerOwnedCrops() -->
+        </div>
+
+        <!-- Add New Harvest Listing Form -->
+        <div class="rounded-2xl bg-[#f8faf9] border border-emerald-200 p-5 space-y-4">
+          <h4 class="font-extrabold text-base text-[#14532d]">+ Add New Harvest Listing (புதிய விளைபொருளை சேர்க்கவும்)</h4>
+          <form onsubmit="handleAddNewHarvest(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+            <div class="lg:col-span-2">
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Crop Name (English / Tamil)</label>
+              <input id="new-harvest-name" type="text" required placeholder="e.g., Red Banana / செவ்வாழை" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:border-[#15803d]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Category</label>
+              <select id="new-harvest-cat" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium focus:outline-none focus:border-[#15803d]">
+                <option value="Vegetables">Vegetables</option>
+                <option value="Fruits">Fruits</option>
+                <option value="Grains">Grains</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-[#14532d] mb-1">Your Fixed Price (₹/kg)</label>
+              <input id="new-harvest-price" type="number" min="1" required value="38" class="w-full px-3 py-2 rounded-xl border-2 border-[#15803d] text-xs font-extrabold text-[#14532d]" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Market Rate (₹/kg)</label>
+              <input id="new-harvest-market" type="number" min="1" required value="55" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-medium" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-bold text-slate-700 mb-1">Stock (kg)</label>
+              <input id="new-harvest-stock" type="number" min="5" required value="140" class="w-full px-3 py-2 rounded-xl border border-slate-300 text-xs font-bold" />
+            </div>
+            <div class="sm:col-span-2 lg:col-span-6 flex justify-end pt-1">
+              <button type="submit" class="bg-[#d97706] hover:bg-amber-600 text-white font-bold px-5 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+                Publish New Harvest to Marketplace
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <!-- 4 Live Field IoT Sensor Telemetry Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Soil Moisture (IoT Node 1)</span>
+          <div class="text-3xl font-extrabold text-[#14532d] mt-1">68%</div>
+          <p class="text-xs text-emerald-700 font-medium mt-1">● Optimal Drip Irrigation</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Soil Fertility Score (NPK)</span>
+          <div class="text-3xl font-extrabold text-[#14532d] mt-1">94<span class="text-base font-semibold text-slate-400">/100</span></div>
+          <p class="text-xs text-emerald-700 font-medium mt-1">N: 44 • P: 29 • K: 36 mg/kg</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Field Ambient Temp</span>
+          <div class="text-3xl font-extrabold text-[#14532d] mt-1">29°C</div>
+          <p class="text-xs text-slate-600 font-medium mt-1">Humidity: 62% • Clear Sky</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-emerald-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">AI Crop Canopy Health</span>
+          <div id="iot-crop-status" class="text-2xl font-extrabold text-[#15803d] mt-1">Healthy (96%)</div>
+          <p class="text-xs text-slate-600 font-medium mt-1">Est. Yield: 1,450 kg</p>
+        </div>
+      </div>
+
+      <!-- LIVE NIGHT-VISION WILDLIFE CCTV & AI PEST VISION -->
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <!-- Panel 1: Night-Vision Monkey CCTV & Acoustic Siren -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-100 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-[#14532d]">Live Night-Vision Wildlife CCTV</h3>
+              <p class="text-xs text-slate-500">North Fence IR Cam-01 • Auto Acoustic Siren Linked</p>
+            </div>
+            <span id="night-cctv-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white animate-pulse">
+              LIVE INTRUSION: MONKEY
+            </span>
+          </div>
+
+          <!-- Night Vision Camera Viewport -->
+          <div id="night-cctv-box" class="relative h-64 sm:h-72 rounded-2xl bg-black overflow-hidden border-2 border-red-500 siren-active select-none">
+            <img
+              src="https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?auto=format&fit=crop&w=900&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x500/052e16/4ade80?text=IR+NIGHT+CAM+-+MONKEY+DETECTED';"
+              alt="Night vision CCTV footage of monkey near crop field"
+              class="w-full h-full object-cover night-vision-filter live-cctv-motion"
+            />
+            <div class="absolute inset-0 cctv-scanlines pointer-events-none"></div>
+
+            <!-- Top CCTV Telemetry -->
+            <div class="absolute top-3 left-3 right-3 flex justify-between items-center text-[11px] font-mono text-emerald-300 z-10">
+              <span class="bg-black/80 border border-emerald-500/40 px-2.5 py-1 rounded-lg flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-red-500 animate-ping"></span> REC • CAM-01 NORTH FENCE
+              </span>
+              <span id="night-clock-display" class="bg-black/80 border border-emerald-500/40 px-2.5 py-1 rounded-lg">
+                02:14:22 AM • IR-850nm
+              </span>
+            </div>
+
+            <!-- AI Detection Bounding Box -->
+            <div id="monkey-ai-box" class="absolute top-12 left-1/4 right-1/4 bottom-12 border-2 border-red-500 bg-red-500/15 rounded-lg pointer-events-none flex flex-col justify-between p-1.5">
+              <div class="bg-red-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded w-fit shadow">
+                AI TARGET: MACAQUE MONKEY 98.4%
+              </div>
+              <div class="flex justify-between text-[9px] font-mono text-yellow-300 bg-black/75 px-1.5 py-0.5 rounded">
+                <span>SIREN: 110dB</span>
+                <span>DIST: 4.2m</span>
+              </div>
+            </div>
+
+            <!-- Safe Standby Overlay -->
+            <div id="night-clear-overlay" class="hidden absolute inset-0 bg-emerald-950/80 flex flex-col items-center justify-center text-center p-4 text-emerald-200 z-10">
+              <div class="text-sm font-mono font-bold text-emerald-300">PERIMETER CLEAR — MONKEY DETERRED</div>
+              <div class="text-xs text-emerald-400/80 mt-1">Infrared Night Guard Standing By</div>
+            </div>
+
+            <!-- Bottom Status Bar -->
+            <div class="absolute bottom-2.5 left-3 right-3 flex justify-between items-center text-[10px] font-mono text-emerald-200 bg-black/80 px-3 py-1 rounded-lg z-10">
+              <span id="siren-hud-label" class="text-yellow-300 font-bold">ACOUSTIC SIREN TRIGGERED</span>
+              <span>FPS: 30 • EDGE-AI</span>
+            </div>
+          </div>
+
+          <!-- SMS & Siren Log Box -->
+          <div id="night-sms-alert" class="rounded-2xl bg-amber-50 border-2 border-amber-400 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-amber-950 font-bold text-xs sm:text-sm">Siren Active & SMS Dispatched to Farmer!</span>
+              <button type="button" onclick="playSirenTone()" class="text-xs bg-amber-600 hover:bg-amber-700 text-white font-semibold px-2.5 py-1 rounded-lg transition">
+                Play Siren Sound
+              </button>
+            </div>
+            <p class="text-xs font-mono bg-white p-2.5 rounded-xl border border-amber-200 text-slate-800">
+              [02:14 AM] ALERT: Monkey intrusion detected at North Fence! Acoustic siren activated. (குரங்கு நடமாட்டம் கண்டறியப்பட்டு சைரன் ஒலிக்கப்பட்டது)
+            </p>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" onclick="triggerNightMonkeyAlert()" class="bg-red-700 hover:bg-red-800 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm shadow transition">
+              Trigger / Test Monkey Intrusion
+            </button>
+            <button type="button" onclick="silenceNightSiren()" class="bg-[#14532d] hover:bg-emerald-900 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm shadow transition">
+              Silence Siren & Clear
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel 2: AI Pest Detection Scanner -->
+        <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-100 shadow-sm flex flex-col justify-between space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-lg font-bold text-[#14532d]">AI Crop Canopy & Pest Vision</h3>
+              <p class="text-xs text-slate-500">Sector B Optical Cam-02 • Real-time Leaf Disease Scan</p>
+            </div>
+            <span id="pest-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
+              Healthy Canopy
+            </span>
+          </div>
+
+          <div id="pest-cam-box" class="relative h-64 sm:h-72 rounded-2xl bg-[#132a1f] overflow-hidden border-2 border-[#15803d]/50 select-none">
+            <img
+              src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=900&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x500/14532d/FFFFFF?text=AI+Crop+Leaf+Scanner';"
+              alt="Tomato crop leaves monitored by AI agricultural camera"
+              class="w-full h-full object-cover live-cctv-motion"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/50"></div>
+
+            <div class="absolute top-3 left-3 right-3 flex justify-between items-center text-[11px] font-mono text-white">
+              <span class="bg-black/70 px-2.5 py-1 rounded-lg">CAM-02 • TOMATO BLOCK B</span>
+              <span class="bg-black/70 px-2.5 py-1 rounded-lg">NDVI: 0.84</span>
+            </div>
+
+            <div id="pest-normal-reticle" class="absolute inset-x-10 top-14 bottom-14 border border-dashed border-emerald-400/80 rounded-xl flex items-end p-2">
+              <span class="bg-emerald-950/90 text-emerald-200 text-[10px] font-mono px-2 py-0.5 rounded">
+                AI LEAF SCAN: CHLOROPHYLL OPTIMAL • NO PESTS
+              </span>
+            </div>
+
+            <div id="pest-detected-reticle" class="hidden absolute inset-x-12 top-14 bottom-14 border-2 border-red-500 bg-red-500/20 rounded-xl flex flex-col justify-between p-2">
+              <span class="bg-red-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded w-fit">
+                DETECTED: LEAF BLIGHT / APHID (96.2%)
+              </span>
+              <span class="bg-black/80 text-amber-300 text-[10px] font-mono px-2 py-0.5 rounded w-fit">
+                AUTO-SYNCED TO TAMIL VOICE AI
+              </span>
+            </div>
+
+            <div class="absolute bottom-2.5 left-3 right-3 flex justify-between items-center text-[10px] font-mono text-emerald-200">
+              <span>SPECTRAL VISION: ACTIVE</span>
+              <span>1080P HD</span>
+            </div>
+          </div>
+
+          <div id="pest-remedy-card" class="hidden rounded-2xl bg-red-50 border-2 border-red-300 p-3.5 space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-red-800 font-bold text-xs sm:text-sm">Early Leaf Blight / Aphid Detected in Sector B!</span>
+              <button type="button" onclick="clearPestScan()" class="bg-red-700 hover:bg-red-800 text-white text-[11px] font-semibold px-3 py-1 rounded-lg transition">
+                Mark Treated
+              </button>
+            </div>
+            <p class="text-xs text-red-900 leading-relaxed">
+              <strong>AI Organic Remedy:</strong> Spray Neem Oil (3ml/L) before 9:00 AM. (வேப்ப எண்ணெய் கரைசல் காலை 9 மணிக்குள் தெளிக்கவும்)
+            </p>
+          </div>
+
+          <button type="button" onclick="simulatePestScan()" class="w-full bg-[#d97706] hover:bg-amber-600 text-white font-semibold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow transition">
+            Simulate AI Pest Scan on Crop
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 3: ADMIN / VILLAGE COORDINATOR (SMART AGRI-CARD)   -->
+    <!-- ======================================================= -->
+    <section id="view-admin" class="hidden space-y-6">
+      <div class="bg-[#14532d] text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div class="max-w-3xl space-y-1">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="bg-amber-500 text-black text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Village Agri-Card Officer Console</span>
+            <span class="text-xs text-emerald-200">Pollachi North Grama Kendra</span>
+          </div>
+          <h2 class="text-2xl font-extrabold" data-i18n="adminTitle">Offline Smart Agri-Card Settlement Terminal</h2>
+          <p class="text-xs sm:text-sm text-emerald-100" data-i18n="adminDesc">
+            For farmers without smartphones: scan their ration-style QR/RFID Smart Agri-Card at the village center, weigh harvested produce, and disburse instant bank transfers directly into their account.
+          </p>
+        </div>
+        <div class="flex items-center gap-3">
+          <div class="bg-white/10 border border-white/15 px-4 py-2.5 rounded-xl text-xs">
+            <div class="font-bold text-amber-300">Officer: Kavitha S.</div>
+            <div class="text-emerald-200">ID: CRD-TN-019 • Pollachi North</div>
+          </div>
+          <button type="button" onclick="openLoginModal('admin')" class="px-3.5 py-2.5 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+            Switch Role
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Left Column: Smart Card QR/RFID Scanner -->
+        <div class="lg:col-span-5 bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm space-y-5">
+          <h3 class="text-lg font-bold text-[#14532d]">1. Scan Farmer Smart Agri-Card</h3>
+
+          <div class="space-y-2">
+            <label class="text-xs font-semibold text-slate-500 uppercase">Select Registered Farmer Card:</label>
+            <div class="space-y-2">
+              <button type="button" onclick="selectAgriCard('TN-AGRI-1042')" class="w-full text-left p-3 rounded-xl border-2 border-emerald-200 hover:border-[#15803d] bg-emerald-50/40 transition flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sm text-[#14532d]">TN-AGRI-1042 • Kandasamy</div>
+                  <div class="text-xs text-slate-600">Pollachi • SBI A/C: •••• 4521</div>
+                </div>
+                <span class="text-xs font-bold bg-[#14532d] text-white px-2.5 py-1 rounded-lg">Scan</span>
+              </button>
+
+              <button type="button" onclick="selectAgriCard('TN-AGRI-2089')" class="w-full text-left p-3 rounded-xl border-2 border-emerald-200 hover:border-[#15803d] bg-emerald-50/40 transition flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sm text-[#14532d]">TN-AGRI-2089 • Lakshmi Ammal</div>
+                  <div class="text-xs text-slate-600">Thanjavur • IOB A/C: •••• 8834</div>
+                </div>
+                <span class="text-xs font-bold bg-[#14532d] text-white px-2.5 py-1 rounded-lg">Scan</span>
+              </button>
+
+              <button type="button" onclick="selectAgriCard('TN-AGRI-3150')" class="w-full text-left p-3 rounded-xl border-2 border-emerald-200 hover:border-[#15803d] bg-emerald-50/40 transition flex items-center justify-between gap-2">
+                <div>
+                  <div class="font-bold text-sm text-[#14532d]">TN-AGRI-3150 • Palanisamy</div>
+                  <div class="text-xs text-slate-600">Erode • Canara Bank A/C: •••• 6190</div>
+                </div>
+                <span class="text-xs font-bold bg-[#14532d] text-white px-2.5 py-1 rounded-lg">Scan</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-slate-100 space-y-2">
+            <label class="text-xs font-semibold text-slate-500 uppercase">Or Enter Smart Card ID:</label>
+            <div class="flex gap-2">
+              <input id="agri-card-input" type="text" value="TN-AGRI-1042" class="flex-1 px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#15803d]" />
+              <button type="button" onclick="scanEnteredAgriCard()" class="bg-[#15803d] hover:bg-[#14532d] text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition">
+                Scan
+              </button>
+            </div>
+          </div>
+
+          <!-- Visual Smart Agri-Card Preview -->
+          <div class="rounded-2xl bg-gradient-to-br from-[#14532d] to-[#15803d] text-white p-5 shadow-md space-y-3 border border-amber-400/40">
+            <div class="flex justify-between items-center border-b border-white/15 pb-2">
+              <span class="text-xs font-bold tracking-wider uppercase text-amber-300">Tamil Nadu Smart Agri-Card</span>
+              <span class="text-[10px] font-mono bg-white/15 px-2 py-0.5 rounded">RFID / QR VERIFIED</span>
+            </div>
+            <div class="flex items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div id="card-holder-name" class="text-lg font-extrabold">Kandasamy (கந்தசாமி)</div>
+                <div id="card-holder-id" class="text-xs font-mono text-emerald-200">ID: TN-AGRI-1042 • Pollachi</div>
+                <div id="card-holder-bank" class="text-xs text-amber-200">Bank: SBI •••• 4521 (Direct DBT)</div>
+              </div>
+              <div class="w-14 h-14 bg-white rounded-xl p-1.5 flex items-center justify-center text-[#14532d] font-mono text-[10px] font-extrabold text-center leading-tight">
+                QR<br/>CARD
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Harvest Weigh-In & Bank Settlement -->
+        <div class="lg:col-span-7 bg-white rounded-2xl p-6 border border-emerald-100 shadow-sm space-y-5">
+          <h3 class="text-lg font-bold text-[#14532d]">2. Weigh Harvest & Settle Instant Bank Transfer</h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Select Crop (Live Farmer Rate)</label>
+              <select id="admin-crop-select" onchange="recalculateAdminSettlement()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-medium focus:outline-none focus:border-[#15803d]">
+                <!-- Populated dynamically with live product prices -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1.5">Verified Net Weight (kg)</label>
+              <input id="admin-weight-input" type="number" min="1" value="125" oninput="recalculateAdminSettlement()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-bold focus:outline-none focus:border-[#15803d]" />
+            </div>
+          </div>
+
+          <div class="rounded-2xl bg-[#f8faf9] border border-emerald-200 p-5 flex flex-wrap items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-semibold text-slate-500 uppercase">100% Direct Farmer Payout (Zero Fee)</div>
+              <div id="admin-payout-total" class="text-3xl font-extrabold text-[#14532d] mt-0.5">₹3,500.00</div>
+              <div id="admin-payout-sub" class="text-xs text-emerald-700 mt-1">125 kg × ₹28/kg → Direct NEFT/UPI to SBI •••• 4521</div>
+            </div>
+            <button type="button" onclick="executeBankSettlement()" class="bg-[#d97706] hover:bg-amber-600 text-white font-bold px-5 py-3.5 rounded-xl text-sm shadow transition">
+              Settle Instant Bank Transfer
+            </button>
+          </div>
+
+          <!-- Confirmed Bank Receipt Box -->
+          <div id="admin-receipt-box" class="hidden rounded-2xl bg-emerald-50 border-2 border-emerald-500 p-5 space-y-3">
+            <div class="flex items-center justify-between">
+              <div class="text-emerald-900 font-extrabold text-base">Instant Bank Settlement Confirmed!</div>
+              <span id="admin-receipt-txn" class="text-xs font-mono bg-white px-2.5 py-1 rounded-lg border border-emerald-200">TXN-884920</span>
+            </div>
+            <p id="admin-receipt-text" class="text-xs text-emerald-900 leading-relaxed"></p>
+            <div class="text-xs text-emerald-800 font-semibold">
+              ✓ Tamil Voice & SMS Confirmation Dispatched to Farmer's Registered Phone
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 1: 3-ROLE LOGIN MODAL (BUYER / FARMER / ADMIN)      -->
+  <!-- ========================================================= -->
+  <div id="login-modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden">
+      <!-- Top Role Tabs Header -->
+      <div class="bg-[#14532d] text-white p-5 flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">UzhavanConnect Role Access</span>
+          <h3 id="login-modal-heading" class="text-xl font-extrabold">Sign In to Your Portal</h3>
+        </div>
+        <button type="button" onclick="closeLoginModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center text-white">✕</button>
+      </div>
+
+      <div class="p-6 space-y-5">
+        <!-- 3-Role Switcher Pills -->
+        <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+          <button type="button" id="role-tab-buyer" onclick="selectLoginRole('buyer')" class="py-2 px-3 rounded-xl text-xs font-bold transition bg-sky-700 text-white">
+            Buyer / Consumer
+          </button>
+          <button type="button" id="role-tab-farmer" onclick="selectLoginRole('farmer')" class="py-2 px-3 rounded-xl text-xs font-bold transition text-slate-600 hover:text-[#14532d]">
+            Farmer Portal
+          </button>
+          <button type="button" id="role-tab-admin" onclick="selectLoginRole('admin')" class="py-2 px-3 rounded-xl text-xs font-bold transition text-slate-600 hover:text-[#14532d]">
+            Admin / Coordinator
+          </button>
+        </div>
+
+        <!-- BUYER LOGIN FORM -->
+        <form id="form-login-buyer" onsubmit="handleRoleSignIn(event, 'buyer')" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Buyer Name</label>
+              <input id="input-buyer-name" type="text" value="Priya Natarajan" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-sky-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Phone / Consumer ID</label>
+              <input id="input-buyer-phone" type="text" value="98401 22410" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-sky-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Delivery City</label>
+              <input id="input-buyer-city" type="text" value="Chennai" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-sky-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">4-Digit OTP / PIN</label>
+              <input id="input-buyer-pin" type="password" value="4422" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-sky-600" />
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button type="submit" class="flex-1 bg-sky-700 hover:bg-sky-800 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+              Sign In as Buyer & Launch Marketplace
+            </button>
+            <button type="button" onclick="instantDemoLogin('buyer')" class="bg-sky-100 hover:bg-sky-200 text-sky-900 font-bold px-4 py-3 rounded-xl text-xs transition">
+              1-Click Demo Sign-In
+            </button>
+          </div>
+        </form>
+
+        <!-- FARMER LOGIN FORM -->
+        <form id="form-login-farmer" onsubmit="handleRoleSignIn(event, 'farmer')" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Farmer Full Name</label>
+              <input id="input-farmer-name" type="text" value="Murugan K." required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#15803d]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Farmer ID</label>
+              <input id="input-farmer-id" type="text" value="FRM-TN-8821" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#15803d]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Village & District</label>
+              <input id="input-farmer-village" type="text" value="Pollachi, Coimbatore" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#15803d]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">4-Digit Security PIN</label>
+              <input id="input-farmer-pin" type="password" value="2026" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#15803d]" />
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button type="submit" class="flex-1 bg-[#15803d] hover:bg-[#14532d] text-white font-bold py-3 rounded-xl text-sm shadow transition">
+              Sign In as Farmer & Fix Prices
+            </button>
+            <button type="button" onclick="instantDemoLogin('farmer')" class="bg-emerald-100 hover:bg-emerald-200 text-[#14532d] font-bold px-4 py-3 rounded-xl text-xs transition">
+              1-Click Demo Sign-In
+            </button>
+          </div>
+        </form>
+
+        <!-- ADMIN / COORDINATOR LOGIN FORM -->
+        <form id="form-login-admin" onsubmit="handleRoleSignIn(event, 'admin')" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Officer Name</label>
+              <input id="input-admin-name" type="text" value="Kavitha S." required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#d97706]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Officer ID</label>
+              <input id="input-admin-id" type="text" value="CRD-TN-019" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#d97706]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Grama Kendra Center</label>
+              <input id="input-admin-center" type="text" value="Pollachi North Grama Kendra" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-[#d97706]" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Passcode</label>
+              <input id="input-admin-pass" type="password" value="agri@admin" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-[#d97706]" />
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button type="submit" class="flex-1 bg-[#d97706] hover:bg-amber-600 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+              Sign In as Admin & Launch Terminal
+            </button>
+            <button type="button" onclick="instantDemoLogin('admin')" class="bg-amber-100 hover:bg-amber-200 text-amber-950 font-bold px-4 py-3 rounded-xl text-xs transition">
+              1-Click Demo Sign-In
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 2: ACTIVE ACCOUNT PROFILE & DETAILS MODAL           -->
+  <!-- ========================================================= -->
+  <div id="profile-modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
+    <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden">
+      <div class="bg-[#14532d] text-white p-5 flex items-center justify-between">
+        <div>
+          <span id="profile-role-badge" class="bg-amber-500 text-black text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">Farmer Account</span>
+          <h3 id="profile-modal-name" class="text-xl font-extrabold mt-1">Murugan K.</h3>
+        </div>
+        <button type="button" onclick="closeProfileModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div id="profile-details-list" class="bg-[#f8faf9] rounded-2xl p-4 border border-emerald-100 space-y-2.5 text-xs">
+          <!-- Populated dynamically -->
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button type="button" id="profile-portal-btn" onclick="goToRolePortal()" class="bg-[#15803d] hover:bg-[#14532d] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition">
+            Open My Portal
+          </button>
+          <button type="button" onclick="closeProfileModal(); openLoginModal('buyer');" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs transition">
+            Switch Role
+          </button>
+        </div>
+        <button type="button" onclick="signOutUser()" class="w-full border border-red-200 bg-red-50 hover:bg-red-100 text-red-700 font-bold py-2.5 rounded-xl text-xs transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL 3: BUYER "MY DIRECT ORDERS" MODAL                   -->
+  <!-- ========================================================= -->
+  <div id="orders-modal" class="fixed inset-0 bg-black/65 z-50 hidden items-center justify-center p-4">
+    <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+      <div class="bg-sky-800 text-white p-5 flex items-center justify-between">
+        <div>
+          <h3 class="font-extrabold text-lg">My Direct Farm Orders (என் நேரடி ஆர்டர்கள்)</h3>
+          <p id="orders-modal-sub" class="text-xs text-sky-200">100% Direct Farmer Payouts • Zero Middlemen</p>
+        </div>
+        <button type="button" onclick="closeOrdersModal()" class="w-8 h-8 rounded-lg bg-white/15 hover:bg-white/25 flex items-center justify-center">✕</button>
+      </div>
+      <div id="orders-list-container" class="p-5 overflow-y-auto space-y-4 flex-1 bg-[#f8faf9]"></div>
+      <div class="p-4 bg-white border-t border-slate-100 flex justify-end">
+        <button type="button" onclick="closeOrdersModal()" class="bg-[#14532d] text-white font-bold px-5 py-2 rounded-xl text-xs">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- SLIDE-OUT CONSUMER BASKET DRAWER                          -->
+  <!-- ========================================================= -->
+  <div id="basket-backdrop" class="fixed inset-0 bg-black/50 z-50 hidden" onclick="toggleBasketDrawer(false)"></div>
+  <aside id="basket-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 bg-[#14532d] text-white flex items-center justify-between">
+      <h3 class="font-bold text-lg">Direct Farm Basket</h3>
+      <button type="button" onclick="toggleBasketDrawer(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
+    </div>
+
+    <div id="basket-items-list" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-[#f8faf9] border-t border-emerald-100 space-y-3">
+      <div id="basket-signin-prompt" class="rounded-2xl bg-sky-50 border border-sky-200 p-3.5 space-y-2">
+        <div class="text-xs font-extrabold text-sky-950">Buyer Sign-In Required for Direct Checkout</div>
+        <button type="button" onclick="instantDemoLogin('buyer')" class="w-full bg-sky-700 hover:bg-sky-800 text-white font-bold py-2 px-3 rounded-xl text-xs transition">
+          1-Click Sign In as Buyer (Priya Natarajan)
+        </button>
+      </div>
+
+      <div id="basket-buyer-badge" class="hidden rounded-xl bg-sky-50 border border-sky-200 px-3.5 py-2 text-xs text-sky-950 font-semibold">
+        Delivering to: <span id="basket-buyer-dest">Priya Natarajan (Chennai)</span>
+      </div>
+
+      <div class="bg-emerald-100/80 text-emerald-900 px-3.5 py-2 rounded-xl text-xs font-semibold flex items-center justify-between">
+        <span>Your Savings vs Middleman Market:</span>
+        <span id="basket-savings-val" class="font-extrabold text-sm">₹0</span>
+      </div>
+      <div class="flex items-center justify-between text-base font-extrabold text-[#14532d]">
+        <span>Direct Farmer Payout Total:</span>
+        <span id="basket-total-val">₹0</span>
+      </div>
+      <button type="button" onclick="checkoutDirectOrder()" class="w-full bg-[#d97706] hover:bg-amber-600 text-white font-bold py-3.5 rounded-xl shadow transition">
+        Place Direct Order
+      </button>
+    </div>
+  </aside>
+
+  <!-- ========================================================= -->
+  <!-- FLOATING VOICE-AI ASSISTANT BUTTON & MODAL                -->
+  <!-- ========================================================= -->
+  <button type="button" onclick="toggleVoiceModal(true)" class="fixed bottom-5 right-5 z-40 bg-[#14532d] hover:bg-emerald-950 text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl border-2 border-[#d97706] flex items-center gap-3 pulse-mic transition">
+    <span class="w-9 h-9 rounded-full bg-[#d97706] flex items-center justify-center text-white font-bold text-xs">
+      MIC
+    </span>
+    <div class="text-left">
+      <div class="text-xs font-extrabold leading-tight">Ask AI in தமிழ் / English</div>
+      <div class="text-[10px] text-emerald-200">Voice Agri-Assistant</div>
+    </div>
+  </button>
+
+  <div id="voice-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="bg-[#14532d] text-white p-4 sm:p-5 flex items-center justify-between">
+        <div>
+          <h3 class="font-bold text-base">Uzhavan Voice-AI (உழவன் குரல் AI)</h3>
+          <p class="text-xs text-emerald-200">Speak or tap a prompt in Tamil or English</p>
+        </div>
+        <button type="button" onclick="toggleVoiceModal(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="bg-[#f8faf9] px-5 py-3.5 border-b border-emerald-100 flex items-center justify-between">
+        <div id="voice-status-label" class="text-xs font-bold text-[#14532d]">Ready — Tap a Tamil or English voice prompt below</div>
+        <div id="voice-wave-bars" class="hidden items-center gap-1 h-7">
+          <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
+          <span class="w-1 bg-[#15803d] rounded-full wave-bar"></span>
+          <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
+          <span class="w-1 bg-[#15803d] rounded-full wave-bar"></span>
+          <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
+        </div>
+      </div>
+
+      <div id="voice-messages-box" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-[180px]">
+        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-[#14532d] space-y-1">
+          <div class="font-bold text-[#15803d]">Uzhavan AI:</div>
+          <p>வணக்கம் விவசாயி! இன்று தக்காளி விலை, மண் வளம், பூச்சி மருந்து அல்லது இரவு விலங்கு எச்சரிக்கை பற்றி கேளுங்கள்.</p>
+          <p class="text-slate-600">Vanakkam! Ask me about today's crop prices, soil fertility, pest remedies, or night wildlife alerts.</p>
+        </div>
+      </div>
+
+      <div class="p-4 bg-white border-t border-slate-100 space-y-2.5">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button type="button" onclick="runVoicePreset('price')" class="text-left text-xs p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-medium border border-emerald-200 transition">
+            "இன்று தக்காளி விலை என்ன?"<br/><span class="text-[10px] text-slate-500">(Today's tomato price?)</span>
+          </button>
+          <button type="button" onclick="runVoicePreset('soil')" class="text-left text-xs p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-medium border border-emerald-200 transition">
+            "என் நிலத்தின் மண் வளம் எப்படி?"<br/><span class="text-[10px] text-slate-500">(How is my soil fertility?)</span>
+          </button>
+          <button type="button" onclick="runVoicePreset('pest')" class="text-left text-xs p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-medium border border-amber-200 transition">
+            "பூச்சி தாக்குதலுக்கு என்ன மருந்து?"<br/><span class="text-[10px] text-slate-500">(Pest attack remedy?)</span>
+          </button>
+          <button type="button" onclick="runVoicePreset('night')" class="text-left text-xs p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-medium border border-amber-200 transition">
+            "நேற்று இரவு விலங்கு வந்ததா?"<br/><span class="text-[10px] text-slate-500">(Night animal intrusion?)</span>
+          </button>
+        </div>
+        <form onsubmit="submitCustomVoiceQuery(event)" class="flex gap-2">
+          <input id="voice-text-input" type="text" placeholder="Ask in Tamil or English..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#15803d]" />
+          <button type="submit" class="bg-[#14532d] hover:bg-emerald-900 text-white px-4 py-2 rounded-xl text-xs font-semibold">Ask</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- CLEAN, ERROR-FREE APPLICATION JAVASCRIPT                  -->
+  <!-- ========================================================= -->
+  <script>
+    // 1. CENTRALIZED APPLICATION STATE
+    const state = {
+      lang: 'en',
+      activeTab: 'marketplace',
+      category: 'All',
+      user: null, // null | { role: 'buyer'|'farmer'|'admin', ...details }
+      products: [
+        {
+          id: 1,
+          name: 'Country Tomatoes',
+          tamil: 'நாட்டுத் தக்காளி',
+          category: 'Vegetables',
+          farmer: 'Murugan K.',
+          village: 'Pollachi, Coimbatore',
+          soilScore: 94,
+          farmPrice: 28,
+          marketPrice: 44,
+          unit: 'kg',
+          stock: 320,
+          ownedByDemoFarmer: true,
+          updatedAt: 'Today, 09:30 AM',
+          image: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 2,
+          name: 'Pollachi Tender Coconuts',
+          tamil: 'பொள்ளாச்சி இளநீர்',
+          category: 'Fruits',
+          farmer: 'Murugan K.',
+          village: 'Pollachi, Coimbatore',
+          soilScore: 95,
+          farmPrice: 32,
+          marketPrice: 48,
+          unit: 'pc',
+          stock: 450,
+          ownedByDemoFarmer: true,
+          updatedAt: 'Today, 09:35 AM',
+          image: 'https://images.unsplash.com/photo-1580984969071-a8da5656c2fb?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 3,
+          name: 'Banganapalli Mangoes',
+          tamil: 'பங்கனப்பள்ளி மாம்பழம்',
+          category: 'Fruits',
+          farmer: 'Selvam R.',
+          village: 'Salem',
+          soilScore: 96,
+          farmPrice: 65,
+          marketPrice: 95,
+          unit: 'kg',
+          stock: 210,
+          ownedByDemoFarmer: false,
+          updatedAt: 'Today, 08:15 AM',
+          image: 'https://images.unsplash.com/photo-1553279768-865429fa0078?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 4,
+          name: 'Seeraga Samba Rice',
+          tamil: 'சீரக சம்பா அரிசி',
+          category: 'Grains',
+          farmer: 'Lakshmi Ammal',
+          village: 'Thanjavur',
+          soilScore: 92,
+          farmPrice: 68,
+          marketPrice: 92,
+          unit: 'kg',
+          stock: 600,
+          ownedByDemoFarmer: false,
+          updatedAt: 'Today, 07:45 AM',
+          image: 'https://images.unsplash.com/photo-1586201375761-83865001e31c?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 5,
+          name: 'Ooty Red Carrots',
+          tamil: 'ஊட்டி கேரட்',
+          category: 'Vegetables',
+          farmer: 'Rajan M.',
+          village: 'Nilgiris',
+          soilScore: 95,
+          farmPrice: 42,
+          marketPrice: 62,
+          unit: 'kg',
+          stock: 180,
+          ownedByDemoFarmer: false,
+          updatedAt: 'Today, 08:00 AM',
+          image: 'https://images.unsplash.com/photo-1598170845058-32b9d6a5da37?auto=format&fit=crop&w=700&q=80'
+        },
+        {
+          id: 6,
+          name: 'Nendran Bananas',
+          tamil: 'நேந்திரன் வாழை',
+          category: 'Fruits',
+          farmer: 'Kandasamy',
+          village: 'Erode',
+          soilScore: 97,
+          farmPrice: 48,
+          marketPrice: 68,
+          unit: 'kg',
+          stock: 275,
+          ownedByDemoFarmer: false,
+          updatedAt: 'Today, 07:30 AM',
+          image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80'
+        }
+      ],
+      basket: [
+        { id: 1, qty: 2 },
+        { id: 4, qty: 3 }
+      ],
+      orders: [
+        {
+          orderId: 'ORD-TN-9041',
+          date: 'Yesterday, 06:45 PM',
+          status: 'Harvested • Direct Farm Dispatch',
+          totalPaid: 260,
+          totalSaved: 104,
+          items: [
+            { name: 'Country Tomatoes', farmer: 'Murugan K.', qty: 2, price: 28, unit: 'kg' },
+            { name: 'Seeraga Samba Rice', farmer: 'Lakshmi Ammal', qty: 3, price: 68, unit: 'kg' }
+          ]
+        }
+      ],
+      selectedCardId: 'TN-AGRI-1042'
+    };
+
+    const agriCardsDB = {
+      'TN-AGRI-1042': { id: 'TN-AGRI-1042', name: 'Kandasamy (கந்தசாமி)', village: 'Pollachi', bank: 'SBI •••• 4521' },
+      'TN-AGRI-2089': { id: 'TN-AGRI-2089', name: 'Lakshmi Ammal (லட்சுமி அம்மாள்)', village: 'Thanjavur', bank: 'IOB •••• 8834' },
+      'TN-AGRI-3150': { id: 'TN-AGRI-3150', name: 'Palanisamy (பழனிசாமி)', village: 'Erode', bank: 'Canara Bank •••• 6190' }
+    };
+
+    const translations = {
+      en: {
+        tagline: 'Smart Agri-Tech Ecosystem',
+        navBuyerLogin: 'Buyer Login',
+        navFarmerLogin: 'Farmer Login',
+        navAdminLogin: 'Admin Login',
+        cartBtn: 'Basket',
+        navMarket: 'Direct Marketplace',
+        navFarmer: 'Farmer Portal & IoT',
+        navAdmin: 'Smart Agri-Card (Admin)',
+        heroBadge: '100% Farmer Direct Settlement • Zero Middlemen',
+        heroTitle: 'Direct Farm-to-Table: Fair Prices Fixed by Farmers, Fresh to Your Home.',
+        heroSub: 'Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or as an Admin to settle offline Smart Agri-Cards.',
+        heroBuyerBtn: 'Buyer Login (Shop & Track)',
+        heroFarmerBtn: 'Farmer Login (Fix Prices & CCTV)',
+        heroAdminBtn: 'Admin Login (Smart Agri-Card)',
+        catAll: 'All Produce',
+        catVeg: 'Vegetables',
+        catFruit: 'Fruits',
+        catGrain: 'Grains',
+        farmerLockBadge: 'Farmer Authentication Required for Price Control',
+        farmerLockTitle: 'Sign in as Farmer Murugan K. to Fix Crop Prices & Manage Harvests',
+        farmerLockDesc: 'Farmers control their own selling rates without middlemen. Log in with 1 click below to adjust prices or list new produce live on the marketplace.',
+        pricePanelTitle: 'My Harvest Pricing & Stock Control (என் விளைபொருள் விலை நிர்ணயம்)',
+        adminTitle: 'Offline Smart Agri-Card Settlement Terminal',
+        adminDesc: 'For farmers without smartphones: scan their ration-style QR/RFID Smart Agri-Card at the village center, weigh harvested produce, and disburse instant bank transfers directly into their account.'
+      },
+      ta: {
+        tagline: 'ஸ்மார்ட் வேளாண் தொழில்நுட்ப தளம்',
+        navBuyerLogin: 'நுகர்வோர் உள்நுழைவு',
+        navFarmerLogin: 'விவசாயி உள்நுழைவு',
+        navAdminLogin: 'நிர்வாகி உள்நுழைவு',
+        cartBtn: 'கூடை',
+        navMarket: 'நேரடி சந்தை',
+        navFarmer: 'விவசாயி தளம் & IoT',
+        navAdmin: 'ஸ்மார்ட் அக்ரி-கார்டு',
+        heroBadge: '100% விவசாயிக்கு நேரடி பணம் • இடைத்தரகர்கள் இல்லை',
+        heroTitle: 'பண்ணையிலிருந்து நேரடியாக வீட்டிற்கு: விவசாயிகள் நிர்ணயித்த நியாயமான விலை.',
+        heroSub: 'ஒவ்வொரு விளைபொருளும் IoT மண் சென்சார்கள் மற்றும் AI கேமரா மூலம் சரிபார்க்கப்பட்டது. நேரடியாக வாங்கவும், விலையை நிர்ணயிக்கவும் உள்நுழையவும்.',
+        heroBuyerBtn: 'நுகர்வோர் உள்நுழைவு',
+        heroFarmerBtn: 'விவசாயி உள்நுழைவு (விலை நிர்ணயம்)',
+        heroAdminBtn: 'நிர்வாகி உள்நுழைவு (Smart Card)',
+        catAll: 'அனைத்தும்',
+        catVeg: 'காய்கறிகள்',
+        catFruit: 'பழங்கள்',
+        catGrain: 'தானியங்கள்',
+        farmerLockBadge: 'விலை நிர்ணயம் செய்ய விவசாயி உள்நுழைவு தேவை',
+        farmerLockTitle: 'விளைபொருள் விலையை நிர்ணயிக்க விவசாயி முருகன் ஆக உள்நுழையவும்',
+        farmerLockDesc: 'இடைத்தரகர்கள் இன்றி விவசாயிகள் தங்கள் விலையை தாங்களே நிர்ணயிக்கலாம். கீழே கிளிக் செய்து உள்நுழையவும்.',
+        pricePanelTitle: 'என் விளைபொருள் விலை நிர்ணயம் & இருப்பு கட்டுப்பாடு',
+        adminTitle: 'ஆஃப்லைன் ஸ்மார்ட் அக்ரி-கார்டு வங்கித் தீர்வு மையம்',
+        adminDesc: 'ஸ்மார்ட்போன் இல்லாத விவசாயிகளுக்கு QR ஸ்மார்ட் அக்ரி-கார்டை ஸ்கேன் செய்து, எடையிட்டு வங்கிக் கணக்கிற்கு நேரடியாக பணம் அனுப்பும் தளம்.'
+      }
+    };
+
+    // 2. TOAST HELPER
+    let toastTimer = null;
+    function showToast(title, body) {
+      const el = document.getElementById('global-toast');
+      document.getElementById('toast-title').textContent = title;
+      document.getElementById('toast-body').textContent = body;
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, 4200);
+    }
+    function hideToast() {
+      const el = document.getElementById('global-toast');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    // 3. LANGUAGE & TAB NAVIGATION
+    function setLanguage(lang) {
+      state.lang = lang;
+      document.getElementById('btn-lang-en').className = lang === 'en'
+        ? 'px-2 py-1 rounded-lg text-xs font-semibold transition bg-[#15803d] text-white'
+        : 'px-2 py-1 rounded-lg text-xs font-semibold transition text-emerald-200 hover:text-white';
+      document.getElementById('btn-lang-ta').className = lang === 'ta'
+        ? 'px-2 py-1 rounded-lg text-xs font-semibold transition bg-[#15803d] text-white'
+        : 'px-2 py-1 rounded-lg text-xs font-semibold transition text-emerald-200 hover:text-white';
+
+      document.querySelectorAll('[data-i18n]').forEach(node => {
+        const key = node.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          node.textContent = translations[lang][key];
+        }
+      });
+      renderMarketplace();
+    }
+
+    function navigateTo(tab) {
+      state.activeTab = tab;
+      ['marketplace', 'farmer', 'admin'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`nav-tab-${t}`);
+        btn.classList.remove('bg-[#15803d]', 'text-white');
+        btn.classList.add('text-emerald-100', 'hover:bg-emerald-800/70');
+      });
+      document.getElementById(`view-${tab}`).classList.remove('hidden');
+      const activeBtn = document.getElementById(`nav-tab-${tab}`);
+      activeBtn.classList.add('bg-[#15803d]', 'text-white');
+      activeBtn.classList.remove('text-emerald-100', 'hover:bg-emerald-800/70');
+
+      if (tab === 'admin') {
+        populateAdminCropDropdown();
+      }
+    }
+
+    // 4. 3-ROLE LOGIN & ACCOUNT DETAILS SYSTEM
+    function openLoginModal(defaultRole = 'buyer') {
+      selectLoginRole(defaultRole);
+      const modal = document.getElementById('login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeLoginModal() {
+      const modal = document.getElementById('login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function selectLoginRole(role) {
+      ['buyer', 'farmer', 'admin'].forEach(r => {
+        const tabBtn = document.getElementById(`role-tab-${r}`);
+        const formEl = document.getElementById(`form-login-${r}`);
+        formEl.classList.add('hidden');
+        tabBtn.className = 'py-2 px-3 rounded-xl text-xs font-bold transition text-slate-600 hover:text-[#14532d]';
+      });
+
+      document.getElementById(`form-login-${role}`).classList.remove('hidden');
+      const activeTab = document.getElementById(`role-tab-${role}`);
+      if (role === 'buyer') {
+        activeTab.className = 'py-2 px-3 rounded-xl text-xs font-bold transition bg-sky-700 text-white';
+        document.getElementById('login-modal-heading').textContent = 'Buyer / Consumer Login';
+      } else if (role === 'farmer') {
+        activeTab.className = 'py-2 px-3 rounded-xl text-xs font-bold transition bg-[#15803d] text-white';
+        document.getElementById('login-modal-heading').textContent = 'Farmer Portal Login';
+      } else {
+        activeTab.className = 'py-2 px-3 rounded-xl text-xs font-bold transition bg-[#d97706] text-white';
+        document.getElementById('login-modal-heading').textContent = 'Admin / Village Coordinator Login';
+      }
+    }
+
+    function handleRoleSignIn(event, role) {
+      event.preventDefault();
+      if (role === 'buyer') {
+        state.user = {
+          role: 'buyer',
+          roleLabel: 'Buyer',
+          name: document.getElementById('input-buyer-name').value.trim() || 'Priya Natarajan',
+          id: document.getElementById('input-buyer-phone').value.trim() || '98401 22410',
+          location: document.getElementById('input-buyer-city').value.trim() || 'Chennai',
+          extra: 'Verified Direct Consumer • Zero Commission'
+        };
+      } else if (role === 'farmer') {
+        state.user = {
+          role: 'farmer',
+          roleLabel: 'Farmer',
+          name: document.getElementById('input-farmer-name').value.trim() || 'Murugan K.',
+          id: document.getElementById('input-farmer-id').value.trim() || 'FRM-TN-8821',
+          location: document.getElementById('input-farmer-village').value.trim() || 'Pollachi, Coimbatore',
+          extra: 'Bank: Indian Bank •••• 7734 • Land: 4.5 Acres (Organic)'
+        };
+      } else if (role === 'admin') {
+        state.user = {
+          role: 'admin',
+          roleLabel: 'Admin',
+          name: document.getElementById('input-admin-name').value.trim() || 'Kavitha S.',
+          id: document.getElementById('input-admin-id').value.trim() || 'CRD-TN-019',
+          location: document.getElementById('input-admin-center').value.trim() || 'Pollachi North Grama Kendra',
+          extra: 'Role: Village Agri-Card Officer'
+        };
+      }
+      completeUserLogin();
+    }
+
+    function instantDemoLogin(role) {
+      if (role === 'buyer') {
+        state.user = {
+          role: 'buyer',
+          roleLabel: 'Buyer',
+          name: 'Priya Natarajan',
+          id: '98401 22410',
+          location: 'Chennai',
+          extra: 'Verified Direct Consumer • Zero Commission'
+        };
+      } else if (role === 'farmer') {
+        state.user = {
+          role: 'farmer',
+          roleLabel: 'Farmer',
+          name: 'Murugan K.',
+          id: 'FRM-TN-8821',
+          location: 'Pollachi, Coimbatore',
+          extra: 'Bank: Indian Bank •••• 7734 • Land: 4.5 Acres (Organic)'
+        };
+      } else {
+        state.user = {
+          role: 'admin',
+          roleLabel: 'Admin',
+          name: 'Kavitha S.',
+          id: 'CRD-TN-019',
+          location: 'Pollachi North Grama Kendra',
+          extra: 'Role: Village Agri-Card Officer'
+        };
+      }
+      completeUserLogin();
+    }
+
+    function completeUserLogin() {
+      closeLoginModal();
+      syncAllUIForAuth();
+
+      if (state.user.role === 'buyer') {
+        navigateTo('marketplace');
+        showToast(`Signed in as Buyer: ${state.user.name}`, `Delivery city set to ${state.user.location}. Direct checkout is unlocked.`);
+      } else if (state.user.role === 'farmer') {
+        // Update farmer name on owned products
+        state.products.forEach(p => {
+          if (p.ownedByDemoFarmer) {
+            p.farmer = state.user.name;
+            p.village = state.user.location;
+          }
+        });
+        renderMarketplace();
+        renderFarmerOwnedCrops();
+        navigateTo('farmer');
+        showToast(`Signed in as Farmer: ${state.user.name}`, `Price control & live IoT CCTV unlocked for ${state.user.location}.`);
+      } else if (state.user.role === 'admin') {
+        navigateTo('admin');
+        showToast(`Signed in as Officer: ${state.user.name}`, `${state.user.location} Smart Agri-Card terminal ready.`);
+      }
+    }
+
+    function signOutUser() {
+      state.user = null;
+      closeProfileModal();
+      syncAllUIForAuth();
+      navigateTo('marketplace');
+      showToast('Signed Out', 'You are now browsing as a Guest Visitor.');
+    }
+
+    function syncAllUIForAuth() {
+      const guestBtns = document.getElementById('guest-role-buttons');
+      const sessionPill = document.getElementById('active-session-pill');
+      const sessionText = document.getElementById('session-pill-text');
+      const sessionDot = document.getElementById('session-dot');
+
+      const buyerStrip = document.getElementById('buyer-dashboard-strip');
+      const basketSignin = document.getElementById('basket-signin-prompt');
+      const basketBadge = document.getElementById('basket-buyer-badge');
+
+      const farmerLock = document.getElementById('farmer-locked-banner');
+      const farmerActive = document.getElementById('farmer-active-banner');
+      const farmerPricing = document.getElementById('farmer-pricing-panel');
+
+      if (!state.user) {
+        guestBtns.classList.remove('hidden');
+        sessionPill.classList.add('hidden');
+        sessionPill.classList.remove('flex');
+
+        buyerStrip.classList.add('hidden');
+        basketSignin.classList.remove('hidden');
+        basketBadge.classList.add('hidden');
+
+        farmerLock.classList.remove('hidden');
+        farmerActive.classList.add('hidden');
+        farmerPricing.classList.add('hidden');
+        return;
+      }
+
+      // Logged-in Header Pill
+      guestBtns.classList.add('hidden');
+      sessionPill.classList.remove('hidden');
+      sessionPill.classList.add('flex');
+      sessionText.textContent = `${state.user.roleLabel} • ${state.user.name}`;
+      sessionDot.className = state.user.role === 'buyer'
+        ? 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse'
+        : state.user.role === 'farmer'
+          ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse'
+          : 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+
+      // Buyer Strip & Cart
+      if (state.user.role === 'buyer') {
+        buyerStrip.classList.remove('hidden');
+        document.getElementById('buyer-strip-title').textContent = `Welcome, ${state.user.name} — ${state.user.location}`;
+        document.getElementById('buyer-strip-phone').textContent = state.user.id;
+        const totalSaved = state.orders.reduce((sum, o) => sum + o.totalSaved, 0);
+        document.getElementById('buyer-total-saved').textContent = `₹${totalSaved}`;
+        document.getElementById('buyer-orders-badge').textContent = state.orders.length;
+
+        basketSignin.classList.add('hidden');
+        basketBadge.classList.remove('hidden');
+        document.getElementById('basket-buyer-dest').textContent = `${state.user.name} (${state.user.location})`;
+      } else {
+        buyerStrip.classList.add('hidden');
+        basketSignin.classList.remove('hidden');
+        basketBadge.classList.add('hidden');
+      }
+
+      // Farmer Portal Unlock
+      if (state.user.role === 'farmer') {
+        farmerLock.classList.add('hidden');
+        farmerActive.classList.remove('hidden');
+        farmerPricing.classList.remove('hidden');
+        document.getElementById('farmer-banner-name').textContent = `${state.user.name} — ${state.user.location}`;
+        renderFarmerOwnedCrops();
+      } else {
+        farmerLock.classList.remove('hidden');
+        farmerActive.classList.add('hidden');
+        farmerPricing.classList.add('hidden');
+      }
+    }
+
+    function openProfileModal() {
+      if (!state.user) return;
+      document.getElementById('profile-role-badge').textContent = `${state.user.roleLabel} Account`;
+      document.getElementById('profile-modal-name').textContent = state.user.name;
+      document.getElementById('profile-details-list').innerHTML = `
+        <div class="flex justify-between py-1 border-b border-slate-200"><span class="text-slate-500">ID / Phone:</span><strong class="font-mono text-[#14532d]">${state.user.id}</strong></div>
+        <div class="flex justify-between py-1 border-b border-slate-200"><span class="text-slate-500">Location / Center:</span><strong class="text-[#14532d]">${state.user.location}</strong></div>
+        <div class="pt-1 text-emerald-800 font-semibold">${state.user.extra}</div>
+      `;
+      const modal = document.getElementById('profile-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profile-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function goToRolePortal() {
+      if (!state.user) return;
+      const target = state.user.role === 'buyer' ? 'marketplace' : state.user.role;
+      closeProfileModal();
+      navigateTo(target);
+    }
+
+    // 5. MARKETPLACE & BASKET RENDERING
+    function setCategoryFilter(cat) {
+      state.category = cat;
+      document.querySelectorAll('.cat-btn').forEach(btn => {
+        if (btn.getAttribute('data-cat') === cat) {
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-[#14532d] text-white shadow-sm transition';
+        } else {
+          btn.className = 'cat-btn px-4 py-2 rounded-xl text-sm font-semibold bg-white text-[#14532d] border border-emerald-200 hover:bg-emerald-50 transition';
+        }
+      });
+      renderMarketplace();
+    }
+
+    function renderMarketplace() {
+      const grid = document.getElementById('marketplace-grid');
+      const query = (document.getElementById('market-search-input').value || '').trim().toLowerCase();
+
+      const filtered = state.products.filter(p => {
+        const matchesCat = state.category === 'All' || p.category === state.category;
+        const matchesQuery = !query ||
+          p.name.toLowerCase().includes(query) ||
+          p.tamil.toLowerCase().includes(query) ||
+          p.village.toLowerCase().includes(query) ||
+          p.farmer.toLowerCase().includes(query);
+        return matchesCat && matchesQuery;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white rounded-2xl border border-emerald-100 text-slate-500 text-sm">No matching produce found.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const saveAmount = Math.max(0, p.marketPrice - p.farmPrice);
+        return `
+          <div class="bg-white rounded-2xl border border-emerald-100 shadow-sm hover:shadow-md transition overflow-hidden flex flex-col justify-between group">
+            <div>
+              <div class="relative h-48 bg-emerald-950 overflow-hidden">
+                <img
+                  src="${p.image}"
+                  onerror="this.onerror=null;this.src='https://placehold.co/700x450/14532d/FFFFFF?text=${encodeURIComponent(p.name)}';"
+                  alt="${p.name}"
+                  class="w-full h-full object-cover group-hover:scale-105 transition duration-500"
+                />
+                <span class="absolute top-3 left-3 bg-[#d97706] text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow">
+                  Farmer Fixed Price
+                </span>
+                <span class="absolute top-3 right-3 bg-black/75 border border-emerald-400/50 text-emerald-200 text-xs font-bold px-2.5 py-1 rounded-full">
+                  Soil: ${p.soilScore}/100
+                </span>
+                <span class="absolute bottom-2.5 right-3 bg-black/75 text-white text-[10px] font-semibold px-2 py-0.5 rounded-md">
+                  Stock: ${p.stock} ${p.unit}
+                </span>
+              </div>
+
+              <div class="p-5 space-y-2.5">
+                <div>
+                  <h3 class="font-bold text-lg text-[#14532d] leading-snug">${p.name}</h3>
+                  <p class="text-xs font-semibold text-[#15803d]">${p.tamil}</p>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-600 bg-[#f8faf9] px-3 py-2 rounded-xl">
+                  <span>Farmer <strong>${p.farmer}</strong> • ${p.village}</span>
+                  <span class="text-[10px] font-mono text-slate-400">${p.updatedAt}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-5 py-4 bg-[#f8faf9] border-t border-emerald-100 flex items-center justify-between">
+              <div>
+                <div class="flex items-baseline gap-2">
+                  <span class="text-xl font-extrabold text-[#14532d]">₹${p.farmPrice}<span class="text-xs font-normal">/${p.unit}</span></span>
+                  <span class="text-xs text-slate-400 line-through">₹${p.marketPrice}/${p.unit}</span>
+                </div>
+                <span class="text-[11px] font-semibold text-emerald-700">Save ₹${saveAmount}/${p.unit} direct</span>
+              </div>
+              <button type="button" onclick="addItemToBasket(${p.id})" class="bg-[#14532d] hover:bg-[#15803d] text-white font-semibold px-4 py-2.5 rounded-xl text-xs shadow-sm transition">
+                + Add to Basket
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function addItemToBasket(productId) {
+      const prod = state.products.find(p => p.id === productId);
+      if (!prod) return;
+      const existing = state.basket.find(b => b.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.basket.push({ id: productId, qty: 1 });
+      }
+      renderBasket();
+      toggleBasketDrawer(true);
+    }
+
+    function changeBasketQty(productId, delta) {
+      const item = state.basket.find(b => b.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        state.basket = state.basket.filter(b => b.id !== productId);
+      }
+      renderBasket();
+    }
+
+    function renderBasket() {
+      const list = document.getElementById('basket-items-list');
+      const badge = document.getElementById('basket-count-badge');
+      const totalQty = state.basket.reduce((sum, b) => sum + b.qty, 0);
+      badge.textContent = totalQty;
+
+      if (state.basket.length === 0) {
+        list.innerHTML = `<div class="text-center py-12 text-slate-400 text-sm">Your farm basket is empty.</div>`;
+        document.getElementById('basket-total-val').textContent = '₹0';
+        document.getElementById('basket-savings-val').textContent = '₹0';
+        return;
+      }
+
+      let total = 0;
+      let savings = 0;
+
+      list.innerHTML = state.basket.map(item => {
+        const prod = state.products.find(p => p.id === item.id);
+        if (!prod) return '';
+        total += prod.farmPrice * item.qty;
+        savings += Math.max(0, prod.marketPrice - prod.farmPrice) * item.qty;
+        return `
+          <div class="p-3.5 rounded-2xl border border-emerald-100 bg-white flex items-center justify-between gap-3">
+            <div>
+              <div class="font-bold text-sm text-[#14532d]">${prod.name}</div>
+              <div class="text-xs text-slate-500">Farmer ${prod.farmer} • ₹${prod.farmPrice}/${prod.unit}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="changeBasketQty(${prod.id}, -1)" class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-sm">-</button>
+              <span class="text-sm font-bold w-6 text-center">${item.qty}</span>
+              <button type="button" onclick="changeBasketQty(${prod.id}, 1)" class="w-7 h-7 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-[#14532d] font-bold text-sm">+</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('basket-total-val').textContent = `₹${total}`;
+      document.getElementById('basket-savings-val').textContent = `₹${savings}`;
+    }
+
+    function toggleBasketDrawer(open) {
+      const drawer = document.getElementById('basket-drawer');
+      const backdrop = document.getElementById('basket-backdrop');
+      if (open) {
+        backdrop.classList.remove('hidden');
+        drawer.classList.remove('translate-x-full');
+      } else {
+        backdrop.classList.add('hidden');
+        drawer.classList.add('translate-x-full');
+      }
+    }
+
+    function checkoutDirectOrder() {
+      if (state.basket.length === 0) return;
+      if (!state.user || state.user.role !== 'buyer') {
+        toggleBasketDrawer(false);
+        openLoginModal('buyer');
+        showToast('Buyer Login Required', 'Please sign in as a Buyer to complete your direct farm order.');
+        return;
+      }
+
+      let totalPaid = 0;
+      let totalSaved = 0;
+      const itemsSummary = [];
+
+      state.basket.forEach(item => {
+        const prod = state.products.find(p => p.id === item.id);
+        if (!prod) return;
+        totalPaid += prod.farmPrice * item.qty;
+        totalSaved += Math.max(0, prod.marketPrice - prod.farmPrice) * item.qty;
+        prod.stock = Math.max(0, prod.stock - item.qty);
+        itemsSummary.push({
+          name: prod.name,
+          farmer: prod.farmer,
+          qty: item.qty,
+          price: prod.farmPrice,
+          unit: prod.unit
+        });
+      });
+
+      const orderId = 'ORD-TN-' + Math.floor(1000 + Math.random() * 9000);
+      state.orders.unshift({
+        orderId,
+        date: 'Just Now',
+        status: 'Harvested • Direct Farm Dispatch',
+        totalPaid,
+        totalSaved,
+        items: itemsSummary
+      });
+
+      state.basket = [];
+      renderBasket();
+      renderMarketplace();
+      renderFarmerOwnedCrops();
+      syncAllUIForAuth();
+      toggleBasketDrawer(false);
+      showToast(`Order ${orderId} Confirmed!`, `₹${totalPaid} settled directly to farmers. Saved ₹${totalSaved} vs middleman market.`);
+      openOrdersModal();
+    }
+
+    function openOrdersModal() {
+      const container = document.getElementById('orders-list-container');
+      container.innerHTML = state.orders.map(ord => `
+        <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-2xs space-y-2.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
+            <div>
+              <span class="font-mono font-extrabold text-xs text-[#14532d]">${ord.orderId}</span>
+              <span class="ml-2 bg-emerald-100 text-emerald-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">${ord.status}</span>
+              <div class="text-[11px] text-slate-500 mt-0.5">${ord.date}</div>
+            </div>
+            <div class="text-right">
+              <div class="text-base font-extrabold text-[#14532d]">₹${ord.totalPaid}</div>
+              <div class="text-[10px] font-bold text-emerald-700">Saved ₹${ord.totalSaved}</div>
+            </div>
+          </div>
+          <div class="space-y-1 text-xs">
+            ${ord.items.map(it => `
+              <div class="flex justify-between">
+                <span><strong>${it.name}</strong> (${it.qty} ${it.unit} × ₹${it.price}) — Farmer ${it.farmer}</span>
+                <span class="font-bold">₹${it.qty * it.price}</span>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      const modal = document.getElementById('orders-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeOrdersModal() {
+      const modal = document.getElementById('orders-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // 6. FARMER DIRECT PRICE FIXING & NEW HARVEST LISTING
+    function renderFarmerOwnedCrops() {
+      const grid = document.getElementById('farmer-owned-crops-grid');
+      if (!grid) return;
+
+      const owned = state.products.filter(p => p.ownedByDemoFarmer);
+      grid.innerHTML = owned.map(p => `
+        <div class="rounded-2xl border border-emerald-200 bg-[#f8faf9] p-4 flex flex-col justify-between gap-3">
+          <div class="flex items-start gap-3.5">
+            <img
+              src="${p.image}"
+              onerror="this.onerror=null;this.src='https://placehold.co/200x200/14532d/FFFFFF?text=Crop';"
+              alt="${p.name}"
+              class="w-16 h-16 rounded-xl object-cover border border-emerald-200 shrink-0"
+            />
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="text-[10px] font-extrabold bg-emerald-100 text-[#14532d] px-2 py-0.5 rounded-full">Soil: ${p.soilScore}/100</span>
+                <span class="text-[10px] font-mono text-slate-500">${p.updatedAt}</span>
+              </div>
+              <h4 class="font-extrabold text-base text-[#14532d] truncate mt-1">${p.name}</h4>
+              <p class="text-xs text-[#15803d] font-medium">${p.tamil}</p>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-xl p-3 border border-emerald-100 space-y-3">
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Direct Price (₹/${p.unit})</label>
+                <div class="flex items-center gap-1">
+                  <button type="button" onclick="adjustFarmerPriceInput(${p.id}, -2)" class="w-8 h-8 rounded-lg bg-slate-100 hover:bg-slate-200 font-extrabold text-xs">-2</button>
+                  <input id="f-price-${p.id}" type="number" min="1" value="${p.farmPrice}" class="w-full py-1.5 rounded-lg border-2 border-[#15803d] text-sm font-extrabold text-center text-[#14532d]" />
+                  <button type="button" onclick="adjustFarmerPriceInput(${p.id}, 2)" class="w-8 h-8 rounded-lg bg-emerald-100 hover:bg-emerald-200 font-extrabold text-xs">+2</button>
+                </div>
+              </div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-500 mb-1">Available Stock (${p.unit})</label>
+                <input id="f-stock-${p.id}" type="number" min="1" value="${p.stock}" class="w-full px-3 py-1.5 rounded-lg border border-slate-300 text-sm font-bold text-[#14532d]" />
+              </div>
+            </div>
+            <button type="button" onclick="publishFarmerPriceChange(${p.id})" class="w-full bg-[#15803d] hover:bg-[#14532d] text-white font-bold py-2 rounded-xl text-xs transition">
+              Publish Price to Market
+            </button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function adjustFarmerPriceInput(id, delta) {
+      const inp = document.getElementById(`f-price-${id}`);
+      if (!inp) return;
+      const val = Math.max(1, (parseFloat(inp.value) || 1) + delta);
+      inp.value = val;
+    }
+
+    function publishFarmerPriceChange(id) {
+      const prod = state.products.find(p => p.id === id);
+      if (!prod) return;
+      const newPrice = Math.max(1, parseFloat(document.getElementById(`f-price-${id}`).value) || prod.farmPrice);
+      const newStock = Math.max(1, parseInt(document.getElementById(`f-stock-${id}`).value, 10) || prod.stock);
+
+      prod.farmPrice = newPrice;
+      prod.stock = newStock;
+      prod.updatedAt = 'Just now';
+
+      renderFarmerOwnedCrops();
+      renderMarketplace();
+      renderBasket();
+      populateAdminCropDropdown();
+      showToast(`Price Updated to ₹${newPrice}/${prod.unit}!`, `${prod.name} is now live on the Direct Marketplace.`);
+    }
+
+    function handleAddNewHarvest(event) {
+      event.preventDefault();
+      const raw = document.getElementById('new-harvest-name').value.trim();
+      const parts = raw.split('/');
+      const eng = parts[0].trim();
+      const tam = parts[1] ? parts[1].trim() : 'புதிய பண்ணை விளைபொருள்';
+      const cat = document.getElementById('new-harvest-cat').value;
+      const price = Math.max(1, parseFloat(document.getElementById('new-harvest-price').value) || 35);
+      const market = Math.max(price + 5, parseFloat(document.getElementById('new-harvest-market').value) || price + 15);
+      const stock = Math.max(5, parseInt(document.getElementById('new-harvest-stock').value, 10) || 100);
+
+      state.products.unshift({
+        id: Date.now(),
+        name: eng,
+        tamil: tam,
+        category: cat,
+        farmer: state.user ? state.user.name : 'Murugan K.',
+        village: state.user ? state.user.location : 'Pollachi, Coimbatore',
+        soilScore: 95,
+        farmPrice: price,
+        marketPrice: market,
+        unit: 'kg',
+        stock: stock,
+        ownedByDemoFarmer: true,
+        updatedAt: 'Just now',
+        image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80'
+      });
+
+      document.getElementById('new-harvest-name').value = '';
+      renderFarmerOwnedCrops();
+      renderMarketplace();
+      populateAdminCropDropdown();
+      showToast(`Published "${eng}" at ₹${price}/kg!`, 'Your new harvest is now live at the top of the marketplace.');
+    }
+
+    // 7. NIGHT CCTV WILDLIFE SIREN & AI PEST SCANNER
+    function playSirenTone() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(980, ctx.currentTime + 0.25);
+        osc.frequency.exponentialRampToValueAtTime(660, ctx.currentTime + 0.5);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.55);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.55);
+      } catch (e) {}
+    }
+
+    function triggerNightMonkeyAlert() {
+      playSirenTone();
+      document.getElementById('night-cctv-badge').textContent = 'LIVE INTRUSION: MONKEY';
+      document.getElementById('night-cctv-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white animate-pulse';
+      document.getElementById('night-cctv-box').classList.add('siren-active', 'border-red-500');
+      document.getElementById('monkey-ai-box').classList.remove('hidden');
+      document.getElementById('night-clear-overlay').classList.add('hidden');
+      document.getElementById('night-sms-alert').classList.remove('hidden');
+      document.getElementById('siren-hud-label').textContent = 'ACOUSTIC SIREN TRIGGERED';
+      document.getElementById('siren-hud-label').className = 'text-yellow-300 font-bold';
+    }
+
+    function silenceNightSiren() {
+      document.getElementById('night-cctv-badge').textContent = 'Night Guard: Clear';
+      document.getElementById('night-cctv-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      document.getElementById('night-cctv-box').classList.remove('siren-active', 'border-red-500');
+      document.getElementById('monkey-ai-box').classList.add('hidden');
+      document.getElementById('night-clear-overlay').classList.remove('hidden');
+      document.getElementById('night-sms-alert').classList.add('hidden');
+      document.getElementById('siren-hud-label').textContent = 'SIREN: STANDBY';
+      document.getElementById('siren-hud-label').className = 'text-emerald-300 font-bold';
+    }
+
+    setInterval(() => {
+      const clock = document.getElementById('night-clock-display');
+      if (clock) {
+        const sec = String(new Date().getSeconds()).padStart(2, '0');
+        clock.textContent = `02:14:${sec} AM • IR-850nm`;
+      }
+    }, 1000);
+
+    function simulatePestScan() {
+      document.getElementById('pest-status-badge').textContent = 'ALERT: Pest Detected!';
+      document.getElementById('pest-status-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 animate-pulse';
+      document.getElementById('pest-normal-reticle').classList.add('hidden');
+      document.getElementById('pest-detected-reticle').classList.remove('hidden');
+      document.getElementById('pest-cam-box').classList.add('border-red-500');
+      document.getElementById('pest-remedy-card').classList.remove('hidden');
+      document.getElementById('iot-crop-status').textContent = 'Alert (Block B)';
+      document.getElementById('iot-crop-status').className = 'text-2xl font-extrabold text-red-600 mt-1';
+    }
+
+    function clearPestScan() {
+      document.getElementById('pest-status-badge').textContent = 'Healthy Canopy';
+      document.getElementById('pest-status-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      document.getElementById('pest-normal-reticle').classList.remove('hidden');
+      document.getElementById('pest-detected-reticle').classList.add('hidden');
+      document.getElementById('pest-cam-box').classList.remove('border-red-500');
+      document.getElementById('pest-remedy-card').classList.add('hidden');
+      document.getElementById('iot-crop-status').textContent = 'Healthy (96%)';
+      document.getElementById('iot-crop-status').className = 'text-2xl font-extrabold text-[#15803d] mt-1';
+    }
+
+    // 8. ADMIN SMART AGRI-CARD SETTLEMENT TERMINAL
+    function populateAdminCropDropdown() {
+      const sel = document.getElementById('admin-crop-select');
+      if (!sel) return;
+      sel.innerHTML = state.products.map(p =>
+        `<option value="${p.farmPrice}" data-name="${p.name}">${p.name} (${p.tamil}) — ₹${p.farmPrice}/${p.unit}</option>`
+      ).join('');
+      recalculateAdminSettlement();
+    }
+
+    function selectAgriCard(cardId) {
+      document.getElementById('agri-card-input').value = cardId;
+      scanEnteredAgriCard();
+    }
+
+    function scanEnteredAgriCard() {
+      const rawId = (document.getElementById('agri-card-input').value || '').trim().toUpperCase();
+      state.selectedCardId = rawId || 'TN-AGRI-1042';
+      const card = agriCardsDB[state.selectedCardId] || {
+        id: state.selectedCardId,
+        name: 'Subramanian (சுப்பிரமணியன்)',
+        village: 'Coimbatore',
+        bank: 'Indian Bank •••• 5012'
+      };
+      document.getElementById('card-holder-name').textContent = card.name;
+      document.getElementById('card-holder-id').textContent = `ID: ${card.id} • ${card.village}`;
+      document.getElementById('card-holder-bank').textContent = `Bank: ${card.bank} (Direct DBT)`;
+      document.getElementById('admin-receipt-box').classList.add('hidden');
+      recalculateAdminSettlement();
+    }
+
+    function recalculateAdminSettlement() {
+      const sel = document.getElementById('admin-crop-select');
+      const rate = parseFloat(sel.value) || 28;
+      const weight = parseFloat(document.getElementById('admin-weight-input').value) || 0;
+      const total = rate * weight;
+      const card = agriCardsDB[state.selectedCardId] || { bank: 'Indian Bank •••• 5012' };
+
+      document.getElementById('admin-payout-total').textContent = `₹${total.toLocaleString('en-IN')}.00`;
+      document.getElementById('admin-payout-sub').textContent = `${weight} kg × ₹${rate}/kg → Direct NEFT/UPI to ${card.bank}`;
+    }
+
+    function executeBankSettlement() {
+      const sel = document.getElementById('admin-crop-select');
+      const cropName = sel.options[sel.selectedIndex].getAttribute('data-name') || 'Produce';
+      const rate = parseFloat(sel.value) || 28;
+      const weight = parseFloat(document.getElementById('admin-weight-input').value) || 0;
+      const total = rate * weight;
+      const card = agriCardsDB[state.selectedCardId] || {
+        id: state.selectedCardId,
+        name: 'Subramanian',
+        bank: 'Indian Bank •••• 5012'
+      };
+
+      const txnId = 'TXN-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('admin-receipt-txn').textContent = txnId;
+      document.getElementById('admin-receipt-text').innerHTML = `
+        <strong>Farmer:</strong> ${card.name} (${card.id})<br/>
+        <strong>Produce Verified:</strong> ${weight} kg of ${cropName} @ ₹${rate}/kg<br/>
+        <strong>Direct Settlement:</strong> ₹${total.toLocaleString('en-IN')}.00 credited directly to <strong>${card.bank}</strong>.
+      `;
+      document.getElementById('admin-receipt-box').classList.remove('hidden');
+      showToast('Bank Transfer Settled!', `₹${total.toLocaleString('en-IN')} credited directly to ${card.name}'s bank account.`);
+    }
+
+    // 9. BILINGUAL VOICE-AI ASSISTANT
+    const voiceResponses = {
+      price: {
+        q: "இன்று தக்காளி விலை என்ன? (Today's tomato price?)",
+        ta: "இன்று பொள்ளாச்சி நேரடி சந்தையில் நாட்டுத் தக்காளி கிலோ ₹28-க்கு விற்பனையாகிறது. இடைத்தரகர்கள் இல்லாமல் முழுத் தொகையும் உங்களுக்கு கிடைக்கும்.",
+        en: "Today's direct farm-gate price for Country Tomatoes is ₹28/kg with zero middleman commission."
+      },
+      soil: {
+        q: "என் நிலத்தின் மண் வளம் எப்படி உள்ளது? (How is my soil fertility?)",
+        ta: "உங்கள் நிலத்தின் மண் வளம் 94/100 ஆக மிகச் சிறப்பாக உள்ளது. ஈரப்பதம் 68% மற்றும் NPK சத்துக்கள் சமநிலையில் உள்ளன.",
+        en: "Your field's Soil Fertility Score is 94/100 with 68% moisture and balanced NPK nutrients."
+      },
+      pest: {
+        q: "பூச்சி தாக்குதலுக்கு என்ன மருந்து? (Pest attack remedy?)",
+        ta: "பிரிவு B-ல் இலைப் பேன் ஆரம்ப நிலையில் உள்ளது. ஒரு லிட்டர் தண்ணீருக்கு 3 மி.லி வேப்ப எண்ணெய் கலந்து காலை 9 மணிக்குள் தெளிக்கவும்.",
+        en: "Early Aphid activity was spotted in Sector B. Spray 3ml of organic Neem Oil per liter of water before 9:00 AM."
+      },
+      night: {
+        q: "நேற்று இரவு விலங்கு வந்ததா? (Night animal intrusion?)",
+        ta: "இரவு 2:14 மணிக்கு வடக்கு வேலி அருகே குரங்கு நடமாட்டம் கண்டறியப்பட்டு, தானியங்கி சைரன் ஒலிக்கப்பட்டு விரட்டப்பட்டது.",
+        en: "At 2:14 AM, monkey movement was detected near the North fence and automatically deterred by the acoustic siren."
+      }
+    };
+
+    function toggleVoiceModal(open) {
+      const modal = document.getElementById('voice-modal');
+      if (open) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function appendVoiceChat(question, taText, enText) {
+      const box = document.getElementById('voice-messages-box');
+      const wave = document.getElementById('voice-wave-bars');
+      const status = document.getElementById('voice-status-label');
+
+      box.innerHTML += `
+        <div class="bg-[#14532d] text-white rounded-2xl p-3 text-xs ml-8">
+          <div class="font-bold text-amber-300 mb-0.5">Farmer Query:</div>
+          <p>${question}</p>
+        </div>
+      `;
+
+      wave.classList.remove('hidden');
+      wave.classList.add('flex');
+      status.textContent = 'Speaking Tamil & English reply...';
+
+      setTimeout(() => {
+        box.innerHTML += `
+          <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-[#14532d] space-y-1 mr-4">
+            <div class="font-bold text-[#15803d]">Uzhavan Voice-AI:</div>
+            <p class="font-medium">${taText}</p>
+            <p class="text-slate-600 border-t border-emerald-200/60 pt-1">${enText}</p>
+          </div>
+        `;
+        box.scrollTop = box.scrollHeight;
+
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(enText);
+          u.rate = 0.95;
+          window.speechSynthesis.speak(u);
+        }
+
+        setTimeout(() => {
+          wave.classList.add('hidden');
+          wave.classList.remove('flex');
+          status.textContent = 'Ready — Tap a Tamil or English voice prompt below';
+        }, 1600);
+      }, 400);
+    }
+
+    function runVoicePreset(key) {
+      const item = voiceResponses[key];
+      if (item) appendVoiceChat(item.q, item.ta, item.en);
+    }
+
+    function submitCustomVoiceQuery(event) {
+      event.preventDefault();
+      const inp = document.getElementById('voice-text-input');
+      const q = inp.value.trim();
+      if (!q) return;
+      inp.value = '';
+      appendVoiceChat(
+        q,
+        "உங்கள் கேள்வி பதிவு செய்யப்பட்டது. மண் வளம் 94/100 ஆக உள்ளது மற்றும் நேரடி சந்தை விலைகள் புதுப்பிக்கப்பட்டுள்ளன.",
+        "Query processed! Field soil fertility is 94/100 and live direct marketplace rates are active."
+      );
+    }
+
+    // 10. INITIAL BOOTSTRAP
+    document.addEventListener('DOMContentLoaded', () => {
+      syncAllUIForAuth();
+      renderMarketplace();
+      renderBasket();
+      populateAdminCropDropdown();
+    });
+  </script>
+</body>
+</html>
