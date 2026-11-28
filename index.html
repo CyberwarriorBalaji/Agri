@@ -112,6 +112,11 @@
             <span class="hidden sm:inline" data-i18n="navFarmerLogin">Farmer Login</span>
             <span class="sm:hidden">Farmer</span>
           </button>
+          <button type="button" onclick="openLoginModal('delivery')" class="bg-purple-700 hover:bg-purple-600 border border-purple-400/40 text-white px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+            <span class="hidden sm:inline" data-i18n="navDeliveryLogin">Delivery Login</span>
+            <span class="sm:hidden">Delivery</span>
+          </button>
           <button type="button" onclick="openLoginModal('admin')" class="bg-[#d97706] hover:bg-amber-600 border border-amber-300/40 text-white px-2.5 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 transition">
             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
             <span class="hidden sm:inline" data-i18n="navAdminLogin">Admin Login</span>
@@ -153,6 +158,10 @@
         <button type="button" id="nav-tab-farmer" onclick="navigateTo('farmer')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-emerald-100 hover:bg-emerald-800/70 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
           <span data-i18n="navFarmer">Farmer Portal & IoT</span>
+        </button>
+        <button type="button" id="nav-tab-delivery" onclick="navigateTo('delivery')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-emerald-100 hover:bg-emerald-800/70 transition flex items-center gap-2">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
+          <span data-i18n="navDelivery">Delivery Logistics</span>
         </button>
         <button type="button" id="nav-tab-admin" onclick="navigateTo('admin')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-emerald-100 hover:bg-emerald-800/70 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
@@ -201,6 +210,9 @@
             </button>
             <button type="button" onclick="openLoginModal('farmer')" class="bg-[#15803d] hover:bg-emerald-600 border border-emerald-400/40 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
               <span data-i18n="heroFarmerBtn">Farmer Login (Fix Prices & CCTV)</span>
+            </button>
+            <button type="button" onclick="openLoginModal('delivery')" class="bg-purple-700 hover:bg-purple-600 border border-purple-400/40 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+              <span data-i18n="heroDeliveryBtn">Delivery Login (Farm-to-Door)</span>
             </button>
             <button type="button" onclick="openLoginModal('admin')" class="bg-[#d97706] hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
               <span data-i18n="heroAdminBtn">Admin Login (Smart Agri-Card)</span>
@@ -274,7 +286,240 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- VIEW 2: FARMER PORTAL (PRICE CONTROL + IOT + NIGHT CAM) -->
+    <!-- VIEW 3: DELIVERY PARTNER / LOGISTICS PORTAL             -->
+    <!-- ======================================================= -->
+    <section id="view-delivery" class="hidden space-y-6">
+      <!-- Delivery Partner Login Gate Banner (Shown if NOT logged in as Delivery) -->
+      <div id="delivery-locked-banner" class="bg-purple-50 border-2 border-purple-400 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-800" data-i18n="deliveryLockBadge">Delivery Partner Authentication Required</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#14532d]" data-i18n="deliveryLockTitle">Sign in as Delivery Partner Aravind S. to Manage Farm Pickups & Doorstep Deliveries</h2>
+          <p class="text-xs sm:text-sm text-slate-700" data-i18n="deliveryLockDesc">
+            Verify farm-gate harvests, update live cold-chain transit stages, confirm Buyer OTP at delivery, and earn direct logistics payouts.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="instantDemoLogin('delivery')" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+            Login as Delivery Partner Aravind (1-Click)
+          </button>
+          <button type="button" onclick="openLoginModal('delivery')" class="bg-[#14532d] hover:bg-emerald-900 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+            Custom Delivery Login
+          </button>
+        </div>
+      </div>
+
+      <!-- Authenticated Delivery Partner Header Banner -->
+      <div id="delivery-active-banner" class="hidden bg-purple-950 text-white rounded-2xl p-5 sm:p-6 border border-purple-500/40 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-purple-700 border border-purple-400/50 text-white font-extrabold text-xl flex items-center justify-center shrink-0">
+            AS
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Active Logistics Partner • ID: DLV-TN-408</span>
+              <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full">On Duty • Cold-Chain Verified</span>
+            </div>
+            <h2 id="delivery-banner-name" class="text-xl sm:text-2xl font-extrabold text-white">Aravind S. (TN-37-BZ-4821)</h2>
+            <p id="delivery-banner-route" class="text-xs text-purple-200">Vehicle: Tata Ace Mini Truck • Pollachi → Chennai Route • Phone: +91 94432 18765</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 bg-white/10 text-purple-100 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>GPS Route Active</span>
+          </span>
+          <button type="button" onclick="signOutUser()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Driver Shift & Logistics KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Active Deliveries</span>
+          <div id="dlv-kpi-active" class="text-3xl font-extrabold text-purple-800 mt-1">2</div>
+          <p class="text-xs text-purple-700 font-medium mt-1">● Assigned & In-Transit</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Completed Deliveries</span>
+          <div id="dlv-kpi-completed" class="text-3xl font-extrabold text-[#14532d] mt-1">1</div>
+          <p class="text-xs text-emerald-700 font-medium mt-1">✓ 100% OTP Verified</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Today's Logistics Earnings</span>
+          <div id="dlv-kpi-earnings" class="text-3xl font-extrabold text-[#d97706] mt-1">₹180</div>
+          <p class="text-xs text-slate-600 font-medium mt-1">Direct UPI Payout • 0% Cut</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Cold-Chain Freshness</span>
+          <div class="text-3xl font-extrabold text-[#15803d] mt-1">99%</div>
+          <p class="text-xs text-emerald-700 font-medium mt-1">Crate Temp: 14°C • Optimal</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE GPS FARM-TO-DOORSTEP ROUTE MAP -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-900 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-purple-600 animate-ping"></span> Live Farm & Route GPS Map
+              </span>
+              <span id="map-selected-order-badge" class="font-mono text-xs font-extrabold bg-[#14532d] text-white px-2.5 py-0.5 rounded-md">
+                ORD-TN-9108
+              </span>
+            </div>
+            <h3 id="map-route-headline" class="text-lg sm:text-xl font-extrabold text-[#14532d] mt-1">
+              Murugan Farm, Pollachi → Anna Nagar, Chennai
+            </h3>
+            <p id="map-route-subline" class="text-xs text-slate-600">
+              Farmer GPS: 10.6609° N, 77.0048° E • Status: Assigned (Ready for Farm Pickup)
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="map-external-gmaps-link" href="https://www.google.com/maps/dir/?api=1&origin=10.6609,77.0048&destination=13.0850,80.2101" target="_blank" rel="noopener noreferrer" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+              <span>Open Turn-by-Turn GPS</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Interactive Vector Map Canvas -->
+          <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border-2 border-emerald-900/20 bg-[#e8f2ec] min-h-[290px] sm:min-h-[330px] select-none">
+            <svg viewBox="0 0 800 360" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cde0d4" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#15803d"/>
+                  <stop offset="50%" stop-color="#7e22ce"/>
+                  <stop offset="100%" stop-color="#0369a1"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Map Terrain & Grid -->
+              <rect width="800" height="360" fill="#eef6f1"/>
+              <rect width="800" height="360" fill="url(#mapGrid)"/>
+
+              <!-- Bay of Bengal Coastline Accent (Right Edge) -->
+              <path d="M 670 0 Q 650 110 685 210 T 650 360 L 800 360 L 800 0 Z" fill="#cbe5f6" opacity="0.85"/>
+              <text x="705" y="185" fill="#0369a1" font-size="11" font-weight="700" opacity="0.65" transform="rotate(78 705,185)">BAY OF BENGAL</text>
+
+              <!-- Green Agricultural Belts -->
+              <ellipse cx="175" cy="245" rx="95" ry="55" fill="#bbf7d0" opacity="0.55"/>
+              <ellipse cx="410" cy="215" rx="85" ry="48" fill="#bbf7d0" opacity="0.5"/>
+              <text x="125" y="290" fill="#15803d" font-size="10" font-weight="700" opacity="0.7">WESTERN GHATS AGRO ZONE</text>
+
+              <!-- Secondary District Highways -->
+              <path d="M 60 280 Q 260 270 430 220 T 720 120" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 180 60 Q 340 160 510 195 T 690 290" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- Active Farm-to-Consumer Route Dashed Track -->
+              <path id="svg-route-base" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+              <path id="svg-route-active" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
+
+              <!-- Waypoint Hub: Salem / Trichy Cold-Chain Checkpoint -->
+              <circle cx="395" cy="182" r="6" fill="#ffffff" stroke="#7e22ce" stroke-width="3"/>
+              <rect x="335" y="194" width="120" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+              <text id="svg-hub-label" x="395" y="207" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">NH-544 Cold-Chain Hub</text>
+
+              <!-- ORIGIN PIN: FARMER LOCATION -->
+              <g id="svg-farmer-pin" transform="translate(165, 245)">
+                <circle cx="0" cy="0" r="22" fill="#15803d" opacity="0.22"/>
+                <circle cx="0" cy="0" r="11" fill="#14532d" stroke="#ffffff" stroke-width="3"/>
+                <rect x="-82" y="-44" width="164" height="26" rx="8" fill="#14532d"/>
+                <text id="svg-farmer-pin-label" x="0" y="-27" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🌱 Murugan Farm, Pollachi</text>
+              </g>
+
+              <!-- DESTINATION PIN: BUYER LOCATION -->
+              <g id="svg-buyer-pin" transform="translate(625, 92)">
+                <circle cx="0" cy="0" r="20" fill="#0369a1" opacity="0.22"/>
+                <circle cx="0" cy="0" r="10" fill="#0369a1" stroke="#ffffff" stroke-width="3"/>
+                <rect x="-82" y="-42" width="164" height="26" rx="8" fill="#0369a1"/>
+                <text id="svg-buyer-pin-label" x="0" y="-25" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🏠 Priya N. • Chennai</text>
+              </g>
+
+              <!-- LIVE DELIVERY TRUCK GPS MARKER -->
+              <g id="svg-truck-marker" transform="translate(165, 245)">
+                <circle cx="0" cy="0" r="18" fill="#7e22ce" opacity="0.28"/>
+                <rect x="-16" y="-12" width="32" height="24" rx="8" fill="#7e22ce" stroke="#ffffff" stroke-width="2.5"/>
+                <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">🚚</text>
+                <rect x="-46" y="16" width="92" height="18" rx="5" fill="#581c87"/>
+                <text id="svg-truck-status-tag" x="0" y="28" text-anchor="middle" fill="#f3e8ff" font-size="9" font-weight="700">AT FARM GATE</text>
+              </g>
+            </svg>
+
+            <!-- Bottom Map Telemetry HUD -->
+            <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-xs">
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-[#14532d]">Distance: <span id="map-distance-val" class="font-mono">486 km</span></span>
+                <span class="text-slate-300">|</span>
+                <span class="font-bold text-purple-800">Est. Transit: <span id="map-eta-val" class="font-mono">6h 40m</span></span>
+              </div>
+              <span id="map-gps-coords" class="font-mono text-[11px] text-slate-600">Farm Pin: 10.6609° N, 77.0048° E</span>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Farmer Pickup Waypoint Card & Shipment Selector -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-3 bg-[#f8faf9] rounded-2xl p-4 border border-purple-100">
+            <div class="space-y-3">
+              <div class="bg-white rounded-xl p-3.5 border border-emerald-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-extrabold uppercase text-[#15803d]">Farmer Pickup Location</span>
+                  <span class="text-[10px] font-mono bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded">VERIFIED GPS</span>
+                </div>
+                <div id="map-card-farmer-farm" class="font-extrabold text-sm text-[#14532d]">Murugan Farm, Pollachi</div>
+                <div id="map-card-farmer-landmark" class="text-xs text-slate-600">Landmark: Near North Fence IoT Node-01, Coimbatore Dist.</div>
+                <div id="map-card-farmer-phone" class="text-xs font-mono text-slate-700 pt-0.5">Farmer Contact: Murugan K. (+91 98422 61904)</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3.5 border border-sky-200 space-y-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-sky-700">Consumer Drop-Off Pin</span>
+                <div id="map-card-buyer-loc" class="font-extrabold text-sm text-[#14532d]">Priya Natarajan, Anna Nagar, Chennai</div>
+                <div id="map-card-buyer-coords" class="text-xs font-mono text-slate-600">Drop Pin: 13.0850° N, 80.2101° E</div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-slate-200">
+              <div class="text-[10px] font-extrabold uppercase text-slate-500">Quick Switch Shipment on Map:</div>
+              <div id="map-shipment-pills" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Farm-to-Doorstep Delivery Queue -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block bg-purple-100 text-purple-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+              Live Farm-to-Doorstep Dispatch Queue
+            </span>
+            <h3 class="text-xl font-extrabold text-[#14532d]" data-i18n="deliveryQueueTitle">
+              Assigned Farm Pickups & Consumer Drop-Offs (நேரடி டெலிவரி வரிசை)
+            </h3>
+            <p class="text-xs text-slate-600">
+              Advance each shipment across the 4-stage pipeline. Buyer marketplace orders appear here automatically.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('marketplace')" class="bg-[#14532d] hover:bg-[#15803d] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+            + Place New Buyer Order to Test
+          </button>
+        </div>
+
+        <div id="delivery-queue-list" class="space-y-4">
+          <!-- Populated dynamically by renderDeliveryQueue() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 4: ADMIN / VILLAGE COORDINATOR (SMART AGRI-CARD)   -->
     <!-- ======================================================= -->
     <section id="view-farmer" class="hidden space-y-6">
       <!-- Farmer Login Prompt Banner (Shown if NOT logged in as Farmer) -->
@@ -480,51 +725,59 @@
             <button type="button" onclick="triggerNightMonkeyAlert()" class="bg-red-700 hover:bg-red-800 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm shadow transition">
               Trigger / Test Monkey Intrusion
             </button>
-            <button type="button" onclick="silenceNightSiren()" class="bg-[#14532d] hover:bg-emerald-900 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm shadow transition">
-              Silence Siren & Clear
+            <button type="button" onclick="resetNightMonkeyAlert()" class="bg-slate-800 hover:bg-slate-900 text-white font-semibold py-2.5 px-3 rounded-xl text-xs sm:text-sm shadow transition">
+              Reset Perimeter / Clear Alert
             </button>
           </div>
         </div>
 
-        <!-- Panel 2: AI Pest Detection Scanner -->
+        <!-- Panel 2: AI Crop Canopy & Pest Vision Scanner -->
         <div class="bg-white rounded-2xl p-5 sm:p-6 border border-emerald-100 shadow-sm flex flex-col justify-between space-y-4">
           <div class="flex items-center justify-between gap-2">
             <div>
-              <h3 class="text-lg font-bold text-[#14532d]">AI Crop Canopy & Pest Vision</h3>
-              <p class="text-xs text-slate-500">Sector B Optical Cam-02 • Real-time Leaf Disease Scan</p>
+              <h3 class="text-lg font-bold text-[#14532d]">AI Crop Canopy &amp; Pest Vision</h3>
+              <p class="text-xs text-slate-500">Multi-Spectral Leaf Pathology &amp; Insect Classifier</p>
             </div>
             <span id="pest-status-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800">
               Healthy Canopy
             </span>
           </div>
 
-          <div id="pest-cam-box" class="relative h-64 sm:h-72 rounded-2xl bg-[#132a1f] overflow-hidden border-2 border-[#15803d]/50 select-none">
+          <!-- Crop Canopy Scanner Viewport -->
+          <div id="pest-cam-box" class="relative h-56 sm:h-64 rounded-2xl bg-emerald-950 overflow-hidden border-2 border-emerald-200 select-none">
             <img
-              src="https://images.unsplash.com/photo-1592841200221-a6898f307baa?auto=format&fit=crop&w=900&q=80"
-              onerror="this.onerror=null;this.src='https://placehold.co/900x500/14532d/FFFFFF?text=AI+Crop+Leaf+Scanner';"
-              alt="Tomato crop leaves monitored by AI agricultural camera"
-              class="w-full h-full object-cover live-cctv-motion"
+              src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=900&q=80"
+              onerror="this.onerror=null;this.src='https://placehold.co/900x500/14532d/FFFFFF?text=AI+Crop+Canopy+Vision';"
+              alt="Crop canopy leaf health inspection"
+              class="w-full h-full object-cover"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/45"></div>
 
-            <div class="absolute top-3 left-3 right-3 flex justify-between items-center text-[11px] font-mono text-white">
-              <span class="bg-black/70 px-2.5 py-1 rounded-lg">CAM-02 • TOMATO BLOCK B</span>
-              <span class="bg-black/70 px-2.5 py-1 rounded-lg">NDVI: 0.84</span>
-            </div>
-
-            <div id="pest-normal-reticle" class="absolute inset-x-10 top-14 bottom-14 border border-dashed border-emerald-400/80 rounded-xl flex items-end p-2">
-              <span class="bg-emerald-950/90 text-emerald-200 text-[10px] font-mono px-2 py-0.5 rounded">
-                AI LEAF SCAN: CHLOROPHYLL OPTIMAL • NO PESTS
+            <!-- Normal Healthy Reticle -->
+            <div id="pest-normal-reticle" class="absolute inset-x-10 top-12 bottom-12 border-2 border-dashed border-emerald-400/80 rounded-xl flex items-center justify-center">
+              <span class="bg-black/75 text-emerald-300 text-xs font-mono px-3 py-1.5 rounded-lg border border-emerald-400/40">
+                CANOPY SCAN NORMAL • NO PATHOGENS DETECTED
               </span>
             </div>
 
-            <div id="pest-detected-reticle" class="hidden absolute inset-x-12 top-14 bottom-14 border-2 border-red-500 bg-red-500/20 rounded-xl flex flex-col justify-between p-2">
-              <span class="bg-red-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded w-fit">
-                DETECTED: LEAF BLIGHT / APHID (96.2%)
-              </span>
-              <span class="bg-black/80 text-amber-300 text-[10px] font-mono px-2 py-0.5 rounded w-fit">
-                AUTO-SYNCED TO TAMIL VOICE AI
-              </span>
+            <!-- Detected Pest / Disease Bounding Box -->
+            <div id="pest-detected-reticle" class="hidden absolute inset-x-10 top-12 bottom-12 border-2 border-red-500 bg-red-500/20 rounded-xl flex flex-col justify-between p-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span id="pest-reticle-title" class="bg-red-600 text-white text-[10px] font-mono font-bold px-2 py-0.5 rounded w-fit">
+                  DETECTED: APHIDS / SAP-SUCKERS (96.8%)
+                </span>
+                <span id="pest-reticle-severity" class="bg-amber-400 text-black text-[10px] font-mono font-extrabold px-2 py-0.5 rounded">
+                  STAGE: EARLY • SEVERITY: MODERATE
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-1">
+                <span id="pest-reticle-part" class="bg-black/80 text-emerald-300 text-[10px] font-mono px-2 py-0.5 rounded">
+                  AFFECTED: UNDERSIDE OF TENDER LEAVES
+                </span>
+                <span class="bg-black/80 text-amber-300 text-[10px] font-mono px-2 py-0.5 rounded">
+                  SYNCED TO TAMIL VOICE AI
+                </span>
+              </div>
             </div>
 
             <div class="absolute bottom-2.5 left-3 right-3 flex justify-between items-center text-[10px] font-mono text-emerald-200">
@@ -533,20 +786,49 @@
             </div>
           </div>
 
-          <div id="pest-remedy-card" class="hidden rounded-2xl bg-red-50 border-2 border-red-300 p-3.5 space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <span class="text-red-800 font-bold text-xs sm:text-sm">Early Leaf Blight / Aphid Detected in Sector B!</span>
-              <button type="button" onclick="clearPestScan()" class="bg-red-700 hover:bg-red-800 text-white text-[11px] font-semibold px-3 py-1 rounded-lg transition">
+          <!-- Selectable Pest & Disease Type Pills -->
+          <div class="space-y-1.5">
+            <div class="text-[11px] font-bold text-slate-600">Select Detected Pest / Disease Type to Inspect AI Diagnosis:</div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5" id="pest-type-selector">
+              <button type="button" onclick="simulatePestScan('aphids')" data-pest="aphids" class="pest-type-btn px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-[#14532d] text-[11px] font-bold text-left transition">
+                1. Aphids<br/><span class="text-[10px] font-normal text-slate-600">இலைப் பேன்</span>
+              </button>
+              <button type="button" onclick="simulatePestScan('blight')" data-pest="blight" class="pest-type-btn px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-[#14532d] text-[11px] font-bold text-left transition">
+                2. Leaf Blight<br/><span class="text-[10px] font-normal text-slate-600">இலை கருகல்</span>
+              </button>
+              <button type="button" onclick="simulatePestScan('borer')" data-pest="borer" class="pest-type-btn px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-[#14532d] text-[11px] font-bold text-left transition">
+                3. Fruit Borer<br/><span class="text-[10px] font-normal text-slate-600">காய் துளைப்பான்</span>
+              </button>
+              <button type="button" onclick="simulatePestScan('whitefly')" data-pest="whitefly" class="pest-type-btn px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-[#14532d] text-[11px] font-bold text-left transition">
+                4. Whitefly / Curl<br/><span class="text-[10px] font-normal text-slate-600">வெள்ளை ஈ</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="pest-remedy-card" class="hidden rounded-2xl bg-red-50 border-2 border-red-300 p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span id="pest-category-tag" class="inline-block bg-red-600 text-white text-[10px] font-extrabold uppercase px-2 py-0.5 rounded mb-1">
+                  Insect Infestation • Sector B
+                </span>
+                <div id="pest-diagnosis-title" class="text-red-900 font-extrabold text-xs sm:text-sm">
+                  Aphids & Sap-Sucking Insects (இலைப் பேன் தாக்குதல்)
+                </div>
+              </div>
+              <button type="button" onclick="clearPestScan()" class="bg-red-700 hover:bg-red-800 text-white text-[11px] font-semibold px-3 py-1.5 rounded-lg shrink-0 transition">
                 Mark Treated
               </button>
             </div>
-            <p class="text-xs text-red-900 leading-relaxed">
-              <strong>AI Organic Remedy:</strong> Spray Neem Oil (3ml/L) before 9:00 AM. (வேப்ப எண்ணெய் கரைசல் காலை 9 மணிக்குள் தெளிக்கவும்)
+            <div id="pest-symptoms-text" class="text-[11px] text-red-950 bg-white/80 rounded-xl p-2.5 border border-red-200 leading-relaxed">
+              <strong>Symptoms & Crop Risk:</strong> Sticky honeydew on tender shoots, yellowing leaves, and stunted fruit growth if untreated within 48 hours.
+            </div>
+            <p id="pest-remedy-text" class="text-xs text-red-900 leading-relaxed">
+              <strong>AI Organic Remedy:</strong> Spray Cold-Pressed Neem Oil (3ml/L) + soap emulsion on leaf undersides before 9:00 AM. (வேப்ப எண்ணெய் 3 மி.லி/லிட்டர் காலை 9 மணிக்குள் இலைகளின் அடிப்பகுதியில் தெளிக்கவும்)
             </p>
           </div>
 
-          <button type="button" onclick="simulatePestScan()" class="w-full bg-[#d97706] hover:bg-amber-600 text-white font-semibold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow transition">
-            Simulate AI Pest Scan on Crop
+          <button type="button" onclick="simulatePestScan('aphids')" class="w-full bg-[#d97706] hover:bg-amber-600 text-white font-semibold py-2.5 px-4 rounded-xl text-xs sm:text-sm shadow transition">
+            Run Full AI Pest & Disease Canopy Scan
           </button>
         </div>
       </div>
@@ -686,7 +968,7 @@
   </main>
 
   <!-- ========================================================= -->
-  <!-- MODAL 1: 3-ROLE LOGIN MODAL (BUYER / FARMER / ADMIN)      -->
+  <!-- MODAL 1: 4-ROLE LOGIN MODAL (BUYER/FARMER/DELIVERY/ADMIN) -->
   <!-- ========================================================= -->
   <div id="login-modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden">
@@ -700,13 +982,16 @@
       </div>
 
       <div class="p-6 space-y-5">
-        <!-- 3-Role Switcher Pills -->
-        <div class="grid grid-cols-3 gap-2 bg-slate-100 p-1.5 rounded-2xl">
+        <!-- 4-Role Switcher Pills -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-100 p-1.5 rounded-2xl">
           <button type="button" id="role-tab-buyer" onclick="selectLoginRole('buyer')" class="py-2 px-3 rounded-xl text-xs font-bold transition bg-sky-700 text-white">
             Buyer / Consumer
           </button>
           <button type="button" id="role-tab-farmer" onclick="selectLoginRole('farmer')" class="py-2 px-3 rounded-xl text-xs font-bold transition text-slate-600 hover:text-[#14532d]">
             Farmer Portal
+          </button>
+          <button type="button" id="role-tab-delivery" onclick="selectLoginRole('delivery')" class="py-2 px-3 rounded-xl text-xs font-bold transition text-slate-600 hover:text-[#14532d]">
+            Delivery Partner
           </button>
           <button type="button" id="role-tab-admin" onclick="selectLoginRole('admin')" class="py-2 px-3 rounded-xl text-xs font-bold transition text-slate-600 hover:text-[#14532d]">
             Admin / Coordinator
@@ -773,6 +1058,36 @@
           </div>
         </form>
 
+        <!-- DELIVERY PARTNER LOGIN FORM -->
+        <form id="form-login-delivery" onsubmit="handleRoleSignIn(event, 'delivery')" class="hidden space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Partner & Vehicle</label>
+              <input id="input-delivery-name" type="text" value="Aravind S. (TN-37-BZ-4821)" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-purple-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Delivery Partner ID</label>
+              <input id="input-delivery-id" type="text" value="DLV-TN-408" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-purple-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Vehicle & Active Route</label>
+              <input id="input-delivery-route" type="text" value="Tata Ace Mini Truck • Pollachi → Chennai Route" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-semibold focus:outline-none focus:border-purple-600" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Registered Mobile Number</label>
+              <input id="input-delivery-phone" type="text" value="+91 94432 18765" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm font-mono focus:outline-none focus:border-purple-600" />
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+            <button type="submit" class="flex-1 bg-purple-700 hover:bg-purple-800 text-white font-bold py-3 rounded-xl text-sm shadow transition">
+              Sign In as Delivery Partner & Open Route
+            </button>
+            <button type="button" onclick="instantDemoLogin('delivery')" class="bg-purple-100 hover:bg-purple-200 text-purple-950 font-bold px-4 py-3 rounded-xl text-xs transition">
+              1-Click Demo Sign-In
+            </button>
+          </div>
+        </form>
+
         <!-- ADMIN / COORDINATOR LOGIN FORM -->
         <form id="form-login-admin" onsubmit="handleRoleSignIn(event, 'admin')" class="hidden space-y-4">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -826,7 +1141,7 @@
           <button type="button" id="profile-portal-btn" onclick="goToRolePortal()" class="bg-[#15803d] hover:bg-[#14532d] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition">
             Open My Portal
           </button>
-          <button type="button" onclick="closeProfileModal(); openLoginModal('buyer');" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs transition">
+          <button type="button" onclick="closeProfileModal(); openLoginModal('delivery');" class="bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-2.5 px-3 rounded-xl text-xs transition">
             Switch Role
           </button>
         </div>
@@ -949,6 +1264,9 @@
           </button>
           <button type="button" onclick="runVoicePreset('night')" class="text-left text-xs p-2.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-950 font-medium border border-amber-200 transition">
             "நேற்று இரவு விலங்கு வந்ததா?"<br/><span class="text-[10px] text-slate-500">(Night animal intrusion?)</span>
+          </button>
+          <button type="button" onclick="runVoicePreset('delivery')" class="sm:col-span-2 text-left text-xs p-2.5 rounded-xl bg-purple-50 hover:bg-purple-100 text-purple-950 font-medium border border-purple-200 transition">
+            "இன்றைய டெலிவரி ஆர்டர்கள் மற்றும் வழித்தடம் என்ன?"<br/><span class="text-[10px] text-slate-500">(What are my assigned farm pickups and route today?)</span>
           </button>
         </div>
         <form onsubmit="submitCustomVoiceQuery(event)" class="flex gap-2">
@@ -1075,7 +1393,7 @@
         {
           orderId: 'ORD-TN-9041',
           date: 'Yesterday, 06:45 PM',
-          status: 'Harvested • Direct Farm Dispatch',
+          status: 'Delivered • Verified by Delivery Partner',
           totalPaid: 260,
           totalSaved: 104,
           items: [
@@ -1084,6 +1402,75 @@
           ]
         }
       ],
+      deliveries: [
+        {
+          orderId: 'ORD-TN-9108',
+          pickupFarm: 'Murugan Farm, Pollachi',
+          farmerName: 'Murugan K.',
+          farmerPhone: '+91 98422 61904',
+          farmerLandmark: 'Near North Fence IoT Node-01, Pollachi, Coimbatore',
+          farmCoords: '10.6609° N, 77.0048° E',
+          farmLatLng: '10.6609,77.0048',
+          dropoffBuyer: 'Priya Natarajan, Anna Nagar, Chennai',
+          buyerPhone: '+91 98401 22410',
+          buyerCoords: '13.0850° N, 80.2101° E',
+          buyerLatLng: '13.0850,80.2101',
+          distanceKm: '486 km',
+          etaText: '6h 40m',
+          hubLabel: 'NH-544 Salem Cold Hub',
+          itemsSummary: '15 kg Country Tomatoes, 20 pc Pollachi Tender Coconuts',
+          totalWeight: '35 kg',
+          deliveryFee: 240,
+          status: 'Assigned',
+          buyerOtp: '4829',
+          deliveredAt: null
+        },
+        {
+          orderId: 'ORD-TN-9112',
+          pickupFarm: 'Lakshmi Organic Fields, Thanjavur',
+          farmerName: 'Lakshmi Ammal',
+          farmerPhone: '+91 94435 88210',
+          farmerLandmark: 'Grand Anicut Canal Road, Budalur, Thanjavur',
+          farmCoords: '10.7870° N, 79.1378° E',
+          farmLatLng: '10.7870,79.1378',
+          dropoffBuyer: 'Karthik Subramanian, Adyar, Chennai',
+          buyerPhone: '+91 98409 77312',
+          buyerCoords: '13.0012° N, 80.2565° E',
+          buyerLatLng: '13.0012,80.2565',
+          distanceKm: '342 km',
+          etaText: '4h 55m',
+          hubLabel: 'NH-38 Villupuram Hub',
+          itemsSummary: '25 kg Seeraga Samba Rice, 10 kg Nendran Bananas',
+          totalWeight: '35 kg',
+          deliveryFee: 290,
+          status: 'In Transit',
+          buyerOtp: '7315',
+          deliveredAt: null
+        },
+        {
+          orderId: 'ORD-TN-9041',
+          pickupFarm: 'Murugan Farm, Pollachi',
+          farmerName: 'Murugan K.',
+          farmerPhone: '+91 98422 61904',
+          farmerLandmark: 'Near North Fence IoT Node-01, Pollachi, Coimbatore',
+          farmCoords: '10.6609° N, 77.0048° E',
+          farmLatLng: '10.6609,77.0048',
+          dropoffBuyer: 'Priya Natarajan, Anna Nagar, Chennai',
+          buyerPhone: '+91 98401 22410',
+          buyerCoords: '13.0850° N, 80.2101° E',
+          buyerLatLng: '13.0850,80.2101',
+          distanceKm: '486 km',
+          etaText: 'Completed',
+          hubLabel: 'NH-544 Salem Cold Hub',
+          itemsSummary: '2 kg Country Tomatoes, 3 kg Seeraga Samba Rice',
+          totalWeight: '5 kg',
+          deliveryFee: 180,
+          status: 'Delivered',
+          buyerOtp: '5510',
+          deliveredAt: 'Yesterday, 08:10 PM'
+        }
+      ],
+      selectedDeliveryMapId: 'ORD-TN-9108',
       selectedCardId: 'TN-AGRI-1042'
     };
 
@@ -1098,16 +1485,19 @@
         tagline: 'Smart Agri-Tech Ecosystem',
         navBuyerLogin: 'Buyer Login',
         navFarmerLogin: 'Farmer Login',
+        navDeliveryLogin: 'Delivery Login',
         navAdminLogin: 'Admin Login',
         cartBtn: 'Basket',
         navMarket: 'Direct Marketplace',
         navFarmer: 'Farmer Portal & IoT',
+        navDelivery: 'Delivery Logistics',
         navAdmin: 'Smart Agri-Card (Admin)',
         heroBadge: '100% Farmer Direct Settlement • Zero Middlemen',
         heroTitle: 'Direct Farm-to-Table: Fair Prices Fixed by Farmers, Fresh to Your Home.',
-        heroSub: 'Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or as an Admin to settle offline Smart Agri-Cards.',
+        heroSub: 'Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, as a Delivery Partner for farm-to-door logistics, or as an Admin to settle offline Smart Agri-Cards.',
         heroBuyerBtn: 'Buyer Login (Shop & Track)',
         heroFarmerBtn: 'Farmer Login (Fix Prices & CCTV)',
+        heroDeliveryBtn: 'Delivery Login (Farm-to-Door)',
         heroAdminBtn: 'Admin Login (Smart Agri-Card)',
         catAll: 'All Produce',
         catVeg: 'Vegetables',
@@ -1117,6 +1507,10 @@
         farmerLockTitle: 'Sign in as Farmer Murugan K. to Fix Crop Prices & Manage Harvests',
         farmerLockDesc: 'Farmers control their own selling rates without middlemen. Log in with 1 click below to adjust prices or list new produce live on the marketplace.',
         pricePanelTitle: 'My Harvest Pricing & Stock Control (என் விளைபொருள் விலை நிர்ணயம்)',
+        deliveryLockBadge: 'Delivery Partner Authentication Required',
+        deliveryLockTitle: 'Sign in as Delivery Partner Aravind S. to Manage Farm Pickups & Doorstep Deliveries',
+        deliveryLockDesc: 'Verify farm-gate harvests, update live cold-chain transit stages, confirm Buyer OTP at delivery, and earn direct logistics payouts.',
+        deliveryQueueTitle: 'Assigned Farm Pickups & Consumer Drop-Offs (நேரடி டெலிவரி வரிசை)',
         adminTitle: 'Offline Smart Agri-Card Settlement Terminal',
         adminDesc: 'For farmers without smartphones: scan their ration-style QR/RFID Smart Agri-Card at the village center, weigh harvested produce, and disburse instant bank transfers directly into their account.'
       },
@@ -1124,16 +1518,19 @@
         tagline: 'ஸ்மார்ட் வேளாண் தொழில்நுட்ப தளம்',
         navBuyerLogin: 'நுகர்வோர் உள்நுழைவு',
         navFarmerLogin: 'விவசாயி உள்நுழைவு',
+        navDeliveryLogin: 'டெலிவரி உள்நுழைவு',
         navAdminLogin: 'நிர்வாகி உள்நுழைவு',
         cartBtn: 'கூடை',
         navMarket: 'நேரடி சந்தை',
         navFarmer: 'விவசாயி தளம் & IoT',
+        navDelivery: 'டெலிவரி போக்குவரத்து',
         navAdmin: 'ஸ்மார்ட் அக்ரி-கார்டு',
         heroBadge: '100% விவசாயிக்கு நேரடி பணம் • இடைத்தரகர்கள் இல்லை',
         heroTitle: 'பண்ணையிலிருந்து நேரடியாக வீட்டிற்கு: விவசாயிகள் நிர்ணயித்த நியாயமான விலை.',
-        heroSub: 'ஒவ்வொரு விளைபொருளும் IoT மண் சென்சார்கள் மற்றும் AI கேமரா மூலம் சரிபார்க்கப்பட்டது. நேரடியாக வாங்கவும், விலையை நிர்ணயிக்கவும் உள்நுழையவும்.',
+        heroSub: 'ஒவ்வொரு விளைபொருளும் IoT மண் சென்சார்கள் மற்றும் AI கேமரா மூலம் சரிபார்க்கப்பட்டது. நேரடியாக வாங்கவும், விலையை நிர்ணயிக்கவும், டெலிவரி செய்யவும் உள்நுழையவும்.',
         heroBuyerBtn: 'நுகர்வோர் உள்நுழைவு',
         heroFarmerBtn: 'விவசாயி உள்நுழைவு (விலை நிர்ணயம்)',
+        heroDeliveryBtn: 'டெலிவரி கூட்டாளர் உள்நுழைவு',
         heroAdminBtn: 'நிர்வாகி உள்நுழைவு (Smart Card)',
         catAll: 'அனைத்தும்',
         catVeg: 'காய்கறிகள்',
@@ -1143,6 +1540,10 @@
         farmerLockTitle: 'விளைபொருள் விலையை நிர்ணயிக்க விவசாயி முருகன் ஆக உள்நுழையவும்',
         farmerLockDesc: 'இடைத்தரகர்கள் இன்றி விவசாயிகள் தங்கள் விலையை தாங்களே நிர்ணயிக்கலாம். கீழே கிளிக் செய்து உள்நுழையவும்.',
         pricePanelTitle: 'என் விளைபொருள் விலை நிர்ணயம் & இருப்பு கட்டுப்பாடு',
+        deliveryLockBadge: 'டெலிவரி கூட்டாளர் உள்நுழைவு தேவை',
+        deliveryLockTitle: 'பண்ணை பிக்கப் மற்றும் டெலிவரிகளை நிர்வகிக்க டெலிவரி கூட்டாளர் அரவிந்த் ஆக உள்நுழையவும்',
+        deliveryLockDesc: 'பண்ணையிலிருந்து விளைபொருட்களைப் பெற்று, OTP சரிபார்ப்புடன் வாடிக்கையாளர்களிடம் நேரடியாக ஒப்படைக்கவும்.',
+        deliveryQueueTitle: 'நேரடி டெலிவரி வரிசை & பண்ணை பிக்கப் விவரங்கள்',
         adminTitle: 'ஆஃப்லைன் ஸ்மார்ட் அக்ரி-கார்டு வங்கித் தீர்வு மையம்',
         adminDesc: 'ஸ்மார்ட்போன் இல்லாத விவசாயிகளுக்கு QR ஸ்மார்ட் அக்ரி-கார்டை ஸ்கேன் செய்து, எடையிட்டு வங்கிக் கணக்கிற்கு நேரடியாக பணம் அனுப்பும் தளம்.'
       }
@@ -1186,7 +1587,7 @@
 
     function navigateTo(tab) {
       state.activeTab = tab;
-      ['marketplace', 'farmer', 'admin'].forEach(t => {
+      ['marketplace', 'farmer', 'delivery', 'admin'].forEach(t => {
         document.getElementById(`view-${t}`).classList.add('hidden');
         const btn = document.getElementById(`nav-tab-${t}`);
         btn.classList.remove('bg-[#15803d]', 'text-white');
@@ -1199,10 +1600,12 @@
 
       if (tab === 'admin') {
         populateAdminCropDropdown();
+      } else if (tab === 'delivery') {
+        renderDeliveryQueue();
       }
     }
 
-    // 4. 3-ROLE LOGIN & ACCOUNT DETAILS SYSTEM
+    // 4. 4-ROLE LOGIN & ACCOUNT DETAILS SYSTEM
     function openLoginModal(defaultRole = 'buyer') {
       selectLoginRole(defaultRole);
       const modal = document.getElementById('login-modal');
@@ -1217,7 +1620,7 @@
     }
 
     function selectLoginRole(role) {
-      ['buyer', 'farmer', 'admin'].forEach(r => {
+      ['buyer', 'farmer', 'delivery', 'admin'].forEach(r => {
         const tabBtn = document.getElementById(`role-tab-${r}`);
         const formEl = document.getElementById(`form-login-${r}`);
         formEl.classList.add('hidden');
@@ -1232,6 +1635,9 @@
       } else if (role === 'farmer') {
         activeTab.className = 'py-2 px-3 rounded-xl text-xs font-bold transition bg-[#15803d] text-white';
         document.getElementById('login-modal-heading').textContent = 'Farmer Portal Login';
+      } else if (role === 'delivery') {
+        activeTab.className = 'py-2 px-3 rounded-xl text-xs font-bold transition bg-purple-700 text-white';
+        document.getElementById('login-modal-heading').textContent = 'Delivery Partner Login (டெலிவரி கூட்டாளர்)';
       } else {
         activeTab.className = 'py-2 px-3 rounded-xl text-xs font-bold transition bg-[#d97706] text-white';
         document.getElementById('login-modal-heading').textContent = 'Admin / Village Coordinator Login';
@@ -1257,6 +1663,15 @@
           id: document.getElementById('input-farmer-id').value.trim() || 'FRM-TN-8821',
           location: document.getElementById('input-farmer-village').value.trim() || 'Pollachi, Coimbatore',
           extra: 'Bank: Indian Bank •••• 7734 • Land: 4.5 Acres (Organic)'
+        };
+      } else if (role === 'delivery') {
+        state.user = {
+          role: 'delivery',
+          roleLabel: 'Delivery Partner',
+          name: document.getElementById('input-delivery-name').value.trim() || 'Aravind S. (TN-37-BZ-4821)',
+          id: document.getElementById('input-delivery-id').value.trim() || 'DLV-TN-408',
+          location: document.getElementById('input-delivery-route').value.trim() || 'Tata Ace Mini Truck • Pollachi → Chennai Route',
+          extra: `Phone: ${document.getElementById('input-delivery-phone').value.trim() || '+91 94432 18765'} • Cold-Chain Verified`
         };
       } else if (role === 'admin') {
         state.user = {
@@ -1290,6 +1705,15 @@
           location: 'Pollachi, Coimbatore',
           extra: 'Bank: Indian Bank •••• 7734 • Land: 4.5 Acres (Organic)'
         };
+      } else if (role === 'delivery') {
+        state.user = {
+          role: 'delivery',
+          roleLabel: 'Delivery Partner',
+          name: 'Aravind S. (TN-37-BZ-4821)',
+          id: 'DLV-TN-408',
+          location: 'Tata Ace Mini Truck • Pollachi → Chennai Route',
+          extra: 'Phone: +91 94432 18765 • Cold-Chain Verified'
+        };
       } else {
         state.user = {
           role: 'admin',
@@ -1322,6 +1746,10 @@
         renderFarmerOwnedCrops();
         navigateTo('farmer');
         showToast(`Signed in as Farmer: ${state.user.name}`, `Price control & live IoT CCTV unlocked for ${state.user.location}.`);
+      } else if (state.user.role === 'delivery') {
+        renderDeliveryQueue();
+        navigateTo('delivery');
+        showToast(`Signed in as Delivery Partner: ${state.user.name}`, `Route active: ${state.user.location}.`);
       } else if (state.user.role === 'admin') {
         navigateTo('admin');
         showToast(`Signed in as Officer: ${state.user.name}`, `${state.user.location} Smart Agri-Card terminal ready.`);
@@ -1350,6 +1778,9 @@
       const farmerActive = document.getElementById('farmer-active-banner');
       const farmerPricing = document.getElementById('farmer-pricing-panel');
 
+      const deliveryLock = document.getElementById('delivery-locked-banner');
+      const deliveryActive = document.getElementById('delivery-active-banner');
+
       if (!state.user) {
         guestBtns.classList.remove('hidden');
         sessionPill.classList.add('hidden');
@@ -1362,6 +1793,10 @@
         farmerLock.classList.remove('hidden');
         farmerActive.classList.add('hidden');
         farmerPricing.classList.add('hidden');
+
+        deliveryLock.classList.remove('hidden');
+        deliveryActive.classList.add('hidden');
+        renderDeliveryQueue();
         return;
       }
 
@@ -1374,14 +1809,16 @@
         ? 'w-2.5 h-2.5 rounded-full bg-sky-400 animate-pulse'
         : state.user.role === 'farmer'
           ? 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse'
-          : 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
+          : state.user.role === 'delivery'
+            ? 'w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse'
+            : 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
 
-      // Buyer Strip & Cart
+      // Buyer Dashboard Strip & Basket Checkout Status
       if (state.user.role === 'buyer') {
         buyerStrip.classList.remove('hidden');
         document.getElementById('buyer-strip-title').textContent = `Welcome, ${state.user.name} — ${state.user.location}`;
         document.getElementById('buyer-strip-phone').textContent = state.user.id;
-        const totalSaved = state.orders.reduce((sum, o) => sum + o.totalSaved, 0);
+        const totalSaved = state.orders.reduce((sum, o) => sum + (o.totalSaved || 0), 0);
         document.getElementById('buyer-total-saved').textContent = `₹${totalSaved}`;
         document.getElementById('buyer-orders-badge').textContent = state.orders.length;
 
@@ -1406,6 +1843,18 @@
         farmerActive.classList.add('hidden');
         farmerPricing.classList.add('hidden');
       }
+
+      // Delivery Portal Unlock
+      if (state.user.role === 'delivery') {
+        deliveryLock.classList.add('hidden');
+        deliveryActive.classList.remove('hidden');
+        document.getElementById('delivery-banner-name').textContent = state.user.name;
+        document.getElementById('delivery-banner-route').textContent = `${state.user.location} • ${state.user.extra}`;
+      } else {
+        deliveryLock.classList.remove('hidden');
+        deliveryActive.classList.add('hidden');
+      }
+      renderDeliveryQueue();
     }
 
     function openProfileModal() {
@@ -1606,13 +2055,17 @@
 
       let totalPaid = 0;
       let totalSaved = 0;
+      let totalUnits = 0;
       const itemsSummary = [];
+      const itemsTextArr = [];
+      const primaryFarm = state.products.find(p => p.id === state.basket[0].id);
 
       state.basket.forEach(item => {
         const prod = state.products.find(p => p.id === item.id);
         if (!prod) return;
         totalPaid += prod.farmPrice * item.qty;
         totalSaved += Math.max(0, prod.marketPrice - prod.farmPrice) * item.qty;
+        totalUnits += item.qty;
         prod.stock = Math.max(0, prod.stock - item.qty);
         itemsSummary.push({
           name: prod.name,
@@ -1621,55 +2074,79 @@
           price: prod.farmPrice,
           unit: prod.unit
         });
+        itemsTextArr.push(`${item.qty} ${prod.unit} ${prod.name}`);
       });
 
       const orderId = 'ORD-TN-' + Math.floor(1000 + Math.random() * 9000);
+      const otpCode = String(Math.floor(1000 + Math.random() * 9000));
+
       state.orders.unshift({
         orderId,
         date: 'Just Now',
-        status: 'Harvested • Direct Farm Dispatch',
+        status: 'Assigned to Delivery Partner (Aravind S.)',
         totalPaid,
         totalSaved,
         items: itemsSummary
       });
 
+      // Automatically push new shipment into Delivery Partner Queue
+      state.deliveries.unshift({
+        orderId,
+        pickupFarm: primaryFarm ? `${primaryFarm.farmer.split(' ')[0]} Farm, ${primaryFarm.village}` : 'Pollachi Agro Hub',
+        farmerName: primaryFarm ? primaryFarm.farmer : 'Murugan K.',
+        farmerPhone: '+91 98422 61904',
+        farmerLandmark: primaryFarm ? `IoT Field Sector A, ${primaryFarm.village}` : 'Pollachi Agro Collection Point',
+        farmCoords: '10.6609° N, 77.0048° E',
+        farmLatLng: '10.6609,77.0048',
+        dropoffBuyer: `${state.user.name}, ${state.user.location}`,
+        buyerPhone: state.user.id,
+        buyerCoords: '13.0850° N, 80.2101° E',
+        buyerLatLng: '13.0850,80.2101',
+        distanceKm: '486 km',
+        etaText: '6h 40m',
+        hubLabel: 'NH-544 Cold-Chain Hub',
+        itemsSummary: itemsTextArr.join(', '),
+        totalWeight: `${totalUnits} units`,
+        deliveryFee: 160,
+        status: 'Assigned',
+        buyerOtp: otpCode,
+        deliveredAt: null
+      });
+      state.selectedDeliveryMapId = orderId;
+
       state.basket = [];
       renderBasket();
       renderMarketplace();
-      renderFarmerOwnedCrops();
+      renderDeliveryQueue();
       syncAllUIForAuth();
       toggleBasketDrawer(false);
-      showToast(`Order ${orderId} Confirmed!`, `₹${totalPaid} settled directly to farmers. Saved ₹${totalSaved} vs middleman market.`);
-      openOrdersModal();
+      showToast(`Direct Order ${orderId} Placed!`, `Paid ₹${totalPaid} directly to farmers (Saved ₹${totalSaved}). Assigned to Delivery Partner Aravind S.`);
     }
 
     function openOrdersModal() {
+      const modal = document.getElementById('orders-modal');
       const container = document.getElementById('orders-list-container');
-      container.innerHTML = state.orders.map(ord => `
-        <div class="bg-white rounded-2xl p-4 border border-emerald-100 shadow-2xs space-y-2.5">
+      if (state.user && state.user.role === 'buyer') {
+        document.getElementById('orders-modal-sub').textContent = `Buyer: ${state.user.name} (${state.user.location}) • 100% Direct Farmer Payouts`;
+      }
+      container.innerHTML = state.orders.map(o => `
+        <div class="bg-white rounded-2xl p-4 border border-sky-200 space-y-2.5 shadow-xs">
           <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-2">
             <div>
-              <span class="font-mono font-extrabold text-xs text-[#14532d]">${ord.orderId}</span>
-              <span class="ml-2 bg-emerald-100 text-emerald-900 text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">${ord.status}</span>
-              <div class="text-[11px] text-slate-500 mt-0.5">${ord.date}</div>
+              <span class="font-mono font-extrabold text-xs bg-sky-800 text-white px-2.5 py-0.5 rounded-md">${o.orderId}</span>
+              <span class="text-xs text-slate-500 ml-2">${o.date}</span>
             </div>
-            <div class="text-right">
-              <div class="text-base font-extrabold text-[#14532d]">₹${ord.totalPaid}</div>
-              <div class="text-[10px] font-bold text-emerald-700">Saved ₹${ord.totalSaved}</div>
-            </div>
+            <span class="text-xs font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-full">${o.status}</span>
           </div>
-          <div class="space-y-1 text-xs">
-            ${ord.items.map(it => `
-              <div class="flex justify-between">
-                <span><strong>${it.name}</strong> (${it.qty} ${it.unit} × ₹${it.price}) — Farmer ${it.farmer}</span>
-                <span class="font-bold">₹${it.qty * it.price}</span>
-              </div>
-            `).join('')}
+          <div class="space-y-1 text-xs text-slate-700">
+            ${o.items.map(it => `<div class="flex justify-between"><span>${it.qty} ${it.unit} × ${it.name} (Farmer ${it.farmer})</span><strong>₹${it.qty * it.price}</strong></div>`).join('')}
+          </div>
+          <div class="pt-2 border-t border-slate-100 flex justify-between items-center text-xs">
+            <span class="text-emerald-700 font-bold">Saved vs Middleman Market: ₹${o.totalSaved}</span>
+            <span class="font-extrabold text-sm text-[#14532d]">Total Paid: ₹${o.totalPaid}</span>
           </div>
         </div>
       `).join('');
-
-      const modal = document.getElementById('orders-modal');
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
@@ -1678,6 +2155,245 @@
       const modal = document.getElementById('orders-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
+    }
+
+    // 5B. DELIVERY PARTNER LOGISTICS QUEUE, LIVE GPS MAP & 4-STAGE PIPELINE
+    function focusDeliveryOnMap(orderId) {
+      state.selectedDeliveryMapId = orderId;
+      renderDeliveryRouteMap();
+      renderDeliveryQueue();
+    }
+
+    function renderDeliveryRouteMap() {
+      if (!state.deliveries || state.deliveries.length === 0) return;
+      const dlv = state.deliveries.find(d => d.orderId === state.selectedDeliveryMapId) || state.deliveries[0];
+      state.selectedDeliveryMapId = dlv.orderId;
+
+      const badge = document.getElementById('map-selected-order-badge');
+      if (!badge) return;
+
+      badge.textContent = dlv.orderId;
+      document.getElementById('map-route-headline').textContent = `${dlv.pickupFarm} → ${dlv.dropoffBuyer}`;
+      document.getElementById('map-route-subline').textContent = `Farmer GPS: ${dlv.farmCoords || '10.6609° N, 77.0048° E'} • Status: ${dlv.status}`;
+      document.getElementById('map-distance-val').textContent = dlv.distanceKm || '486 km';
+      document.getElementById('map-eta-val').textContent = dlv.status === 'Delivered' ? 'Arrived' : (dlv.etaText || '6h 40m');
+      document.getElementById('map-gps-coords').textContent = `Farm Pin: ${dlv.farmCoords || '10.6609° N, 77.0048° E'}`;
+
+      const gmapsLink = document.getElementById('map-external-gmaps-link');
+      if (gmapsLink) {
+        gmapsLink.href = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(dlv.farmLatLng || '10.6609,77.0048')}&destination=${encodeURIComponent(dlv.buyerLatLng || '13.0850,80.2101')}`;
+      }
+
+      // Sidebar Farmer & Buyer Location Cards
+      document.getElementById('map-card-farmer-farm').textContent = dlv.pickupFarm;
+      document.getElementById('map-card-farmer-landmark').textContent = `Landmark: ${dlv.farmerLandmark || 'Main Agro Gate, ' + dlv.pickupFarm}`;
+      document.getElementById('map-card-farmer-phone').textContent = `Farmer Contact: ${dlv.farmerName} (${dlv.farmerPhone || '+91 98422 61904'})`;
+      document.getElementById('map-card-buyer-loc').textContent = dlv.dropoffBuyer;
+      document.getElementById('map-card-buyer-coords').textContent = `Drop Pin: ${dlv.buyerCoords || '13.0850° N, 80.2101° E'}`;
+
+      // Update SVG Pins & Truck Position based on Shipment Stage
+      document.getElementById('svg-farmer-pin-label').textContent = `🌱 ${dlv.pickupFarm}`;
+      document.getElementById('svg-buyer-pin-label').textContent = `🏠 ${dlv.dropoffBuyer.split(',')[0]}`;
+      document.getElementById('svg-hub-label').textContent = dlv.hubLabel || 'NH-544 Cold-Chain Hub';
+
+      const truckGroup = document.getElementById('svg-truck-marker');
+      const truckTag = document.getElementById('svg-truck-status-tag');
+      if (dlv.status === 'Assigned') {
+        truckGroup.setAttribute('transform', 'translate(165, 245)');
+        truckTag.textContent = 'AT FARM GATE';
+      } else if (dlv.status === 'Picked Up from Farm') {
+        truckGroup.setAttribute('transform', 'translate(275, 224)');
+        truckTag.textContent = 'LOADED • EN ROUTE';
+      } else if (dlv.status === 'In Transit') {
+        truckGroup.setAttribute('transform', 'translate(415, 174)');
+        truckTag.textContent = 'IN TRANSIT • 14°C';
+      } else {
+        truckGroup.setAttribute('transform', 'translate(625, 92)');
+        truckTag.textContent = 'DELIVERED ✓';
+      }
+
+      // Quick Shipment Switcher Pills
+      const pillsBox = document.getElementById('map-shipment-pills');
+      pillsBox.innerHTML = state.deliveries.map(item => {
+        const isSelected = item.orderId === dlv.orderId;
+        return `
+          <button type="button" onclick="focusDeliveryOnMap('${item.orderId}')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] font-bold transition ${isSelected ? 'bg-purple-700 text-white shadow-xs' : 'bg-white border border-slate-200 text-slate-700 hover:bg-purple-50'}">
+            ${item.orderId}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderDeliveryQueue() {
+      renderDeliveryRouteMap();
+      const list = document.getElementById('delivery-queue-list');
+      if (!list) return;
+
+      const isDeliveryLoggedIn = state.user && state.user.role === 'delivery';
+      const activeCount = state.deliveries.filter(d => d.status !== 'Delivered').length;
+      const completedDeliveries = state.deliveries.filter(d => d.status === 'Delivered');
+      const totalEarnings = completedDeliveries.reduce((sum, d) => sum + d.deliveryFee, 0);
+
+      document.getElementById('dlv-kpi-active').textContent = activeCount;
+      document.getElementById('dlv-kpi-completed').textContent = completedDeliveries.length;
+      document.getElementById('dlv-kpi-earnings').textContent = `₹${totalEarnings}`;
+
+      const stages = ['Assigned', 'Picked Up from Farm', 'In Transit', 'Delivered'];
+
+      list.innerHTML = state.deliveries.map(dlv => {
+        const currentIdx = stages.indexOf(dlv.status);
+
+        const stepperHtml = stages.map((st, idx) => {
+          const isDone = idx <= currentIdx;
+          const badgeClass = isDone
+            ? (dlv.status === 'Delivered' ? 'bg-emerald-600 text-white' : 'bg-purple-700 text-white')
+            : 'bg-slate-100 text-slate-400';
+          return `
+            <div class="flex items-center gap-1.5">
+              <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold ${badgeClass}">
+                ${idx + 1}. ${st}
+              </span>
+              ${idx < stages.length - 1 ? '<span class="text-slate-300 text-xs">→</span>' : ''}
+            </div>
+          `;
+        }).join('');
+
+        let actionHtml = '';
+        if (!isDeliveryLoggedIn && dlv.status !== 'Delivered') {
+          actionHtml = `
+            <button type="button" onclick="instantDemoLogin('delivery')" class="bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold px-4 py-2 rounded-xl text-xs transition">
+              Sign in as Delivery Partner to Update Status
+            </button>
+          `;
+        } else if (dlv.status === 'Assigned') {
+          actionHtml = `
+            <button type="button" onclick="advanceDeliveryStage('${dlv.orderId}', 'Picked Up from Farm')" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow transition">
+              ✓ Confirm Farm Pickup
+            </button>
+          `;
+        } else if (dlv.status === 'Picked Up from Farm') {
+          actionHtml = `
+            <button type="button" onclick="advanceDeliveryStage('${dlv.orderId}', 'In Transit')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow transition">
+              🚚 Start Cold-Chain Transit
+            </button>
+          `;
+        } else if (dlv.status === 'In Transit') {
+          actionHtml = `
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="otp-input-${dlv.orderId}" type="text" maxlength="4" placeholder="Buyer OTP (${dlv.buyerOtp})" class="w-32 px-3 py-2 rounded-xl border-2 border-purple-400 text-xs font-mono font-bold text-center focus:outline-none" />
+              <button type="button" onclick="autoFillBuyerOtp('${dlv.orderId}', '${dlv.buyerOtp}')" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-2.5 py-2 rounded-xl text-[11px] transition">
+                Auto-Fill OTP
+              </button>
+              <button type="button" onclick="verifyOtpAndDeliver('${dlv.orderId}')" class="bg-[#15803d] hover:bg-[#14532d] text-white font-bold px-4 py-2 rounded-xl text-xs shadow transition">
+                Verify OTP & Mark Delivered
+              </button>
+            </div>
+          `;
+        } else if (dlv.status === 'Delivered') {
+          actionHtml = `
+            <div class="inline-flex items-center gap-2 bg-emerald-100 text-emerald-900 px-3.5 py-2 rounded-xl text-xs font-extrabold">
+              <span>✓ Delivered & OTP Verified (${dlv.deliveredAt || 'Just Now'}) • +₹${dlv.deliveryFee} Credited</span>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="rounded-2xl border ${dlv.orderId === state.selectedDeliveryMapId ? 'ring-2 ring-purple-500/50' : ''} ${dlv.status === 'Delivered' ? 'border-emerald-200 bg-emerald-50/30' : 'border-purple-200 bg-[#f8faf9]'} p-4 sm:p-5 space-y-3.5">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200/80 pb-2.5">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="font-mono font-extrabold text-xs bg-[#14532d] text-white px-2.5 py-1 rounded-lg">${dlv.orderId}</span>
+                <span class="text-xs font-bold text-slate-700">Weight: ${dlv.totalWeight}</span>
+                <button type="button" onclick="focusDeliveryOnMap('${dlv.orderId}')" class="bg-purple-100 hover:bg-purple-200 text-purple-900 font-bold px-2.5 py-1 rounded-lg text-[11px] transition">
+                  📍 View Farmer & Route on Map
+                </button>
+              </div>
+              <div class="text-right">
+                <span class="text-xs font-extrabold text-[#d97706] bg-amber-50 border border-amber-200 px-3 py-1 rounded-full">
+                  Logistics Payout: ₹${dlv.deliveryFee}
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+              <div class="bg-white p-3 rounded-xl border border-slate-200/70">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-extrabold uppercase text-[#15803d]">1. Farm Pickup Origin</span>
+                  <span class="text-[10px] font-mono text-emerald-800">${dlv.farmCoords || '10.6609° N, 77.0048° E'}</span>
+                </div>
+                <div class="font-bold text-sm text-[#14532d] mt-0.5">${dlv.pickupFarm}</div>
+                <div class="text-slate-600 mt-0.5">Farmer: <strong>${dlv.farmerName}</strong> (${dlv.farmerPhone || '+91 98422 61904'})</div>
+              </div>
+              <div class="bg-white p-3 rounded-xl border border-slate-200/70">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-extrabold uppercase text-sky-700">2. Consumer Drop-Off Destination</span>
+                  <span class="text-[10px] font-mono text-sky-800">${dlv.distanceKm || '486 km'}</span>
+                </div>
+                <div class="font-bold text-sm text-[#14532d] mt-0.5">${dlv.dropoffBuyer}</div>
+                <div class="text-slate-600 mt-0.5">Contact: <span class="font-mono">${dlv.buyerPhone}</span></div>
+              </div>
+            </div>
+
+            <div class="text-xs text-slate-700 bg-white px-3.5 py-2 rounded-xl border border-slate-200/70">
+              <strong>Harvest Cargo:</strong> ${dlv.itemsSummary}
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                ${stepperHtml}
+              </div>
+              <div>
+                ${actionHtml}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function advanceDeliveryStage(orderId, nextStage) {
+      const dlv = state.deliveries.find(d => d.orderId === orderId);
+      if (!dlv) return;
+      dlv.status = nextStage;
+      state.selectedDeliveryMapId = orderId;
+
+      // Sync status with Buyer's Direct Orders list if matching order exists
+      const buyerOrder = state.orders.find(o => o.orderId === orderId);
+      if (buyerOrder) {
+        buyerOrder.status = `${nextStage} • Carrier: ${state.user ? state.user.name : 'Aravind S.'}`;
+      }
+
+      renderDeliveryQueue();
+      showToast(`Shipment ${orderId}: ${nextStage}`, `Live tracking & GPS map updated for both Farmer and Buyer.`);
+    }
+
+    function autoFillBuyerOtp(orderId, otp) {
+      const inp = document.getElementById(`otp-input-${orderId}`);
+      if (inp) inp.value = otp;
+    }
+
+    function verifyOtpAndDeliver(orderId) {
+      const dlv = state.deliveries.find(d => d.orderId === orderId);
+      if (!dlv) return;
+      const inp = document.getElementById(`otp-input-${orderId}`);
+      const entered = inp ? inp.value.trim() : '';
+
+      if (entered !== dlv.buyerOtp) {
+        showToast('Invalid Buyer OTP', `Please enter the 4-digit Buyer OTP (${dlv.buyerOtp}) or click Auto-Fill OTP.`);
+        return;
+      }
+
+      dlv.status = 'Delivered';
+      dlv.deliveredAt = 'Just Now';
+      state.selectedDeliveryMapId = orderId;
+
+      // Automatically update Buyer's "My Direct Orders" status
+      const buyerOrder = state.orders.find(o => o.orderId === orderId);
+      if (buyerOrder) {
+        buyerOrder.status = 'Delivered • Verified by Delivery Partner';
+      }
+
+      renderDeliveryQueue();
+      showToast(`Order ${orderId} Delivered!`, `Buyer OTP verified. ₹${dlv.deliveryFee} logistics fee credited & Buyer order updated.`);
     }
 
     // 6. FARMER DIRECT PRICE FIXING & NEW HARVEST LISTING
@@ -1777,17 +2493,40 @@
         stock: stock,
         ownedByDemoFarmer: true,
         updatedAt: 'Just now',
-        image: 'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=700&q=80'
+        image: 'https://images.unsplash.com/photo-1595855759920-86582396756a?auto=format&fit=crop&w=700&q=80'
       });
 
       document.getElementById('new-harvest-name').value = '';
       renderFarmerOwnedCrops();
       renderMarketplace();
       populateAdminCropDropdown();
-      showToast(`Published "${eng}" at ₹${price}/kg!`, 'Your new harvest is now live at the top of the marketplace.');
+      showToast(`Published ${eng}!`, `Now live on the Direct Marketplace at ₹${price}/kg.`);
     }
 
-    // 7. NIGHT CCTV WILDLIFE SIREN & AI PEST SCANNER
+    // 7. NIGHT-VISION WILDLIFE CCTV & AI PEST VISION DIAGNOSTICS
+    function triggerNightMonkeyAlert() {
+      document.getElementById('night-cctv-badge').textContent = 'LIVE INTRUSION: MONKEY';
+      document.getElementById('night-cctv-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white animate-pulse';
+      document.getElementById('night-cctv-box').classList.add('border-red-500', 'siren-active');
+      document.getElementById('monkey-ai-box').classList.remove('hidden');
+      document.getElementById('night-clear-overlay').classList.add('hidden');
+      document.getElementById('night-sms-alert').classList.remove('hidden');
+      document.getElementById('siren-hud-label').textContent = 'ACOUSTIC SIREN TRIGGERED';
+      playSirenTone();
+      showToast('Night Wildlife Alert!', 'Macaque monkey detected at North Fence. 110dB acoustic siren activated & SMS sent.');
+    }
+
+    function resetNightMonkeyAlert() {
+      document.getElementById('night-cctv-badge').textContent = 'PERIMETER SECURE';
+      document.getElementById('night-cctv-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
+      document.getElementById('night-cctv-box').classList.remove('border-red-500', 'siren-active');
+      document.getElementById('monkey-ai-box').classList.add('hidden');
+      document.getElementById('night-clear-overlay').classList.remove('hidden');
+      document.getElementById('night-sms-alert').classList.add('hidden');
+      document.getElementById('siren-hud-label').textContent = 'IR GUARD STANDBY';
+      showToast('Perimeter Cleared', 'Wildlife deterred and North Fence IR camera returned to standby.');
+    }
+
     function playSirenTone() {
       try {
         const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -1808,44 +2547,74 @@
       } catch (e) {}
     }
 
-    function triggerNightMonkeyAlert() {
-      playSirenTone();
-      document.getElementById('night-cctv-badge').textContent = 'LIVE INTRUSION: MONKEY';
-      document.getElementById('night-cctv-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-600 text-white animate-pulse';
-      document.getElementById('night-cctv-box').classList.add('siren-active', 'border-red-500');
-      document.getElementById('monkey-ai-box').classList.remove('hidden');
-      document.getElementById('night-clear-overlay').classList.add('hidden');
-      document.getElementById('night-sms-alert').classList.remove('hidden');
-      document.getElementById('siren-hud-label').textContent = 'ACOUSTIC SIREN TRIGGERED';
-      document.getElementById('siren-hud-label').className = 'text-yellow-300 font-bold';
-    }
-
-    function silenceNightSiren() {
-      document.getElementById('night-cctv-badge').textContent = 'Night Guard: Clear';
-      document.getElementById('night-cctv-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800';
-      document.getElementById('night-cctv-box').classList.remove('siren-active', 'border-red-500');
-      document.getElementById('monkey-ai-box').classList.add('hidden');
-      document.getElementById('night-clear-overlay').classList.remove('hidden');
-      document.getElementById('night-sms-alert').classList.add('hidden');
-      document.getElementById('siren-hud-label').textContent = 'SIREN: STANDBY';
-      document.getElementById('siren-hud-label').className = 'text-emerald-300 font-bold';
-    }
-
-    setInterval(() => {
-      const clock = document.getElementById('night-clock-display');
-      if (clock) {
-        const sec = String(new Date().getSeconds()).padStart(2, '0');
-        clock.textContent = `02:14:${sec} AM • IR-850nm`;
+    const pestDiagnosticsDB = {
+      aphids: {
+        badge: 'ALERT: Aphids Detected!',
+        categoryTag: 'Sap-Sucking Insect • Sector B',
+        reticleTitle: 'DETECTED: APHIDS / SAP-SUCKERS (96.8%)',
+        severity: 'STAGE: EARLY • SEVERITY: MODERATE',
+        part: 'AFFECTED: UNDERSIDE OF TENDER LEAVES',
+        title: 'Aphids & Sap-Sucking Insects (இலைப் பேன் தாக்குதல்)',
+        symptoms: 'Symptoms & Crop Risk: Curling tender shoots, sticky honeydew residue, and sap depletion that reduces tomato/vegetable yield by up to 25%.',
+        remedy: 'AI Organic Remedy: Spray Cold-Pressed Neem Oil (3ml/L) + mild soap water on leaf undersides before 9:00 AM. (வேப்ப எண்ணெய் 3 மி.லி/லிட்டர் காலை 9 மணிக்குள் இலைகளின் அடிப்பகுதியில் தெளிக்கவும்)'
+      },
+      blight: {
+        badge: 'ALERT: Leaf Blight!',
+        categoryTag: 'Fungal Infection • Sector B',
+        reticleTitle: 'DETECTED: EARLY LEAF BLIGHT FUNGUS (95.4%)',
+        severity: 'STAGE: MODERATE • HUMIDITY RISK: HIGH',
+        part: 'AFFECTED: LOWER MATURE FOLIAGE',
+        title: 'Early Leaf Blight / Fungal Leaf Spot (இலை கருகல் நோய்)',
+        symptoms: 'Symptoms & Crop Risk: Dark brown concentric target-like rings on older leaves with yellow halos; spreads rapidly in high morning dew.',
+        remedy: 'AI Organic Remedy: Prune infected lower leaves and spray Pseudomonas fluorescens (5g/L) or copper oxychloride organic bio-fungicide. (பாதிக்கப்பட்ட இலைகளை அகற்றி சூடோமோனாஸ் 5 கிராம்/லிட்டர் தெளிக்கவும்)'
+      },
+      borer: {
+        badge: 'ALERT: Fruit Borer!',
+        categoryTag: 'Larval Caterpillar • Sector B',
+        reticleTitle: 'DETECTED: FRUIT BORER LARVAE (97.1%)',
+        severity: 'STAGE: CRITICAL • DIRECT FRUIT DAMAGE',
+        part: 'AFFECTED: FLOWER BUDS & GREEN FRUITS',
+        title: 'Fruit Borer / Armyworm Caterpillar (காய் துளைப்பான் / படைப்புழு)',
+        symptoms: 'Symptoms & Crop Risk: Circular bore holes on developing fruits and chewed flower buds causing direct market rejection.',
+        remedy: 'AI Organic Remedy: Install 5 pheromone traps/acre and spray Bacillus thuringiensis (Bt) bio-larvicide (2g/L) in the evening. (ஏக்கருக்கு 5 இனக்கவர்ச்சிப் பொறிகள் வைத்து மாலையில் Bt உயிர் மருந்து தெளிக்கவும்)'
+      },
+      whitefly: {
+        badge: 'ALERT: Whitefly / Curl!',
+        categoryTag: 'Viral Vector Pest • Sector B',
+        reticleTitle: 'DETECTED: WHITEFLY & LEAF CURL (94.9%)',
+        severity: 'STAGE: EARLY • VIRUS VECTOR ALERT',
+        part: 'AFFECTED: TOP CANOPY NEW LEAVES',
+        title: 'Whitefly & Yellow Leaf Curl Virus Vector (வெள்ளை ஈ / இலை சுருள் நோய்)',
+        symptoms: 'Symptoms & Crop Risk: Tiny whiteflies under top leaves transmitting leaf curl virus, causing upward cupping and stunted flowering.',
+        remedy: 'AI Organic Remedy: Place Yellow Sticky Traps (10/acre) and spray Fish Oil Rosin Soap (25g/L) or Neem Seed Kernel Extract (5%). (மஞ்சள் ஒட்டும் பொறிகள் வைத்து வேப்பங்கொட்டை கரைசல் 5% தெளிக்கவும்)'
       }
-    }, 1000);
+    };
 
-    function simulatePestScan() {
-      document.getElementById('pest-status-badge').textContent = 'ALERT: Pest Detected!';
+    function simulatePestScan(pestType = 'aphids') {
+      const info = pestDiagnosticsDB[pestType] || pestDiagnosticsDB.aphids;
+      document.getElementById('pest-status-badge').textContent = info.badge;
       document.getElementById('pest-status-badge').className = 'px-3 py-1 rounded-full text-xs font-bold bg-red-100 text-red-800 animate-pulse';
       document.getElementById('pest-normal-reticle').classList.add('hidden');
       document.getElementById('pest-detected-reticle').classList.remove('hidden');
+      document.getElementById('pest-reticle-title').textContent = info.reticleTitle;
+      document.getElementById('pest-reticle-severity').textContent = info.severity;
+      document.getElementById('pest-reticle-part').textContent = info.part;
+
       document.getElementById('pest-cam-box').classList.add('border-red-500');
       document.getElementById('pest-remedy-card').classList.remove('hidden');
+      document.getElementById('pest-category-tag').textContent = info.categoryTag;
+      document.getElementById('pest-diagnosis-title').textContent = info.title;
+      document.getElementById('pest-symptoms-text').innerHTML = info.symptoms;
+      document.getElementById('pest-remedy-text').innerHTML = info.remedy;
+
+      document.querySelectorAll('.pest-type-btn').forEach(btn => {
+        if (btn.getAttribute('data-pest') === pestType) {
+          btn.className = 'pest-type-btn px-2.5 py-2 rounded-xl border-2 border-red-600 bg-red-50 text-red-950 text-[11px] font-extrabold text-left shadow-xs transition';
+        } else {
+          btn.className = 'pest-type-btn px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-[#14532d] text-[11px] font-bold text-left transition';
+        }
+      });
+
       document.getElementById('iot-crop-status').textContent = 'Alert (Block B)';
       document.getElementById('iot-crop-status').className = 'text-2xl font-extrabold text-red-600 mt-1';
     }
@@ -1857,6 +2626,9 @@
       document.getElementById('pest-detected-reticle').classList.add('hidden');
       document.getElementById('pest-cam-box').classList.remove('border-red-500');
       document.getElementById('pest-remedy-card').classList.add('hidden');
+      document.querySelectorAll('.pest-type-btn').forEach(btn => {
+        btn.className = 'pest-type-btn px-2.5 py-2 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-[#14532d] text-[11px] font-bold text-left transition';
+      });
       document.getElementById('iot-crop-status').textContent = 'Healthy (96%)';
       document.getElementById('iot-crop-status').className = 'text-2xl font-extrabold text-[#15803d] mt-1';
     }
@@ -1947,6 +2719,11 @@
         q: "நேற்று இரவு விலங்கு வந்ததா? (Night animal intrusion?)",
         ta: "இரவு 2:14 மணிக்கு வடக்கு வேலி அருகே குரங்கு நடமாட்டம் கண்டறியப்பட்டு, தானியங்கி சைரன் ஒலிக்கப்பட்டு விரட்டப்பட்டது.",
         en: "At 2:14 AM, monkey movement was detected near the North fence and automatically deterred by the acoustic siren."
+      },
+      delivery: {
+        q: "இன்றைய டெலிவரி ஆர்டர்கள் மற்றும் வழித்தடம் என்ன? (What are my assigned farm pickups and route today?)",
+        ta: "உங்கள் வழித்தடம் பொள்ளாச்சி → சென்னை. 2 நேரடி பண்ணை பிக்கப் ஆர்டர்கள் (ORD-TN-9108 மற்றும் ORD-TN-9112) தயாராக உள்ளன.",
+        en: "Your active route is Pollachi → Chennai. You have 2 active farm-to-doorstep dispatches (ORD-TN-9108 & ORD-TN-9112) ready for pickup and OTP delivery."
       }
     };
 
@@ -2025,6 +2802,7 @@
       syncAllUIForAuth();
       renderMarketplace();
       renderBasket();
+      renderDeliveryQueue();
       populateAdminCropDropdown();
     });
   </script>
