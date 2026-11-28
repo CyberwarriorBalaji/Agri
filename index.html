@@ -40,6 +40,14 @@
     .pulse-mic {
       animation: pulseRing 2.2s infinite;
     }
+    @keyframes listeningPulse {
+      0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); }
+      70% { transform: scale(1.06); box-shadow: 0 0 0 18px rgba(220, 38, 38, 0); }
+      100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+    .listening-mic-active {
+      animation: listeningPulse 1.2s infinite;
+    }
     @keyframes sirenFlash {
       0%, 100% { box-shadow: inset 0 0 28px rgba(220, 38, 38, 0.85); border-color: #ef4444; }
       50% { box-shadow: inset 0 0 28px rgba(217, 119, 6, 0.85); border-color: #fbbf24; }
@@ -98,7 +106,7 @@
         </div>
       </button>
 
-      <!-- Right Actions: Role Login Buttons / Active Session Pill + Language + Basket -->
+      <!-- Right Actions: Role Login Buttons / Active Session Pill + Voice AI + Language + Basket -->
       <div class="flex items-center gap-2 order-2 sm:order-3">
         <!-- Quick Role Login Pills (Shown when Guest) -->
         <div id="guest-role-buttons" class="flex items-center gap-1.5">
@@ -124,11 +132,17 @@
           </button>
         </div>
 
-        <!-- Active Session Pill (Shown when Logged In as Buyer/Farmer/Admin) -->
+        <!-- Active Session Pill (Shown when Logged In as Buyer/Farmer/Delivery/Admin) -->
         <button type="button" id="active-session-pill" onclick="openProfileModal()" class="hidden bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/50 text-white px-3 py-1.5 rounded-xl text-xs font-semibold items-center gap-2 transition shadow-sm">
           <span id="session-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="session-pill-text">Farmer • Murugan K.</span>
           <span class="text-[10px] bg-white/15 px-1.5 py-0.5 rounded-md">Account</span>
+        </button>
+
+        <!-- Direct Top-Bar Voice Assistant Trigger -->
+        <button type="button" onclick="toggleVoiceModal(true)" class="bg-emerald-900 hover:bg-emerald-800 border border-amber-400/60 text-amber-200 px-2.5 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shadow-sm" title="Open Tamil & English Voice AI">
+          <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          <span class="hidden md:inline" data-i18n="navVoiceBtn">Voice AI</span>
         </button>
 
         <!-- Language Switcher -->
@@ -202,7 +216,7 @@
             Direct Farm-to-Table: Fair Prices Fixed by Farmers, Fresh to Your Home.
           </h1>
           <p class="text-sm sm:text-base text-emerald-100" data-i18n="heroSub">
-            Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or as an Admin to settle offline Smart Agri-Cards.
+            Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or use our Tamil Voice-AI Assistant hands-free.
           </p>
           <div class="pt-2 flex flex-wrap gap-2.5">
             <button type="button" onclick="openLoginModal('buyer')" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
@@ -216,6 +230,10 @@
             </button>
             <button type="button" onclick="openLoginModal('admin')" class="bg-[#d97706] hover:bg-amber-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
               <span data-i18n="heroAdminBtn">Admin Login (Smart Agri-Card)</span>
+            </button>
+            <button type="button" onclick="toggleVoiceModal(true)" class="bg-white/15 hover:bg-white/25 border border-amber-300/60 text-amber-200 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+              <span data-i18n="heroVoiceBtn">Speak in தமிழ் / Voice AI</span>
             </button>
           </div>
         </div>
@@ -252,7 +270,7 @@
         <div class="flex flex-wrap items-center gap-3">
           <div class="bg-emerald-50 border border-emerald-200 px-3.5 py-2 rounded-xl text-xs">
             <div class="text-[10px] font-bold uppercase text-emerald-800">Middleman Savings</div>
-            <div id="buyer-total-saved" class="text-base font-extrabold text-[#14532d]">₹122</div>
+            <div id="buyer-total-saved" class="text-base font-extrabold text-[#14532d]">₹104</div>
           </div>
           <button type="button" onclick="openOrdersModal()" class="bg-sky-700 hover:bg-sky-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
             <span>My Direct Orders</span>
@@ -286,240 +304,7 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- VIEW 3: DELIVERY PARTNER / LOGISTICS PORTAL             -->
-    <!-- ======================================================= -->
-    <section id="view-delivery" class="hidden space-y-6">
-      <!-- Delivery Partner Login Gate Banner (Shown if NOT logged in as Delivery) -->
-      <div id="delivery-locked-banner" class="bg-purple-50 border-2 border-purple-400 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
-        <div class="space-y-1 max-w-2xl">
-          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-800" data-i18n="deliveryLockBadge">Delivery Partner Authentication Required</span>
-          <h2 class="text-lg sm:text-xl font-extrabold text-[#14532d]" data-i18n="deliveryLockTitle">Sign in as Delivery Partner Aravind S. to Manage Farm Pickups & Doorstep Deliveries</h2>
-          <p class="text-xs sm:text-sm text-slate-700" data-i18n="deliveryLockDesc">
-            Verify farm-gate harvests, update live cold-chain transit stages, confirm Buyer OTP at delivery, and earn direct logistics payouts.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-2.5">
-          <button type="button" onclick="instantDemoLogin('delivery')" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
-            Login as Delivery Partner Aravind (1-Click)
-          </button>
-          <button type="button" onclick="openLoginModal('delivery')" class="bg-[#14532d] hover:bg-emerald-900 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
-            Custom Delivery Login
-          </button>
-        </div>
-      </div>
-
-      <!-- Authenticated Delivery Partner Header Banner -->
-      <div id="delivery-active-banner" class="hidden bg-purple-950 text-white rounded-2xl p-5 sm:p-6 border border-purple-500/40 shadow-md flex flex-wrap items-center justify-between gap-4">
-        <div class="flex items-center gap-4">
-          <div class="w-14 h-14 rounded-2xl bg-purple-700 border border-purple-400/50 text-white font-extrabold text-xl flex items-center justify-center shrink-0">
-            AS
-          </div>
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Active Logistics Partner • ID: DLV-TN-408</span>
-              <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full">On Duty • Cold-Chain Verified</span>
-            </div>
-            <h2 id="delivery-banner-name" class="text-xl sm:text-2xl font-extrabold text-white">Aravind S. (TN-37-BZ-4821)</h2>
-            <p id="delivery-banner-route" class="text-xs text-purple-200">Vehicle: Tata Ace Mini Truck • Pollachi → Chennai Route • Phone: +91 94432 18765</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2.5">
-          <span class="inline-flex items-center gap-2 bg-white/10 text-purple-100 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-semibold">
-            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
-            <span>GPS Route Active</span>
-          </span>
-          <button type="button" onclick="signOutUser()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
-            Sign Out
-          </button>
-        </div>
-      </div>
-
-      <!-- 4 Driver Shift & Logistics KPI Summary Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase">Active Deliveries</span>
-          <div id="dlv-kpi-active" class="text-3xl font-extrabold text-purple-800 mt-1">2</div>
-          <p class="text-xs text-purple-700 font-medium mt-1">● Assigned & In-Transit</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase">Completed Deliveries</span>
-          <div id="dlv-kpi-completed" class="text-3xl font-extrabold text-[#14532d] mt-1">1</div>
-          <p class="text-xs text-emerald-700 font-medium mt-1">✓ 100% OTP Verified</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase">Today's Logistics Earnings</span>
-          <div id="dlv-kpi-earnings" class="text-3xl font-extrabold text-[#d97706] mt-1">₹180</div>
-          <p class="text-xs text-slate-600 font-medium mt-1">Direct UPI Payout • 0% Cut</p>
-        </div>
-        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
-          <span class="text-xs font-semibold text-slate-500 uppercase">Cold-Chain Freshness</span>
-          <div class="text-3xl font-extrabold text-[#15803d] mt-1">99%</div>
-          <p class="text-xs text-emerald-700 font-medium mt-1">Crate Temp: 14°C • Optimal</p>
-        </div>
-      </div>
-
-      <!-- INTERACTIVE LIVE GPS FARM-TO-DOORSTEP ROUTE MAP -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-200 shadow-sm space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
-          <div>
-            <div class="flex items-center gap-2 flex-wrap">
-              <span class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-900 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
-                <span class="w-2 h-2 rounded-full bg-purple-600 animate-ping"></span> Live Farm & Route GPS Map
-              </span>
-              <span id="map-selected-order-badge" class="font-mono text-xs font-extrabold bg-[#14532d] text-white px-2.5 py-0.5 rounded-md">
-                ORD-TN-9108
-              </span>
-            </div>
-            <h3 id="map-route-headline" class="text-lg sm:text-xl font-extrabold text-[#14532d] mt-1">
-              Murugan Farm, Pollachi → Anna Nagar, Chennai
-            </h3>
-            <p id="map-route-subline" class="text-xs text-slate-600">
-              Farmer GPS: 10.6609° N, 77.0048° E • Status: Assigned (Ready for Farm Pickup)
-            </p>
-          </div>
-          <div class="flex items-center gap-2">
-            <a id="map-external-gmaps-link" href="https://www.google.com/maps/dir/?api=1&origin=10.6609,77.0048&destination=13.0850,80.2101" target="_blank" rel="noopener noreferrer" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5">
-              <span>Open Turn-by-Turn GPS</span>
-              <span>↗</span>
-            </a>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
-          <!-- Interactive Vector Map Canvas -->
-          <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border-2 border-emerald-900/20 bg-[#e8f2ec] min-h-[290px] sm:min-h-[330px] select-none">
-            <svg viewBox="0 0 800 360" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
-              <defs>
-                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
-                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cde0d4" stroke-width="1"/>
-                </pattern>
-                <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
-                  <stop offset="0%" stop-color="#15803d"/>
-                  <stop offset="50%" stop-color="#7e22ce"/>
-                  <stop offset="100%" stop-color="#0369a1"/>
-                </linearGradient>
-              </defs>
-
-              <!-- Map Terrain & Grid -->
-              <rect width="800" height="360" fill="#eef6f1"/>
-              <rect width="800" height="360" fill="url(#mapGrid)"/>
-
-              <!-- Bay of Bengal Coastline Accent (Right Edge) -->
-              <path d="M 670 0 Q 650 110 685 210 T 650 360 L 800 360 L 800 0 Z" fill="#cbe5f6" opacity="0.85"/>
-              <text x="705" y="185" fill="#0369a1" font-size="11" font-weight="700" opacity="0.65" transform="rotate(78 705,185)">BAY OF BENGAL</text>
-
-              <!-- Green Agricultural Belts -->
-              <ellipse cx="175" cy="245" rx="95" ry="55" fill="#bbf7d0" opacity="0.55"/>
-              <ellipse cx="410" cy="215" rx="85" ry="48" fill="#bbf7d0" opacity="0.5"/>
-              <text x="125" y="290" fill="#15803d" font-size="10" font-weight="700" opacity="0.7">WESTERN GHATS AGRO ZONE</text>
-
-              <!-- Secondary District Highways -->
-              <path d="M 60 280 Q 260 270 430 220 T 720 120" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-              <path d="M 180 60 Q 340 160 510 195 T 690 290" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
-
-              <!-- Active Farm-to-Consumer Route Dashed Track -->
-              <path id="svg-route-base" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
-              <path id="svg-route-active" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
-
-              <!-- Waypoint Hub: Salem / Trichy Cold-Chain Checkpoint -->
-              <circle cx="395" cy="182" r="6" fill="#ffffff" stroke="#7e22ce" stroke-width="3"/>
-              <rect x="335" y="194" width="120" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
-              <text id="svg-hub-label" x="395" y="207" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">NH-544 Cold-Chain Hub</text>
-
-              <!-- ORIGIN PIN: FARMER LOCATION -->
-              <g id="svg-farmer-pin" transform="translate(165, 245)">
-                <circle cx="0" cy="0" r="22" fill="#15803d" opacity="0.22"/>
-                <circle cx="0" cy="0" r="11" fill="#14532d" stroke="#ffffff" stroke-width="3"/>
-                <rect x="-82" y="-44" width="164" height="26" rx="8" fill="#14532d"/>
-                <text id="svg-farmer-pin-label" x="0" y="-27" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🌱 Murugan Farm, Pollachi</text>
-              </g>
-
-              <!-- DESTINATION PIN: BUYER LOCATION -->
-              <g id="svg-buyer-pin" transform="translate(625, 92)">
-                <circle cx="0" cy="0" r="20" fill="#0369a1" opacity="0.22"/>
-                <circle cx="0" cy="0" r="10" fill="#0369a1" stroke="#ffffff" stroke-width="3"/>
-                <rect x="-82" y="-42" width="164" height="26" rx="8" fill="#0369a1"/>
-                <text id="svg-buyer-pin-label" x="0" y="-25" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🏠 Priya N. • Chennai</text>
-              </g>
-
-              <!-- LIVE DELIVERY TRUCK GPS MARKER -->
-              <g id="svg-truck-marker" transform="translate(165, 245)">
-                <circle cx="0" cy="0" r="18" fill="#7e22ce" opacity="0.28"/>
-                <rect x="-16" y="-12" width="32" height="24" rx="8" fill="#7e22ce" stroke="#ffffff" stroke-width="2.5"/>
-                <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">🚚</text>
-                <rect x="-46" y="16" width="92" height="18" rx="5" fill="#581c87"/>
-                <text id="svg-truck-status-tag" x="0" y="28" text-anchor="middle" fill="#f3e8ff" font-size="9" font-weight="700">AT FARM GATE</text>
-              </g>
-            </svg>
-
-            <!-- Bottom Map Telemetry HUD -->
-            <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-xs">
-              <div class="flex items-center gap-3">
-                <span class="font-bold text-[#14532d]">Distance: <span id="map-distance-val" class="font-mono">486 km</span></span>
-                <span class="text-slate-300">|</span>
-                <span class="font-bold text-purple-800">Est. Transit: <span id="map-eta-val" class="font-mono">6h 40m</span></span>
-              </div>
-              <span id="map-gps-coords" class="font-mono text-[11px] text-slate-600">Farm Pin: 10.6609° N, 77.0048° E</span>
-            </div>
-          </div>
-
-          <!-- Right Sidebar: Farmer Pickup Waypoint Card & Shipment Selector -->
-          <div class="lg:col-span-4 flex flex-col justify-between gap-3 bg-[#f8faf9] rounded-2xl p-4 border border-purple-100">
-            <div class="space-y-3">
-              <div class="bg-white rounded-xl p-3.5 border border-emerald-200 space-y-1.5">
-                <div class="flex items-center justify-between">
-                  <span class="text-[10px] font-extrabold uppercase text-[#15803d]">Farmer Pickup Location</span>
-                  <span class="text-[10px] font-mono bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded">VERIFIED GPS</span>
-                </div>
-                <div id="map-card-farmer-farm" class="font-extrabold text-sm text-[#14532d]">Murugan Farm, Pollachi</div>
-                <div id="map-card-farmer-landmark" class="text-xs text-slate-600">Landmark: Near North Fence IoT Node-01, Coimbatore Dist.</div>
-                <div id="map-card-farmer-phone" class="text-xs font-mono text-slate-700 pt-0.5">Farmer Contact: Murugan K. (+91 98422 61904)</div>
-              </div>
-
-              <div class="bg-white rounded-xl p-3.5 border border-sky-200 space-y-1.5">
-                <span class="text-[10px] font-extrabold uppercase text-sky-700">Consumer Drop-Off Pin</span>
-                <div id="map-card-buyer-loc" class="font-extrabold text-sm text-[#14532d]">Priya Natarajan, Anna Nagar, Chennai</div>
-                <div id="map-card-buyer-coords" class="text-xs font-mono text-slate-600">Drop Pin: 13.0850° N, 80.2101° E</div>
-              </div>
-            </div>
-
-            <div class="space-y-1.5 pt-2 border-t border-slate-200">
-              <div class="text-[10px] font-extrabold uppercase text-slate-500">Quick Switch Shipment on Map:</div>
-              <div id="map-shipment-pills" class="flex flex-wrap gap-1.5">
-                <!-- Populated dynamically -->
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Interactive Live Farm-to-Doorstep Delivery Queue -->
-      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-sm space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
-          <div>
-            <span class="inline-block bg-purple-100 text-purple-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">
-              Live Farm-to-Doorstep Dispatch Queue
-            </span>
-            <h3 class="text-xl font-extrabold text-[#14532d]" data-i18n="deliveryQueueTitle">
-              Assigned Farm Pickups & Consumer Drop-Offs (நேரடி டெலிவரி வரிசை)
-            </h3>
-            <p class="text-xs text-slate-600">
-              Advance each shipment across the 4-stage pipeline. Buyer marketplace orders appear here automatically.
-            </p>
-          </div>
-          <button type="button" onclick="navigateTo('marketplace')" class="bg-[#14532d] hover:bg-[#15803d] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
-            + Place New Buyer Order to Test
-          </button>
-        </div>
-
-        <div id="delivery-queue-list" class="space-y-4">
-          <!-- Populated dynamically by renderDeliveryQueue() -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ======================================================= -->
-    <!-- VIEW 4: ADMIN / VILLAGE COORDINATOR (SMART AGRI-CARD)   -->
+    <!-- VIEW 2: FARMER PORTAL & IOT / AI DASHBOARD              -->
     <!-- ======================================================= -->
     <section id="view-farmer" class="hidden space-y-6">
       <!-- Farmer Login Prompt Banner (Shown if NOT logged in as Farmer) -->
@@ -557,6 +342,9 @@
           </div>
         </div>
         <div class="flex items-center gap-2.5">
+          <button type="button" onclick="toggleVoiceModal(true)" class="bg-[#d97706] hover:bg-amber-600 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+            <span>🎤</span> <span>Speak in தமிழ்</span>
+          </button>
           <span class="inline-flex items-center gap-2 bg-emerald-50 text-[#14532d] border border-emerald-200 px-3.5 py-2 rounded-xl text-xs font-semibold">
             <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
             <span>IoT Sensors & Night CCTV Live</span>
@@ -835,7 +623,240 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- VIEW 3: ADMIN / VILLAGE COORDINATOR (SMART AGRI-CARD)   -->
+    <!-- VIEW 3: DELIVERY PARTNER / LOGISTICS PORTAL             -->
+    <!-- ======================================================= -->
+    <section id="view-delivery" class="hidden space-y-6">
+      <!-- Delivery Partner Login Gate Banner (Shown if NOT logged in as Delivery) -->
+      <div id="delivery-locked-banner" class="bg-purple-50 border-2 border-purple-400 rounded-2xl p-5 sm:p-6 shadow-sm flex flex-wrap items-center justify-between gap-4">
+        <div class="space-y-1 max-w-2xl">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-purple-800" data-i18n="deliveryLockBadge">Delivery Partner Authentication Required</span>
+          <h2 class="text-lg sm:text-xl font-extrabold text-[#14532d]" data-i18n="deliveryLockTitle">Sign in as Delivery Partner Aravind S. to Manage Farm Pickups & Doorstep Deliveries</h2>
+          <p class="text-xs sm:text-sm text-slate-700" data-i18n="deliveryLockDesc">
+            Verify farm-gate harvests, update live cold-chain transit stages, confirm Buyer OTP at delivery, and earn direct logistics payouts.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button type="button" onclick="instantDemoLogin('delivery')" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+            Login as Delivery Partner Aravind (1-Click)
+          </button>
+          <button type="button" onclick="openLoginModal('delivery')" class="bg-[#14532d] hover:bg-emerald-900 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition">
+            Custom Delivery Login
+          </button>
+        </div>
+      </div>
+
+      <!-- Authenticated Delivery Partner Header Banner -->
+      <div id="delivery-active-banner" class="hidden bg-purple-950 text-white rounded-2xl p-5 sm:p-6 border border-purple-500/40 shadow-md flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-purple-700 border border-purple-400/50 text-white font-extrabold text-xl flex items-center justify-center shrink-0">
+            AS
+          </div>
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-xs font-bold uppercase tracking-wider text-purple-300">Active Logistics Partner • ID: DLV-TN-408</span>
+              <span class="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-bold px-2.5 py-0.5 rounded-full">On Duty • Cold-Chain Verified</span>
+            </div>
+            <h2 id="delivery-banner-name" class="text-xl sm:text-2xl font-extrabold text-white">Aravind S. (TN-37-BZ-4821)</h2>
+            <p id="delivery-banner-route" class="text-xs text-purple-200">Vehicle: Tata Ace Mini Truck • Pollachi → Chennai Route • Phone: +91 94432 18765</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center gap-2 bg-white/10 text-purple-100 border border-white/15 px-3.5 py-2 rounded-xl text-xs font-semibold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+            <span>GPS Route Active</span>
+          </span>
+          <button type="button" onclick="signOutUser()" class="px-3 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition">
+            Sign Out
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 Driver Shift & Logistics KPI Summary Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Active Deliveries</span>
+          <div id="dlv-kpi-active" class="text-3xl font-extrabold text-purple-800 mt-1">2</div>
+          <p class="text-xs text-purple-700 font-medium mt-1">● Assigned & In-Transit</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Completed Deliveries</span>
+          <div id="dlv-kpi-completed" class="text-3xl font-extrabold text-[#14532d] mt-1">1</div>
+          <p class="text-xs text-emerald-700 font-medium mt-1">✓ 100% OTP Verified</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Today's Logistics Earnings</span>
+          <div id="dlv-kpi-earnings" class="text-3xl font-extrabold text-[#d97706] mt-1">₹180</div>
+          <p class="text-xs text-slate-600 font-medium mt-1">Direct UPI Payout • 0% Cut</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-purple-100 shadow-sm">
+          <span class="text-xs font-semibold text-slate-500 uppercase">Cold-Chain Freshness</span>
+          <div class="text-3xl font-extrabold text-[#15803d] mt-1">99%</div>
+          <p class="text-xs text-emerald-700 font-medium mt-1">Crate Temp: 14°C • Optimal</p>
+        </div>
+      </div>
+
+      <!-- INTERACTIVE LIVE GPS FARM-TO-DOORSTEP ROUTE MAP -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-200 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="inline-flex items-center gap-1.5 bg-purple-100 text-purple-900 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                <span class="w-2 h-2 rounded-full bg-purple-600 animate-ping"></span> Live Farm & Route GPS Map
+              </span>
+              <span id="map-selected-order-badge" class="font-mono text-xs font-extrabold bg-[#14532d] text-white px-2.5 py-0.5 rounded-md">
+                ORD-TN-9108
+              </span>
+            </div>
+            <h3 id="map-route-headline" class="text-lg sm:text-xl font-extrabold text-[#14532d] mt-1">
+              Murugan Farm, Pollachi → Anna Nagar, Chennai
+            </h3>
+            <p id="map-route-subline" class="text-xs text-slate-600">
+              Farmer GPS: 10.6609° N, 77.0048° E • Status: Assigned (Ready for Farm Pickup)
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <a id="map-external-gmaps-link" href="https://www.google.com/maps/dir/?api=1&origin=10.6609,77.0048&destination=13.0850,80.2101" target="_blank" rel="noopener noreferrer" class="bg-purple-700 hover:bg-purple-800 text-white font-bold px-3.5 py-2 rounded-xl text-xs shadow transition flex items-center gap-1.5">
+              <span>Open Turn-by-Turn GPS</span>
+              <span>↗</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- Interactive Vector Map Canvas -->
+          <div class="lg:col-span-8 relative rounded-2xl overflow-hidden border-2 border-emerald-900/20 bg-[#e8f2ec] min-h-[290px] sm:min-h-[330px] select-none">
+            <svg viewBox="0 0 800 360" class="w-full h-full object-cover" preserveAspectRatio="xMidYMid slice">
+              <defs>
+                <pattern id="mapGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cde0d4" stroke-width="1"/>
+                </pattern>
+                <linearGradient id="routeGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#15803d"/>
+                  <stop offset="50%" stop-color="#7e22ce"/>
+                  <stop offset="100%" stop-color="#0369a1"/>
+                </linearGradient>
+              </defs>
+
+              <!-- Map Terrain & Grid -->
+              <rect width="800" height="360" fill="#eef6f1"/>
+              <rect width="800" height="360" fill="url(#mapGrid)"/>
+
+              <!-- Bay of Bengal Coastline Accent (Right Edge) -->
+              <path d="M 670 0 Q 650 110 685 210 T 650 360 L 800 360 L 800 0 Z" fill="#cbe5f6" opacity="0.85"/>
+              <text x="705" y="185" fill="#0369a1" font-size="11" font-weight="700" opacity="0.65" transform="rotate(78 705,185)">BAY OF BENGAL</text>
+
+              <!-- Green Agricultural Belts -->
+              <ellipse cx="175" cy="245" rx="95" ry="55" fill="#bbf7d0" opacity="0.55"/>
+              <ellipse cx="410" cy="215" rx="85" ry="48" fill="#bbf7d0" opacity="0.5"/>
+              <text x="125" y="290" fill="#15803d" font-size="10" font-weight="700" opacity="0.7">WESTERN GHATS AGRO ZONE</text>
+
+              <!-- Secondary District Highways -->
+              <path d="M 60 280 Q 260 270 430 220 T 720 120" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+              <path d="M 180 60 Q 340 160 510 195 T 690 290" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+
+              <!-- Active Farm-to-Consumer Route Dashed Track -->
+              <path id="svg-route-base" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
+              <path id="svg-route-active" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
+
+              <!-- Waypoint Hub: Salem / Trichy Cold-Chain Checkpoint -->
+              <circle cx="395" cy="182" r="6" fill="#ffffff" stroke="#7e22ce" stroke-width="3"/>
+              <rect x="335" y="194" width="120" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
+              <text id="svg-hub-label" x="395" y="207" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">NH-544 Cold-Chain Hub</text>
+
+              <!-- ORIGIN PIN: FARMER LOCATION -->
+              <g id="svg-farmer-pin" transform="translate(165, 245)">
+                <circle cx="0" cy="0" r="22" fill="#15803d" opacity="0.22"/>
+                <circle cx="0" cy="0" r="11" fill="#14532d" stroke="#ffffff" stroke-width="3"/>
+                <rect x="-82" y="-44" width="164" height="26" rx="8" fill="#14532d"/>
+                <text id="svg-farmer-pin-label" x="0" y="-27" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🌱 Murugan Farm, Pollachi</text>
+              </g>
+
+              <!-- DESTINATION PIN: BUYER LOCATION -->
+              <g id="svg-buyer-pin" transform="translate(625, 92)">
+                <circle cx="0" cy="0" r="20" fill="#0369a1" opacity="0.22"/>
+                <circle cx="0" cy="0" r="10" fill="#0369a1" stroke="#ffffff" stroke-width="3"/>
+                <rect x="-82" y="-42" width="164" height="26" rx="8" fill="#0369a1"/>
+                <text id="svg-buyer-pin-label" x="0" y="-25" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🏠 Priya N. • Chennai</text>
+              </g>
+
+              <!-- LIVE DELIVERY TRUCK GPS MARKER -->
+              <g id="svg-truck-marker" transform="translate(165, 245)">
+                <circle cx="0" cy="0" r="18" fill="#7e22ce" opacity="0.28"/>
+                <rect x="-16" y="-12" width="32" height="24" rx="8" fill="#7e22ce" stroke="#ffffff" stroke-width="2.5"/>
+                <text x="0" y="4" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">🚚</text>
+                <rect x="-46" y="16" width="92" height="18" rx="5" fill="#581c87"/>
+                <text id="svg-truck-status-tag" x="0" y="28" text-anchor="middle" fill="#f3e8ff" font-size="9" font-weight="700">AT FARM GATE</text>
+              </g>
+            </svg>
+
+            <!-- Bottom Map Telemetry HUD -->
+            <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-xs">
+              <div class="flex items-center gap-3">
+                <span class="font-bold text-[#14532d]">Distance: <span id="map-distance-val" class="font-mono">486 km</span></span>
+                <span class="text-slate-300">|</span>
+                <span class="font-bold text-purple-800">Est. Transit: <span id="map-eta-val" class="font-mono">6h 40m</span></span>
+              </div>
+              <span id="map-gps-coords" class="font-mono text-[11px] text-slate-600">Farm Pin: 10.6609° N, 77.0048° E</span>
+            </div>
+          </div>
+
+          <!-- Right Sidebar: Farmer Pickup Waypoint Card & Shipment Selector -->
+          <div class="lg:col-span-4 flex flex-col justify-between gap-3 bg-[#f8faf9] rounded-2xl p-4 border border-purple-100">
+            <div class="space-y-3">
+              <div class="bg-white rounded-xl p-3.5 border border-emerald-200 space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-extrabold uppercase text-[#15803d]">Farmer Pickup Location</span>
+                  <span class="text-[10px] font-mono bg-emerald-50 text-emerald-800 px-2 py-0.5 rounded">VERIFIED GPS</span>
+                </div>
+                <div id="map-card-farmer-farm" class="font-extrabold text-sm text-[#14532d]">Murugan Farm, Pollachi</div>
+                <div id="map-card-farmer-landmark" class="text-xs text-slate-600">Landmark: Near North Fence IoT Node-01, Coimbatore Dist.</div>
+                <div id="map-card-farmer-phone" class="text-xs font-mono text-slate-700 pt-0.5">Farmer Contact: Murugan K. (+91 98422 61904)</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-3.5 border border-sky-200 space-y-1.5">
+                <span class="text-[10px] font-extrabold uppercase text-sky-700">Consumer Drop-Off Pin</span>
+                <div id="map-card-buyer-loc" class="font-extrabold text-sm text-[#14532d]">Priya Natarajan, Anna Nagar, Chennai</div>
+                <div id="map-card-buyer-coords" class="text-xs font-mono text-slate-600">Drop Pin: 13.0850° N, 80.2101° E</div>
+              </div>
+            </div>
+
+            <div class="space-y-1.5 pt-2 border-t border-slate-200">
+              <div class="text-[10px] font-extrabold uppercase text-slate-500">Quick Switch Shipment on Map:</div>
+              <div id="map-shipment-pills" class="flex flex-wrap gap-1.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Live Farm-to-Doorstep Delivery Queue -->
+      <div class="bg-white rounded-2xl p-5 sm:p-6 border border-purple-100 shadow-sm space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div>
+            <span class="inline-block bg-purple-100 text-purple-900 text-[11px] font-extrabold px-2.5 py-0.5 rounded-full mb-1">
+              Live Farm-to-Doorstep Dispatch Queue
+            </span>
+            <h3 class="text-xl font-extrabold text-[#14532d]" data-i18n="deliveryQueueTitle">
+              Assigned Farm Pickups & Consumer Drop-Offs (நேரடி டெலிவரி வரிசை)
+            </h3>
+            <p class="text-xs text-slate-600">
+              Advance each shipment across the 4-stage pipeline. Buyer marketplace orders appear here automatically.
+            </p>
+          </div>
+          <button type="button" onclick="navigateTo('marketplace')" class="bg-[#14532d] hover:bg-[#15803d] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition">
+            + Place New Buyer Order to Test
+          </button>
+        </div>
+
+        <div id="delivery-queue-list" class="space-y-4">
+          <!-- Populated dynamically by renderDeliveryQueue() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================= -->
+    <!-- VIEW 4: ADMIN / VILLAGE COORDINATOR (SMART AGRI-CARD)   -->
     <!-- ======================================================= -->
     <section id="view-admin" class="hidden space-y-6">
       <div class="bg-[#14532d] text-white rounded-2xl p-6 shadow-md flex flex-wrap items-center justify-between gap-4">
@@ -1214,43 +1235,78 @@
   <!-- ========================================================= -->
   <button type="button" onclick="toggleVoiceModal(true)" class="fixed bottom-5 right-5 z-40 bg-[#14532d] hover:bg-emerald-950 text-white pl-4 pr-5 py-3.5 rounded-full shadow-2xl border-2 border-[#d97706] flex items-center gap-3 pulse-mic transition">
     <span class="w-9 h-9 rounded-full bg-[#d97706] flex items-center justify-center text-white font-bold text-xs">
-      MIC
+      <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
     </span>
     <div class="text-left">
       <div class="text-xs font-extrabold leading-tight">Ask AI in தமிழ் / English</div>
-      <div class="text-[10px] text-emerald-200">Voice Agri-Assistant</div>
+      <div class="text-[10px] text-emerald-200">Live Voice Agri-Assistant</div>
     </div>
   </button>
 
-  <div id="voice-modal" class="fixed inset-0 bg-black/60 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4">
-    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
-      <div class="bg-[#14532d] text-white p-4 sm:p-5 flex items-center justify-between">
-        <div>
-          <h3 class="font-bold text-base">Uzhavan Voice-AI (உழவன் குரல் AI)</h3>
-          <p class="text-xs text-emerald-200">Speak or tap a prompt in Tamil or English</p>
+  <div id="voice-modal" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs">
+    <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <!-- Modal Header -->
+      <div class="bg-[#14532d] text-white p-4 sm:p-5 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-[#d97706] flex items-center justify-center shrink-0">
+            <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          </div>
+          <div>
+            <h3 class="font-extrabold text-base leading-tight">Uzhavan Voice-AI (உழவன் குரல் AI)</h3>
+            <p class="text-[11px] text-emerald-200">Hands-Free Tamil & English Speech Recognition</p>
+          </div>
         </div>
         <button type="button" onclick="toggleVoiceModal(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
       </div>
 
-      <div class="bg-[#f8faf9] px-5 py-3.5 border-b border-emerald-100 flex items-center justify-between">
-        <div id="voice-status-label" class="text-xs font-bold text-[#14532d]">Ready — Tap a Tamil or English voice prompt below</div>
-        <div id="voice-wave-bars" class="hidden items-center gap-1 h-7">
-          <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
-          <span class="w-1 bg-[#15803d] rounded-full wave-bar"></span>
-          <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
-          <span class="w-1 bg-[#15803d] rounded-full wave-bar"></span>
-          <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
+      <!-- Interactive Live Microphone Control Bar -->
+      <div class="bg-[#f8faf9] px-5 py-4 border-b border-emerald-100 flex flex-col items-center gap-3">
+        <!-- Recognition Language Toggle -->
+        <div class="w-full flex items-center justify-between gap-2">
+          <span class="text-[11px] font-bold text-slate-600 uppercase">Voice Recognition Language:</span>
+          <div class="bg-emerald-100/80 p-1 rounded-xl flex items-center gap-1">
+            <button type="button" id="voice-rec-ta" onclick="setVoiceRecognitionLang('ta-IN')" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-[#14532d] text-white transition">
+              தமிழ் (Tamil)
+            </button>
+            <button type="button" id="voice-rec-en" onclick="setVoiceRecognitionLang('en-IN')" class="px-2.5 py-1 rounded-lg text-xs font-bold text-[#14532d] hover:bg-emerald-200/70 transition">
+              English (India)
+            </button>
+          </div>
+        </div>
+
+        <!-- Big Interactive Microphone Button -->
+        <div class="flex items-center gap-4 w-full bg-white p-3.5 rounded-2xl border border-emerald-200 shadow-xs">
+          <button type="button" id="live-mic-trigger-btn" onclick="toggleLiveSpeechRecognition()" class="w-14 h-14 rounded-full bg-[#d97706] hover:bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md transition">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
+          </button>
+          <div class="flex-1 min-w-0">
+            <div id="voice-status-label" class="text-xs sm:text-sm font-extrabold text-[#14532d]">
+              Tap Mic to Speak in Tamil or English
+            </div>
+            <p id="voice-live-transcript" class="text-[11px] text-slate-500 truncate mt-0.5">
+              Try saying: "தக்காளி விலை என்ன?", "Open farmer portal", or "Show pest remedy"
+            </p>
+          </div>
+          <div id="voice-wave-bars" class="hidden items-center gap-1 h-7 shrink-0">
+            <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
+            <span class="w-1 bg-[#15803d] rounded-full wave-bar"></span>
+            <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
+            <span class="w-1 bg-[#15803d] rounded-full wave-bar"></span>
+            <span class="w-1 bg-[#d97706] rounded-full wave-bar"></span>
+          </div>
         </div>
       </div>
 
-      <div id="voice-messages-box" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-[180px]">
+      <!-- Conversation History -->
+      <div id="voice-messages-box" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-[170px]">
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-[#14532d] space-y-1">
           <div class="font-bold text-[#15803d]">Uzhavan AI:</div>
-          <p>வணக்கம் விவசாயி! இன்று தக்காளி விலை, மண் வளம், பூச்சி மருந்து அல்லது இரவு விலங்கு எச்சரிக்கை பற்றி கேளுங்கள்.</p>
-          <p class="text-slate-600">Vanakkam! Ask me about today's crop prices, soil fertility, pest remedies, or night wildlife alerts.</p>
+          <p>வணக்கம்! மைக்ரோஃபோனை அழுத்தி தமிழில் பேசுங்கள் அல்லது கீழே உள்ள கேள்விகளைத் தட்டவும். விலை நிலவரம், மண் வளம், பூச்சி மருந்து மற்றும் வழிசெலுத்தல் (Navigation) உதவிகளைப் பெறலாம்.</p>
+          <p class="text-slate-600">Vanakkam! Tap the microphone above to speak in Tamil or English, or select a quick prompt below for live crop prices, soil score, pest remedies, or hands-free navigation.</p>
         </div>
       </div>
 
+      <!-- Quick Voice Prompts & Text Fallback -->
       <div class="p-4 bg-white border-t border-slate-100 space-y-2.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button type="button" onclick="runVoicePreset('price')" class="text-left text-xs p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-medium border border-emerald-200 transition">
@@ -1270,7 +1326,7 @@
           </button>
         </div>
         <form onsubmit="submitCustomVoiceQuery(event)" class="flex gap-2">
-          <input id="voice-text-input" type="text" placeholder="Ask in Tamil or English..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#15803d]" />
+          <input id="voice-text-input" type="text" placeholder="Type or speak in Tamil or English..." class="flex-1 px-3.5 py-2 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-[#15803d]" />
           <button type="submit" class="bg-[#14532d] hover:bg-emerald-900 text-white px-4 py-2 rounded-xl text-xs font-semibold">Ask</button>
         </form>
       </div>
@@ -1286,7 +1342,7 @@
       lang: 'en',
       activeTab: 'marketplace',
       category: 'All',
-      user: null, // null | { role: 'buyer'|'farmer'|'admin', ...details }
+      user: null, // null | { role: 'buyer'|'farmer'|'delivery'|'admin', ...details }
       products: [
         {
           id: 1,
@@ -1487,6 +1543,7 @@
         navFarmerLogin: 'Farmer Login',
         navDeliveryLogin: 'Delivery Login',
         navAdminLogin: 'Admin Login',
+        navVoiceBtn: 'Voice AI',
         cartBtn: 'Basket',
         navMarket: 'Direct Marketplace',
         navFarmer: 'Farmer Portal & IoT',
@@ -1494,11 +1551,12 @@
         navAdmin: 'Smart Agri-Card (Admin)',
         heroBadge: '100% Farmer Direct Settlement • Zero Middlemen',
         heroTitle: 'Direct Farm-to-Table: Fair Prices Fixed by Farmers, Fresh to Your Home.',
-        heroSub: 'Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, as a Delivery Partner for farm-to-door logistics, or as an Admin to settle offline Smart Agri-Cards.',
+        heroSub: 'Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or use our Tamil Voice-AI Assistant hands-free.',
         heroBuyerBtn: 'Buyer Login (Shop & Track)',
         heroFarmerBtn: 'Farmer Login (Fix Prices & CCTV)',
         heroDeliveryBtn: 'Delivery Login (Farm-to-Door)',
         heroAdminBtn: 'Admin Login (Smart Agri-Card)',
+        heroVoiceBtn: 'Speak in தமிழ் / Voice AI',
         catAll: 'All Produce',
         catVeg: 'Vegetables',
         catFruit: 'Fruits',
@@ -1520,6 +1578,7 @@
         navFarmerLogin: 'விவசாயி உள்நுழைவு',
         navDeliveryLogin: 'டெலிவரி உள்நுழைவு',
         navAdminLogin: 'நிர்வாகி உள்நுழைவு',
+        navVoiceBtn: 'குரல் AI',
         cartBtn: 'கூடை',
         navMarket: 'நேரடி சந்தை',
         navFarmer: 'விவசாயி தளம் & IoT',
@@ -1527,11 +1586,12 @@
         navAdmin: 'ஸ்மார்ட் அக்ரி-கார்டு',
         heroBadge: '100% விவசாயிக்கு நேரடி பணம் • இடைத்தரகர்கள் இல்லை',
         heroTitle: 'பண்ணையிலிருந்து நேரடியாக வீட்டிற்கு: விவசாயிகள் நிர்ணயித்த நியாயமான விலை.',
-        heroSub: 'ஒவ்வொரு விளைபொருளும் IoT மண் சென்சார்கள் மற்றும் AI கேமரா மூலம் சரிபார்க்கப்பட்டது. நேரடியாக வாங்கவும், விலையை நிர்ணயிக்கவும், டெலிவரி செய்யவும் உள்நுழையவும்.',
+        heroSub: 'ஒவ்வொரு விளைபொருளும் IoT மண் சென்சார்கள் மற்றும் AI கேமரா மூலம் சரிபார்க்கப்பட்டது. நேரடியாக வாங்கவும், விலையை நிர்ணயிக்கவும், தமிழில் பேசவும் உள்நுழையவும்.',
         heroBuyerBtn: 'நுகர்வோர் உள்நுழைவு',
         heroFarmerBtn: 'விவசாயி உள்நுழைவு (விலை நிர்ணயம்)',
         heroDeliveryBtn: 'டெலிவரி கூட்டாளர் உள்நுழைவு',
         heroAdminBtn: 'நிர்வாகி உள்நுழைவு (Smart Card)',
+        heroVoiceBtn: 'தமிழில் பேசுங்கள் / குரல் AI',
         catAll: 'அனைத்தும்',
         catVeg: 'காய்கறிகள்',
         catFruit: 'பழங்கள்',
@@ -1735,7 +1795,6 @@
         navigateTo('marketplace');
         showToast(`Signed in as Buyer: ${state.user.name}`, `Delivery city set to ${state.user.location}. Direct checkout is unlocked.`);
       } else if (state.user.role === 'farmer') {
-        // Update farmer name on owned products
         state.products.forEach(p => {
           if (p.ownedByDemoFarmer) {
             p.farmer = state.user.name;
@@ -2184,14 +2243,12 @@
         gmapsLink.href = `https://www.google.com/maps/dir/?api=1&origin=${encodeURIComponent(dlv.farmLatLng || '10.6609,77.0048')}&destination=${encodeURIComponent(dlv.buyerLatLng || '13.0850,80.2101')}`;
       }
 
-      // Sidebar Farmer & Buyer Location Cards
       document.getElementById('map-card-farmer-farm').textContent = dlv.pickupFarm;
       document.getElementById('map-card-farmer-landmark').textContent = `Landmark: ${dlv.farmerLandmark || 'Main Agro Gate, ' + dlv.pickupFarm}`;
       document.getElementById('map-card-farmer-phone').textContent = `Farmer Contact: ${dlv.farmerName} (${dlv.farmerPhone || '+91 98422 61904'})`;
       document.getElementById('map-card-buyer-loc').textContent = dlv.dropoffBuyer;
       document.getElementById('map-card-buyer-coords').textContent = `Drop Pin: ${dlv.buyerCoords || '13.0850° N, 80.2101° E'}`;
 
-      // Update SVG Pins & Truck Position based on Shipment Stage
       document.getElementById('svg-farmer-pin-label').textContent = `🌱 ${dlv.pickupFarm}`;
       document.getElementById('svg-buyer-pin-label').textContent = `🏠 ${dlv.dropoffBuyer.split(',')[0]}`;
       document.getElementById('svg-hub-label').textContent = dlv.hubLabel || 'NH-544 Cold-Chain Hub';
@@ -2212,7 +2269,6 @@
         truckTag.textContent = 'DELIVERED ✓';
       }
 
-      // Quick Shipment Switcher Pills
       const pillsBox = document.getElementById('map-shipment-pills');
       pillsBox.innerHTML = state.deliveries.map(item => {
         const isSelected = item.orderId === dlv.orderId;
@@ -2356,7 +2412,6 @@
       dlv.status = nextStage;
       state.selectedDeliveryMapId = orderId;
 
-      // Sync status with Buyer's Direct Orders list if matching order exists
       const buyerOrder = state.orders.find(o => o.orderId === orderId);
       if (buyerOrder) {
         buyerOrder.status = `${nextStage} • Carrier: ${state.user ? state.user.name : 'Aravind S.'}`;
@@ -2386,7 +2441,6 @@
       dlv.deliveredAt = 'Just Now';
       state.selectedDeliveryMapId = orderId;
 
-      // Automatically update Buyer's "My Direct Orders" status
       const buyerOrder = state.orders.find(o => o.orderId === orderId);
       if (buyerOrder) {
         buyerOrder.status = 'Delivered • Verified by Delivery Partner';
@@ -2698,7 +2752,11 @@
       showToast('Bank Transfer Settled!', `₹${total.toLocaleString('en-IN')} credited directly to ${card.name}'s bank account.`);
     }
 
-    // 9. BILINGUAL VOICE-AI ASSISTANT
+    // 9. BILINGUAL VOICE-AI ASSISTANT WITH LIVE MICROPHONE SPEECH RECOGNITION
+    let recognitionInstance = null;
+    let isListeningMic = false;
+    let voiceRecLang = 'ta-IN';
+
     const voiceResponses = {
       price: {
         q: "இன்று தக்காளி விலை என்ன? (Today's tomato price?)",
@@ -2727,12 +2785,183 @@
       }
     };
 
+    function setVoiceRecognitionLang(langCode) {
+      voiceRecLang = langCode;
+      document.getElementById('voice-rec-ta').className = langCode === 'ta-IN'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#14532d] text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-[#14532d] hover:bg-emerald-200/70 transition';
+      document.getElementById('voice-rec-en').className = langCode === 'en-IN'
+        ? 'px-2.5 py-1 rounded-lg text-xs font-bold bg-[#14532d] text-white transition'
+        : 'px-2.5 py-1 rounded-lg text-xs font-bold text-[#14532d] hover:bg-emerald-200/70 transition';
+    }
+
+    function updateMicVisualState(listening, statusText, subText) {
+      isListeningMic = listening;
+      const btn = document.getElementById('live-mic-trigger-btn');
+      const wave = document.getElementById('voice-wave-bars');
+      const status = document.getElementById('voice-status-label');
+      const transcript = document.getElementById('voice-live-transcript');
+
+      if (listening) {
+        btn.className = 'w-14 h-14 rounded-full bg-red-600 text-white flex items-center justify-center shrink-0 shadow-lg listening-mic-active transition';
+        wave.classList.remove('hidden');
+        wave.classList.add('flex');
+      } else {
+        btn.className = 'w-14 h-14 rounded-full bg-[#d97706] hover:bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md transition';
+        wave.classList.add('hidden');
+        wave.classList.remove('flex');
+      }
+
+      if (statusText) status.textContent = statusText;
+      if (subText) transcript.textContent = subText;
+    }
+
+    function toggleLiveSpeechRecognition() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+
+      if (!SpeechRecognition) {
+        updateMicVisualState(false, 'Browser Mic API Unavailable — Use Presets or Text Input Below', 'Your browser does not support Web Speech API; type your Tamil or English query below.');
+        return;
+      }
+
+      if (isListeningMic && recognitionInstance) {
+        recognitionInstance.stop();
+        updateMicVisualState(false, 'Stopped Listening — Tap Mic to Speak Again', 'Ready for your next question.');
+        return;
+      }
+
+      try {
+        recognitionInstance = new SpeechRecognition();
+        recognitionInstance.lang = voiceRecLang;
+        recognitionInstance.interimResults = true;
+        recognitionInstance.maxAlternatives = 1;
+
+        let finalTranscript = '';
+
+        recognitionInstance.onstart = () => {
+          updateMicVisualState(
+            true,
+            voiceRecLang === 'ta-IN' ? 'கேட்கிறேன்... தமிழில் பேசுங்கள் (Listening...)' : 'Listening... Speak in English',
+            'Speak clearly into your microphone...'
+          );
+        };
+
+        recognitionInstance.onresult = (event) => {
+          let interim = '';
+          for (let i = event.resultIndex; i < event.results.length; i++) {
+            const text = event.results[i][0].transcript;
+            if (event.results[i].isFinal) {
+              finalTranscript += text;
+            } else {
+              interim += text;
+            }
+          }
+          document.getElementById('voice-live-transcript').textContent = `"${finalTranscript || interim}"`;
+        };
+
+        recognitionInstance.onerror = (event) => {
+          updateMicVisualState(
+            false,
+            'Mic Permission / Audio Notice — Tap a Preset or Type Below',
+            `Speech error (${event.error}). You can tap any Tamil/English button below.`
+          );
+        };
+
+        recognitionInstance.onend = () => {
+          updateMicVisualState(false, 'Processing Voice Query...', finalTranscript ? `"${finalTranscript}"` : 'Tap Mic to Speak in Tamil or English');
+          if (finalTranscript.trim()) {
+            processSmartVoiceIntent(finalTranscript.trim());
+          }
+        };
+
+        recognitionInstance.start();
+      } catch (e) {
+        updateMicVisualState(false, 'Tap a Tamil or English Voice Prompt Below', 'Microphone initialization skipped.');
+      }
+    }
+
+    function processSmartVoiceIntent(spokenText) {
+      const q = spokenText.toLowerCase();
+
+      // Hands-free Navigation Intents
+      if (q.includes('farmer') || q.includes('விவசாயி') || q.includes('cctv') || q.includes('விலை நிர்ணயம்')) {
+        navigateTo('farmer');
+        appendVoiceChat(
+          spokenText,
+          'விவசாயி தளம் மற்றும் நேரடி IoT கேமரா திறக்கப்பட்டது.',
+          'Opened the Farmer Portal & Live IoT CCTV Dashboard for you.'
+        );
+        return;
+      }
+      if (q.includes('market') || q.includes('சந்தை') || q.includes('shop') || q.includes('வாங்க')) {
+        navigateTo('marketplace');
+        appendVoiceChat(
+          spokenText,
+          'நேரடி பண்ணை சந்தை திறக்கப்பட்டது.',
+          'Opened the Direct Farm-to-Consumer Marketplace.'
+        );
+        return;
+      }
+      if (q.includes('delivery') || q.includes('டெலிவரி') || q.includes('map') || q.includes('route') || q.includes('வழித்தடம்')) {
+        navigateTo('delivery');
+        appendVoiceChat(
+          spokenText,
+          voiceResponses.delivery.ta,
+          voiceResponses.delivery.en
+        );
+        return;
+      }
+      if (q.includes('card') || q.includes('admin') || q.includes('கார்டு') || q.includes('நிர்வாகி')) {
+        navigateTo('admin');
+        appendVoiceChat(
+          spokenText,
+          'ஸ்மார்ட் அக்ரி-கார்டு வங்கித் தீர்வு மையம் திறக்கப்பட்டது.',
+          'Opened the Offline Smart Agri-Card Settlement Terminal.'
+        );
+        return;
+      }
+
+      // Domain Agri-Tech Intents
+      if (q.includes('price') || q.includes('tomato') || q.includes('விலை') || q.includes('தக்காளி') || q.includes('rate')) {
+        const tomato = state.products.find(p => p.id === 1);
+        const liveRate = tomato ? tomato.farmPrice : 28;
+        appendVoiceChat(
+          spokenText,
+          `இன்று நேரடி சந்தையில் நாட்டுத் தக்காளி கிலோ ₹${liveRate}-க்கு விற்பனையாகிறது. இடைத்தரகர்கள் இன்றி முழுப் பணமும் விவசாயிக்கு சேரும்.`,
+          `Today's live farmer-fixed price for Country Tomatoes is ₹${liveRate}/kg with zero middleman cut.`
+        );
+        return;
+      }
+      if (q.includes('soil') || q.includes('மண்') || q.includes('npk') || q.includes('moisture')) {
+        appendVoiceChat(spokenText, voiceResponses.soil.ta, voiceResponses.soil.en);
+        return;
+      }
+      if (q.includes('pest') || q.includes('பூச்சி') || q.includes('neem') || q.includes('மருந்து') || q.includes('leaf')) {
+        appendVoiceChat(spokenText, voiceResponses.pest.ta, voiceResponses.pest.en);
+        return;
+      }
+      if (q.includes('monkey') || q.includes('animal') || q.includes('குரங்கு') || q.includes('விலங்கு') || q.includes('night') || q.includes('இரவு')) {
+        appendVoiceChat(spokenText, voiceResponses.night.ta, voiceResponses.night.en);
+        return;
+      }
+
+      // General Bilingual Fallback
+      appendVoiceChat(
+        spokenText,
+        'உங்கள் கேள்வி பதிவு செய்யப்பட்டது. மண் வளம் 94/100 ஆக உள்ளது மற்றும் நேரடி சந்தை விலைகள் புதுப்பிக்கப்பட்டுள்ளன.',
+        'Query processed! Field soil fertility is 94/100 and live direct marketplace rates are active.'
+      );
+    }
+
     function toggleVoiceModal(open) {
       const modal = document.getElementById('voice-modal');
       if (open) {
         modal.classList.remove('hidden');
         modal.classList.add('flex');
       } else {
+        if (isListeningMic && recognitionInstance) {
+          try { recognitionInstance.stop(); } catch (e) {}
+        }
         modal.classList.add('hidden');
         modal.classList.remove('flex');
       }
@@ -2745,7 +2974,7 @@
 
       box.innerHTML += `
         <div class="bg-[#14532d] text-white rounded-2xl p-3 text-xs ml-8">
-          <div class="font-bold text-amber-300 mb-0.5">Farmer Query:</div>
+          <div class="font-bold text-amber-300 mb-0.5">Spoken / Text Query:</div>
           <p>${question}</p>
         </div>
       `;
@@ -2767,21 +2996,33 @@
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(enText);
-          u.rate = 0.95;
+          u.rate = 0.96;
           window.speechSynthesis.speak(u);
         }
 
         setTimeout(() => {
           wave.classList.add('hidden');
           wave.classList.remove('flex');
-          status.textContent = 'Ready — Tap a Tamil or English voice prompt below';
+          status.textContent = 'Tap Mic to Speak in Tamil or English';
         }, 1600);
-      }, 400);
+      }, 350);
     }
 
     function runVoicePreset(key) {
       const item = voiceResponses[key];
-      if (item) appendVoiceChat(item.q, item.ta, item.en);
+      if (item) {
+        if (key === 'price') {
+          const tomato = state.products.find(p => p.id === 1);
+          const liveRate = tomato ? tomato.farmPrice : 28;
+          appendVoiceChat(
+            item.q,
+            `இன்று பொள்ளாச்சி நேரடி சந்தையில் நாட்டுத் தக்காளி கிலோ ₹${liveRate}-க்கு விற்பனையாகிறது. இடைத்தரகர்கள் இல்லாமல் முழுத் தொகையும் உங்களுக்கு கிடைக்கும்.`,
+            `Today's direct farm-gate price for Country Tomatoes is ₹${liveRate}/kg with zero middleman commission.`
+          );
+        } else {
+          appendVoiceChat(item.q, item.ta, item.en);
+        }
+      }
     }
 
     function submitCustomVoiceQuery(event) {
@@ -2790,11 +3031,7 @@
       const q = inp.value.trim();
       if (!q) return;
       inp.value = '';
-      appendVoiceChat(
-        q,
-        "உங்கள் கேள்வி பதிவு செய்யப்பட்டது. மண் வளம் 94/100 ஆக உள்ளது மற்றும் நேரடி சந்தை விலைகள் புதுப்பிக்கப்பட்டுள்ளன.",
-        "Query processed! Field soil fertility is 94/100 and live direct marketplace rates are active."
-      );
+      processSmartVoiceIntent(q);
     }
 
     // 10. INITIAL BOOTSTRAP
