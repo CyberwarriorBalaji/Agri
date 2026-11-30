@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>UzhavanConnect — Smart Agri-Tech Ecosystem</title>
+  <title>UzhavanConnect — Smart Agri-Tech Ecosystem (With 3D Farm Twin)</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -82,6 +83,16 @@
     .wave-bar:nth-child(3) { animation-delay: 0.3s; }
     .wave-bar:nth-child(4) { animation-delay: 0.45s; }
     .wave-bar:nth-child(5) { animation-delay: 0.2s; }
+    #farm-3d-canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      cursor: grab;
+      touch-action: none;
+    }
+    #farm-3d-canvas:active {
+      cursor: grabbing;
+    }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -94,11 +105,10 @@
       <!-- Brand Identity -->
       <button type="button" onclick="navigateTo('marketplace')" class="flex items-center gap-3 text-left focus:outline-none">
         <div class="w-10 h-10 rounded-xl bg-[#15803d] border border-emerald-400/40 flex items-center justify-center shadow-inner relative">
-          <!-- Sprout SVG -->
           <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M12 20V10m0 0c0-4.418 3.582-8 8-8 0 4.418-3.582 8-8 8zm0 0c0-3.314-2.686-6-6-6 0 3.314 2.686 6 6 6z" />
           </svg>
-          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#d97706] flex items-center justify-center text-[9px] font-bold">AI</span>
+          <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-[#d97706] flex items-center justify-center text-[9px] font-bold">3D</span>
         </div>
         <div>
           <span class="font-extrabold text-lg sm:text-xl tracking-tight block leading-none">UzhavanConnect</span>
@@ -132,7 +142,7 @@
           </button>
         </div>
 
-        <!-- Active Session Pill (Shown when Logged In as Buyer/Farmer/Delivery/Admin) -->
+        <!-- Active Session Pill (Shown when Logged In) -->
         <button type="button" id="active-session-pill" onclick="openProfileModal()" class="hidden bg-emerald-900/90 hover:bg-emerald-800 border border-emerald-400/50 text-white px-3 py-1.5 rounded-xl text-xs font-semibold items-center gap-2 transition shadow-sm">
           <span id="session-dot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
           <span id="session-pill-text">Farmer • Murugan K.</span>
@@ -171,7 +181,7 @@
         </button>
         <button type="button" id="nav-tab-farmer" onclick="navigateTo('farmer')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-emerald-100 hover:bg-emerald-800/70 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
-          <span data-i18n="navFarmer">Farmer Portal & IoT</span>
+          <span data-i18n="navFarmer">Farmer Portal, IoT & 3D</span>
         </button>
         <button type="button" id="nav-tab-delivery" onclick="navigateTo('delivery')" class="px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap text-emerald-100 hover:bg-emerald-800/70 transition flex items-center gap-2">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16V6a1 1 0 00-1-1H4a1 1 0 00-1 1v10a1 1 0 001 1h1m8-1a1 1 0 01-1 1H9m4-1V8a1 1 0 011-1h2.586a1 1 0 01.707.293l3.414 3.414a1 1 0 01.293.707V16a1 1 0 01-1 1h-1m-6-1a1 1 0 001 1h1M5 17a2 2 0 104 0m-4 0a2 2 0 114 0m6 0a2 2 0 104 0m-4 0a2 2 0 114 0"/></svg>
@@ -216,7 +226,7 @@
             Direct Farm-to-Table: Fair Prices Fixed by Farmers, Fresh to Your Home.
           </h1>
           <p class="text-sm sm:text-base text-emerald-100" data-i18n="heroSub">
-            Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or use our Tamil Voice-AI Assistant hands-free.
+            Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, explore the Interactive 3D Smart Farm Twin, or use our Tamil Voice-AI Assistant hands-free.
           </p>
           <div class="pt-2 flex flex-wrap gap-2.5">
             <button type="button" onclick="openLoginModal('buyer')" class="bg-sky-600 hover:bg-sky-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
@@ -224,6 +234,9 @@
             </button>
             <button type="button" onclick="openLoginModal('farmer')" class="bg-[#15803d] hover:bg-emerald-600 border border-emerald-400/40 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
               <span data-i18n="heroFarmerBtn">Farmer Login (Fix Prices & CCTV)</span>
+            </button>
+            <button type="button" onclick="navigateTo('farmer'); setTimeout(() => { const el = document.getElementById('farm-3d-section'); if (el) el.scrollIntoView({behavior:'smooth'}); }, 150);" class="bg-emerald-950/90 hover:bg-emerald-900 border border-emerald-400/60 text-emerald-200 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
+              <span>🧊</span> <span>Explore 3D Smart Farm</span>
             </button>
             <button type="button" onclick="openLoginModal('delivery')" class="bg-purple-700 hover:bg-purple-600 border border-purple-400/40 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm shadow transition flex items-center gap-2">
               <span data-i18n="heroDeliveryBtn">Delivery Login (Farm-to-Door)</span>
@@ -304,7 +317,7 @@
     </section>
 
     <!-- ======================================================= -->
-    <!-- VIEW 2: FARMER PORTAL & IOT / AI DASHBOARD              -->
+    <!-- VIEW 2: FARMER PORTAL, IOT, 3D MODEL & AI DASHBOARD     -->
     <!-- ======================================================= -->
     <section id="view-farmer" class="hidden space-y-6">
       <!-- Farmer Login Prompt Banner (Shown if NOT logged in as Farmer) -->
@@ -435,6 +448,96 @@
           <span class="text-xs font-semibold text-slate-500 uppercase">AI Crop Canopy Health</span>
           <div id="iot-crop-status" class="text-2xl font-extrabold text-[#15803d] mt-1">Healthy (96%)</div>
           <p class="text-xs text-slate-600 font-medium mt-1">Est. Yield: 1,450 kg</p>
+        </div>
+      </div>
+
+      <!-- ===================================================== -->
+      <!-- INTERACTIVE 3D LIVE NATURE FARM & EDGE-IOT TWIN       -->
+      <!-- ===================================================== -->
+      <div id="farm-3d-section" class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-emerald-300/70 shadow-sm space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-emerald-100 pb-3.5">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="bg-[#14532d] text-amber-300 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                Interactive 3D Digital Twin (Three.js)
+              </span>
+              <span id="farm-3d-mode-badge" class="bg-amber-100 text-amber-950 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full">
+                Mode: Live Golden Day & Crop Canopy
+              </span>
+            </div>
+            <h3 class="text-lg sm:text-xl font-extrabold text-[#14532d] mt-1">
+              3D Live Nature Smart Farm & Edge-IoT Surveillance Pole
+            </h3>
+            <p class="text-xs text-slate-600">
+              Drag with mouse or touch to rotate 360° around the Solar IoT Node, 850nm Infrared Night-Vision Camera, 110dB Acoustic Siren, Soil NPK Probe, and living Tamil Nadu field.
+            </p>
+          </div>
+
+          <!-- 3D Interactive Mode, Nature Audio & Camera Controls -->
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="toggleNatureSoundscape()" id="btn-3d-audio" class="px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black shadow-xs transition flex items-center gap-1.5">
+              <span>🔊</span> <span id="btn-3d-audio-label">Nature Audio: OFF</span>
+            </button>
+            <button type="button" onclick="setFarm3DMode('day')" id="btn-3d-day" class="px-3 py-2 rounded-xl text-xs font-bold bg-[#15803d] text-white shadow-xs transition">
+              ☀️ Live Golden Day
+            </button>
+            <button type="button" onclick="setFarm3DMode('night')" id="btn-3d-night" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 shadow-xs transition">
+              🌙 Live Night IR & Fireflies
+            </button>
+            <button type="button" onclick="resetFarm3DCamera()" class="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition">
+              Reset View
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+          <!-- 3D Viewport Container -->
+          <div id="farm-3d-container" class="lg:col-span-9 relative h-80 sm:h-96 rounded-2xl overflow-hidden bg-slate-950 border-2 border-[#14532d]/30">
+            <canvas id="farm-3d-canvas"></canvas>
+
+            <!-- Top-Left 3D Interaction Hint -->
+            <div class="absolute top-3 left-3 bg-black/65 backdrop-blur-xs text-white text-[11px] font-mono px-3 py-1.5 rounded-xl border border-white/15 pointer-events-none">
+              🌿 Live Nature Farm Twin • Drag to Orbit 360°
+            </div>
+
+            <!-- Top-Right 3D Alert Indicator (Visible in Night IR Mode) -->
+            <div id="farm-3d-night-hud" class="hidden absolute top-3 right-3 bg-red-600/90 text-white text-[11px] font-mono font-bold px-3 py-1.5 rounded-xl border border-red-300 animate-pulse pointer-events-none">
+              🚨 IR-850nm LOCK • 110dB SIREN PULSE
+            </div>
+
+            <!-- Bottom 3D Component Legend Overlay -->
+            <div class="absolute bottom-3 left-3 right-3 bg-black/70 backdrop-blur-xs text-white px-3.5 py-2 rounded-xl border border-white/15 flex flex-wrap items-center justify-between gap-2 text-[11px] pointer-events-none">
+              <span class="text-sky-300 font-semibold">■ 10W Solar Panel</span>
+              <span class="text-emerald-300 font-semibold">■ Swaying Palms & Crops</span>
+              <span class="text-cyan-300 font-semibold">■ Live Drip Stream</span>
+              <span class="text-amber-300 font-semibold">■ 110dB Siren & IR Cam</span>
+              <span class="text-lime-300 font-semibold">■ Soil NPK Probe (94/100)</span>
+            </div>
+          </div>
+
+          <!-- Right Hardware Inspector Legend -->
+          <div class="lg:col-span-3 bg-[#f8faf9] rounded-2xl p-4 border border-emerald-100 flex flex-col justify-between space-y-3 text-xs">
+            <div class="space-y-2.5">
+              <div class="font-extrabold text-[#14532d] text-sm border-b border-emerald-200 pb-1.5">
+                3D Hardware & Field Twin
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+                <div class="font-bold text-sky-800">1. Top 10W Solar Array</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">Charges the 18650 Li-ion pack for 24/7 off-grid field operation.</p>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+                <div class="font-bold text-[#15803d]">2. 850nm IR Vision & Siren</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">Runs YOLOv8n locally; switch to Night IR mode to see the red scan cone, fireflies & acoustic pulse.</p>
+              </div>
+              <div class="bg-white p-2.5 rounded-xl border border-slate-200/80">
+                <div class="font-bold text-amber-800">3. Living Field & Soundscape</div>
+                <p class="text-[11px] text-slate-600 mt-0.5">Enable Nature Audio for flowing canal water, birdsong (Day) & crickets (Night).</p>
+              </div>
+            </div>
+            <button type="button" onclick="toggleFarm3DAutoRotate()" id="btn-3d-spin" class="w-full bg-[#14532d] hover:bg-[#15803d] text-white font-bold py-2.5 px-3 rounded-xl text-xs transition">
+              Pause / Resume Auto-Spin
+            </button>
+          </div>
         </div>
       </div>
 
@@ -737,33 +840,26 @@
                 </linearGradient>
               </defs>
 
-              <!-- Map Terrain & Grid -->
               <rect width="800" height="360" fill="#eef6f1"/>
               <rect width="800" height="360" fill="url(#mapGrid)"/>
 
-              <!-- Bay of Bengal Coastline Accent (Right Edge) -->
               <path d="M 670 0 Q 650 110 685 210 T 650 360 L 800 360 L 800 0 Z" fill="#cbe5f6" opacity="0.85"/>
               <text x="705" y="185" fill="#0369a1" font-size="11" font-weight="700" opacity="0.65" transform="rotate(78 705,185)">BAY OF BENGAL</text>
 
-              <!-- Green Agricultural Belts -->
               <ellipse cx="175" cy="245" rx="95" ry="55" fill="#bbf7d0" opacity="0.55"/>
               <ellipse cx="410" cy="215" rx="85" ry="48" fill="#bbf7d0" opacity="0.5"/>
               <text x="125" y="290" fill="#15803d" font-size="10" font-weight="700" opacity="0.7">WESTERN GHATS AGRO ZONE</text>
 
-              <!-- Secondary District Highways -->
               <path d="M 60 280 Q 260 270 430 220 T 720 120" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
               <path d="M 180 60 Q 340 160 510 195 T 690 290" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
 
-              <!-- Active Farm-to-Consumer Route Dashed Track -->
               <path id="svg-route-base" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="#cbd5e1" stroke-width="7" stroke-linecap="round"/>
               <path id="svg-route-active" d="M 165 245 C 290 235, 430 165, 625 92" fill="none" stroke="url(#routeGrad)" stroke-width="5" stroke-dasharray="10 7" stroke-linecap="round"/>
 
-              <!-- Waypoint Hub: Salem / Trichy Cold-Chain Checkpoint -->
               <circle cx="395" cy="182" r="6" fill="#ffffff" stroke="#7e22ce" stroke-width="3"/>
               <rect x="335" y="194" width="120" height="20" rx="6" fill="#ffffff" stroke="#cbd5e1"/>
               <text id="svg-hub-label" x="395" y="207" text-anchor="middle" fill="#475569" font-size="10" font-weight="700">NH-544 Cold-Chain Hub</text>
 
-              <!-- ORIGIN PIN: FARMER LOCATION -->
               <g id="svg-farmer-pin" transform="translate(165, 245)">
                 <circle cx="0" cy="0" r="22" fill="#15803d" opacity="0.22"/>
                 <circle cx="0" cy="0" r="11" fill="#14532d" stroke="#ffffff" stroke-width="3"/>
@@ -771,7 +867,6 @@
                 <text id="svg-farmer-pin-label" x="0" y="-27" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🌱 Murugan Farm, Pollachi</text>
               </g>
 
-              <!-- DESTINATION PIN: BUYER LOCATION -->
               <g id="svg-buyer-pin" transform="translate(625, 92)">
                 <circle cx="0" cy="0" r="20" fill="#0369a1" opacity="0.22"/>
                 <circle cx="0" cy="0" r="10" fill="#0369a1" stroke="#ffffff" stroke-width="3"/>
@@ -779,7 +874,6 @@
                 <text id="svg-buyer-pin-label" x="0" y="-25" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">🏠 Priya N. • Chennai</text>
               </g>
 
-              <!-- LIVE DELIVERY TRUCK GPS MARKER -->
               <g id="svg-truck-marker" transform="translate(165, 245)">
                 <circle cx="0" cy="0" r="18" fill="#7e22ce" opacity="0.28"/>
                 <rect x="-16" y="-12" width="32" height="24" rx="8" fill="#7e22ce" stroke="#ffffff" stroke-width="2.5"/>
@@ -789,7 +883,6 @@
               </g>
             </svg>
 
-            <!-- Bottom Map Telemetry HUD -->
             <div class="absolute bottom-3 left-3 right-3 bg-white/95 backdrop-blur-xs border border-slate-200 rounded-xl px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs shadow-xs">
               <div class="flex items-center gap-3">
                 <span class="font-bold text-[#14532d]">Distance: <span id="map-distance-val" class="font-mono">486 km</span></span>
@@ -822,9 +915,7 @@
 
             <div class="space-y-1.5 pt-2 border-t border-slate-200">
               <div class="text-[10px] font-extrabold uppercase text-slate-500">Quick Switch Shipment on Map:</div>
-              <div id="map-shipment-pills" class="flex flex-wrap gap-1.5">
-                <!-- Populated dynamically -->
-              </div>
+              <div id="map-shipment-pills" class="flex flex-wrap gap-1.5"></div>
             </div>
           </div>
         </div>
@@ -993,7 +1084,6 @@
   <!-- ========================================================= -->
   <div id="login-modal" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 backdrop-blur-xs">
     <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden">
-      <!-- Top Role Tabs Header -->
       <div class="bg-[#14532d] text-white p-5 flex flex-wrap items-center justify-between gap-3">
         <div>
           <span class="text-[10px] font-bold uppercase tracking-wider text-amber-300">UzhavanConnect Role Access</span>
@@ -1003,7 +1093,6 @@
       </div>
 
       <div class="p-6 space-y-5">
-        <!-- 4-Role Switcher Pills -->
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-100 p-1.5 rounded-2xl">
           <button type="button" id="role-tab-buyer" onclick="selectLoginRole('buyer')" class="py-2 px-3 rounded-xl text-xs font-bold transition bg-sky-700 text-white">
             Buyer / Consumer
@@ -1245,7 +1334,6 @@
 
   <div id="voice-modal" class="fixed inset-0 bg-black/65 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4 backdrop-blur-xs">
     <div class="bg-white w-full sm:max-w-lg rounded-t-3xl sm:rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
-      <!-- Modal Header -->
       <div class="bg-[#14532d] text-white p-4 sm:p-5 flex items-center justify-between gap-2">
         <div class="flex items-center gap-2.5">
           <div class="w-9 h-9 rounded-xl bg-[#d97706] flex items-center justify-center shrink-0">
@@ -1259,9 +1347,7 @@
         <button type="button" onclick="toggleVoiceModal(false)" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center">✕</button>
       </div>
 
-      <!-- Interactive Live Microphone Control Bar -->
       <div class="bg-[#f8faf9] px-5 py-4 border-b border-emerald-100 flex flex-col items-center gap-3">
-        <!-- Recognition Language Toggle -->
         <div class="w-full flex items-center justify-between gap-2">
           <span class="text-[11px] font-bold text-slate-600 uppercase">Voice Recognition Language:</span>
           <div class="bg-emerald-100/80 p-1 rounded-xl flex items-center gap-1">
@@ -1274,7 +1360,6 @@
           </div>
         </div>
 
-        <!-- Big Interactive Microphone Button -->
         <div class="flex items-center gap-4 w-full bg-white p-3.5 rounded-2xl border border-emerald-200 shadow-xs">
           <button type="button" id="live-mic-trigger-btn" onclick="toggleLiveSpeechRecognition()" class="w-14 h-14 rounded-full bg-[#d97706] hover:bg-amber-600 text-white flex items-center justify-center shrink-0 shadow-md transition">
             <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/></svg>
@@ -1284,7 +1369,7 @@
               Tap Mic to Speak in Tamil or English
             </div>
             <p id="voice-live-transcript" class="text-[11px] text-slate-500 truncate mt-0.5">
-              Try saying: "தக்காளி விலை என்ன?", "Open farmer portal", or "Show pest remedy"
+              Try saying: "தக்காளி விலை என்ன?", "Open 3D farm", or "Show pest remedy"
             </p>
           </div>
           <div id="voice-wave-bars" class="hidden items-center gap-1 h-7 shrink-0">
@@ -1297,16 +1382,14 @@
         </div>
       </div>
 
-      <!-- Conversation History -->
       <div id="voice-messages-box" class="p-4 sm:p-5 overflow-y-auto space-y-3 flex-1 min-h-[170px]">
         <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5 text-xs text-[#14532d] space-y-1">
           <div class="font-bold text-[#15803d]">Uzhavan AI:</div>
-          <p>வணக்கம்! மைக்ரோஃபோனை அழுத்தி தமிழில் பேசுங்கள் அல்லது கீழே உள்ள கேள்விகளைத் தட்டவும். விலை நிலவரம், மண் வளம், பூச்சி மருந்து மற்றும் வழிசெலுத்தல் (Navigation) உதவிகளைப் பெறலாம்.</p>
-          <p class="text-slate-600">Vanakkam! Tap the microphone above to speak in Tamil or English, or select a quick prompt below for live crop prices, soil score, pest remedies, or hands-free navigation.</p>
+          <p>வணக்கம்! மைக்ரோஃபோனை அழுத்தி தமிழில் பேசுங்கள் அல்லது கீழே உள்ள கேள்விகளைத் தட்டவும். விலை நிலவரம், மண் வளம், பூச்சி மருந்து மற்றும் 3D பண்ணை மாதிரி உதவிகளைப் பெறலாம்.</p>
+          <p class="text-slate-600">Vanakkam! Tap the microphone above to speak in Tamil or English, or select a quick prompt below for live crop prices, soil score, pest remedies, or 3D farm view.</p>
         </div>
       </div>
 
-      <!-- Quick Voice Prompts & Text Fallback -->
       <div class="p-4 bg-white border-t border-slate-100 space-y-2.5">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button type="button" onclick="runVoicePreset('price')" class="text-left text-xs p-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-[#14532d] font-medium border border-emerald-200 transition">
@@ -1334,7 +1417,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- CLEAN, ERROR-FREE APPLICATION JAVASCRIPT                  -->
+  <!-- COMPLETE APPLICATION + THREE.JS 3D SMART FARM SCRIPT      -->
   <!-- ========================================================= -->
   <script>
     // 1. CENTRALIZED APPLICATION STATE
@@ -1342,7 +1425,7 @@
       lang: 'en',
       activeTab: 'marketplace',
       category: 'All',
-      user: null, // null | { role: 'buyer'|'farmer'|'delivery'|'admin', ...details }
+      user: null,
       products: [
         {
           id: 1,
@@ -1546,12 +1629,12 @@
         navVoiceBtn: 'Voice AI',
         cartBtn: 'Basket',
         navMarket: 'Direct Marketplace',
-        navFarmer: 'Farmer Portal & IoT',
+        navFarmer: 'Farmer Portal, IoT & 3D',
         navDelivery: 'Delivery Logistics',
         navAdmin: 'Smart Agri-Card (Admin)',
         heroBadge: '100% Farmer Direct Settlement • Zero Middlemen',
         heroTitle: 'Direct Farm-to-Table: Fair Prices Fixed by Farmers, Fresh to Your Home.',
-        heroSub: 'Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, as a Farmer to set live prices, or use our Tamil Voice-AI Assistant hands-free.',
+        heroSub: 'Every crop is verified by field IoT soil sensors and AI crop-health cameras. Sign in as a Buyer to shop directly, explore the Interactive 3D Smart Farm Twin, or use our Tamil Voice-AI Assistant hands-free.',
         heroBuyerBtn: 'Buyer Login (Shop & Track)',
         heroFarmerBtn: 'Farmer Login (Fix Prices & CCTV)',
         heroDeliveryBtn: 'Delivery Login (Farm-to-Door)',
@@ -1581,12 +1664,12 @@
         navVoiceBtn: 'குரல் AI',
         cartBtn: 'கூடை',
         navMarket: 'நேரடி சந்தை',
-        navFarmer: 'விவசாயி தளம் & IoT',
+        navFarmer: 'விவசாயி தளம், IoT & 3D',
         navDelivery: 'டெலிவரி போக்குவரத்து',
         navAdmin: 'ஸ்மார்ட் அக்ரி-கார்டு',
         heroBadge: '100% விவசாயிக்கு நேரடி பணம் • இடைத்தரகர்கள் இல்லை',
         heroTitle: 'பண்ணையிலிருந்து நேரடியாக வீட்டிற்கு: விவசாயிகள் நிர்ணயித்த நியாயமான விலை.',
-        heroSub: 'ஒவ்வொரு விளைபொருளும் IoT மண் சென்சார்கள் மற்றும் AI கேமரா மூலம் சரிபார்க்கப்பட்டது. நேரடியாக வாங்கவும், விலையை நிர்ணயிக்கவும், தமிழில் பேசவும் உள்நுழையவும்.',
+        heroSub: 'ஒவ்வொரு விளைபொருளும் IoT மண் சென்சார்கள் மற்றும் AI கேமரா மூலம் சரிபார்க்கப்பட்டது. நேரடியாக வாங்கவும், 3D பண்ணை மாதிரியைப் பார்க்கவும், தமிழில் பேசவும் உள்நுழையவும்.',
         heroBuyerBtn: 'நுகர்வோர் உள்நுழைவு',
         heroFarmerBtn: 'விவசாயி உள்நுழைவு (விலை நிர்ணயம்)',
         heroDeliveryBtn: 'டெலிவரி கூட்டாளர் உள்நுழைவு',
@@ -1662,6 +1745,8 @@
         populateAdminCropDropdown();
       } else if (tab === 'delivery') {
         renderDeliveryQueue();
+      } else if (tab === 'farmer') {
+        initOrResizeFarm3D();
       }
     }
 
@@ -1804,7 +1889,7 @@
         renderMarketplace();
         renderFarmerOwnedCrops();
         navigateTo('farmer');
-        showToast(`Signed in as Farmer: ${state.user.name}`, `Price control & live IoT CCTV unlocked for ${state.user.location}.`);
+        showToast(`Signed in as Farmer: ${state.user.name}`, `Price control, 3D Smart Farm Twin & live IoT CCTV unlocked.`);
       } else if (state.user.role === 'delivery') {
         renderDeliveryQueue();
         navigateTo('delivery');
@@ -1859,7 +1944,6 @@
         return;
       }
 
-      // Logged-in Header Pill
       guestBtns.classList.add('hidden');
       sessionPill.classList.remove('hidden');
       sessionPill.classList.add('flex');
@@ -1872,7 +1956,6 @@
             ? 'w-2.5 h-2.5 rounded-full bg-purple-400 animate-pulse'
             : 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse';
 
-      // Buyer Dashboard Strip & Basket Checkout Status
       if (state.user.role === 'buyer') {
         buyerStrip.classList.remove('hidden');
         document.getElementById('buyer-strip-title').textContent = `Welcome, ${state.user.name} — ${state.user.location}`;
@@ -1890,7 +1973,6 @@
         basketBadge.classList.add('hidden');
       }
 
-      // Farmer Portal Unlock
       if (state.user.role === 'farmer') {
         farmerLock.classList.add('hidden');
         farmerActive.classList.remove('hidden');
@@ -1903,7 +1985,6 @@
         farmerPricing.classList.add('hidden');
       }
 
-      // Delivery Portal Unlock
       if (state.user.role === 'delivery') {
         deliveryLock.classList.add('hidden');
         deliveryActive.classList.remove('hidden');
@@ -2148,7 +2229,6 @@
         items: itemsSummary
       });
 
-      // Automatically push new shipment into Delivery Partner Queue
       state.deliveries.unshift({
         orderId,
         pickupFarm: primaryFarm ? `${primaryFarm.farmer.split(' ')[0]} Farm, ${primaryFarm.village}` : 'Pollachi Agro Hub',
@@ -2566,8 +2646,9 @@
       document.getElementById('night-clear-overlay').classList.add('hidden');
       document.getElementById('night-sms-alert').classList.remove('hidden');
       document.getElementById('siren-hud-label').textContent = 'ACOUSTIC SIREN TRIGGERED';
+      setFarm3DMode('night');
       playSirenTone();
-      showToast('Night Wildlife Alert!', 'Macaque monkey detected at North Fence. 110dB acoustic siren activated & SMS sent.');
+      showToast('Night Wildlife Alert!', 'Macaque monkey detected at North Fence. 110dB acoustic siren activated & 3D Twin updated.');
     }
 
     function resetNightMonkeyAlert() {
@@ -2578,6 +2659,7 @@
       document.getElementById('night-clear-overlay').classList.remove('hidden');
       document.getElementById('night-sms-alert').classList.add('hidden');
       document.getElementById('siren-hud-label').textContent = 'IR GUARD STANDBY';
+      setFarm3DMode('day');
       showToast('Perimeter Cleared', 'Wildlife deterred and North Fence IR camera returned to standby.');
     }
 
@@ -2883,7 +2965,19 @@
     function processSmartVoiceIntent(spokenText) {
       const q = spokenText.toLowerCase();
 
-      // Hands-free Navigation Intents
+      if (q.includes('3d') || q.includes('twin') || q.includes('model')) {
+        navigateTo('farmer');
+        setTimeout(() => {
+          const el = document.getElementById('farm-3d-section');
+          if (el) el.scrollIntoView({ behavior: 'smooth' });
+        }, 150);
+        appendVoiceChat(
+          spokenText,
+          '3D ஸ்மார்ட் பண்ணை மற்றும் IoT கண்காணிப்பு மாதிரி திறக்கப்பட்டது.',
+          'Opened the Interactive 3D Smart Farm & Edge-IoT Surveillance Twin.'
+        );
+        return;
+      }
       if (q.includes('farmer') || q.includes('விவசாயி') || q.includes('cctv') || q.includes('விலை நிர்ணயம்')) {
         navigateTo('farmer');
         appendVoiceChat(
@@ -2920,8 +3014,6 @@
         );
         return;
       }
-
-      // Domain Agri-Tech Intents
       if (q.includes('price') || q.includes('tomato') || q.includes('விலை') || q.includes('தக்காளி') || q.includes('rate')) {
         const tomato = state.products.find(p => p.id === 1);
         const liveRate = tomato ? tomato.farmPrice : 28;
@@ -2945,7 +3037,6 @@
         return;
       }
 
-      // General Bilingual Fallback
       appendVoiceChat(
         spokenText,
         'உங்கள் கேள்வி பதிவு செய்யப்பட்டது. மண் வளம் 94/100 ஆக உள்ளது மற்றும் நேரடி சந்தை விலைகள் புதுப்பிக்கப்பட்டுள்ளன.',
@@ -3016,7 +3107,7 @@
           const liveRate = tomato ? tomato.farmPrice : 28;
           appendVoiceChat(
             item.q,
-            `இன்று பொள்ளாச்சி நேரடி சந்தையில் நாட்டுத் தக்காளி கிலோ ₹${liveRate}-க்கு விற்பனையாகிறது. இடைத்தரகர்கள் இல்லாமல் முழுத் தொகையும் உங்களுக்கு கிடைக்கும்.`,
+            `இன்று பொள்ளாச்சி நேரடி சந்தையில் நாட்டுத் தக்காளி கிலோ ₹${liveRate}-க்கு விற்பனையாகிறது. இடைத்தரகர்கள் இன்றி முழுத் தொகையும் உங்களுக்கு கிடைக்கும்.`,
             `Today's direct farm-gate price for Country Tomatoes is ₹${liveRate}/kg with zero middleman commission.`
           );
         } else {
@@ -3034,8 +3125,888 @@
       processSmartVoiceIntent(q);
     }
 
-    // 10. INITIAL BOOTSTRAP
-    document.addEventListener('DOMContentLoaded', () => {
+    // =========================================================
+    // 10. THREE.JS 3D LIVE NATURE FARM & SYNTHESIZED AUDIO ENGINE
+    // =========================================================
+    const natureAudio = {
+      ctx: null,
+      enabled: false,
+      masterGain: null,
+      waterNode: null,
+      intervalId: null
+    };
+
+    function toggleNatureSoundscape() {
+      const btn = document.getElementById('btn-3d-audio');
+      const label = document.getElementById('btn-3d-audio-label');
+
+      if (natureAudio.enabled) {
+        natureAudio.enabled = false;
+        clearInterval(natureAudio.intervalId);
+        if (natureAudio.waterNode) {
+          try { natureAudio.waterNode.stop(); } catch (e) {}
+          natureAudio.waterNode = null;
+        }
+        if (natureAudio.ctx) {
+          try { natureAudio.ctx.close(); } catch (e) {}
+          natureAudio.ctx = null;
+        }
+        if (btn) btn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-amber-500 hover:bg-amber-600 text-black shadow-xs transition flex items-center gap-1.5';
+        if (label) label.textContent = 'Nature Audio: OFF';
+        return;
+      }
+
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.28, ctx.currentTime);
+        master.connect(ctx.destination);
+
+        // Continuous Soft Irrigation Stream & Breeze Ambience
+        const bufferSize = ctx.sampleRate * 2;
+        const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
+        const output = noiseBuffer.getChannelData(0);
+        let lastOut = 0.0;
+        for (let i = 0; i < bufferSize; i++) {
+          const white = Math.random() * 2 - 1;
+          output[i] = (lastOut + (0.02 * white)) / 1.02;
+          lastOut = output[i];
+          output[i] *= 1.8;
+        }
+        const waterSource = ctx.createBufferSource();
+        waterSource.buffer = noiseBuffer;
+        waterSource.loop = true;
+
+        const filter = ctx.createBiquadFilter();
+        filter.type = 'bandpass';
+        filter.frequency.setValueAtTime(420, ctx.currentTime);
+        filter.Q.setValueAtTime(0.8, ctx.currentTime);
+
+        const waterGain = ctx.createGain();
+        waterGain.gain.setValueAtTime(0.18, ctx.currentTime);
+
+        waterSource.connect(filter);
+        filter.connect(waterGain);
+        waterGain.connect(master);
+        waterSource.start();
+
+        natureAudio.ctx = ctx;
+        natureAudio.masterGain = master;
+        natureAudio.waterNode = waterSource;
+        natureAudio.enabled = true;
+
+        if (btn) btn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-emerald-600 text-white shadow-xs transition flex items-center gap-1.5 animate-pulse';
+        if (label) label.textContent = 'Nature Audio: LIVE';
+
+        triggerAmbientNatureChirp();
+        natureAudio.intervalId = setInterval(triggerAmbientNatureChirp, 2600);
+        showToast('Live Field Soundscape Active', 'Playing flowing irrigation water, breeze, birdsong (Day) & crickets (Night).');
+      } catch (e) {}
+    }
+
+    function triggerAmbientNatureChirp() {
+      if (!natureAudio.enabled || !natureAudio.ctx || state.activeTab !== 'farmer') return;
+      const ctx = natureAudio.ctx;
+      const now = ctx.currentTime;
+
+      if (farm3D.mode === 'day') {
+        [0, 0.16].forEach((offset, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          const baseFreq = idx === 0 ? 2250 + Math.random() * 450 : 2750 + Math.random() * 500;
+          osc.frequency.setValueAtTime(baseFreq, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.28, now + offset + 0.06);
+          osc.frequency.exponentialRampToValueAtTime(baseFreq * 0.85, now + offset + 0.13);
+
+          gain.gain.setValueAtTime(0.001, now + offset);
+          gain.gain.linearRampToValueAtTime(0.08, now + offset + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.14);
+
+          osc.connect(gain);
+          gain.connect(natureAudio.masterGain);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.15);
+        });
+      } else {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'triangle';
+        osc.frequency.setValueAtTime(4100, now);
+        osc.frequency.setValueAtTime(4350, now + 0.05);
+        osc.frequency.setValueAtTime(4100, now + 0.1);
+
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.055, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+
+        osc.connect(gain);
+        gain.connect(natureAudio.masterGain);
+        osc.start(now);
+        osc.stop(now + 0.2);
+      }
+    }
+
+    const farm3D = {
+      initialized: false,
+      scene: null,
+      camera: null,
+      renderer: null,
+      farmGroup: null,
+      ambientLight: null,
+      hemiLight: null,
+      sunLight: null,
+      sunMoonMesh: null,
+      clouds: [],
+      palmCrowns: [],
+      cropPlants: [],
+      birds: [],
+      butterflies: [],
+      waterStreamMat: null,
+      sprinklerDrops: null,
+      fireflies: null,
+      irBeamMesh: null,
+      sirenRingMesh: null,
+      sirenBeaconMat: null,
+      npkLedMat: null,
+      monkeyIntruderGroup: null,
+      mode: 'day',
+      autoRotate: true,
+      theta: 0.62,
+      phi: 1.08,
+      radius: 14.5,
+      isDragging: false,
+      prevX: 0,
+      prevY: 0
+    };
+
+    function initOrResizeFarm3D() {
+      const container = document.getElementById('farm-3d-container');
+      const canvas = document.getElementById('farm-3d-canvas');
+      if (!container || !canvas || typeof THREE === 'undefined') return;
+
+      const width = container.clientWidth || 720;
+      const height = container.clientHeight || 360;
+
+      if (farm3D.initialized) {
+        farm3D.camera.aspect = width / height;
+        farm3D.camera.updateProjectionMatrix();
+        farm3D.renderer.setSize(width, height);
+        return;
+      }
+
+      farm3D.initialized = true;
+
+      // Atmospheric Daylight Sky & Horizon Fog
+      const scene = new THREE.Scene();
+      scene.background = new THREE.Color(0xbae6fd);
+      scene.fog = new THREE.FogExp2(0xdbeafe, 0.017);
+      farm3D.scene = scene;
+
+      const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 140);
+      farm3D.camera = camera;
+      updateFarm3DCameraPosition();
+
+      const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+      renderer.setSize(width, height);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+      farm3D.renderer = renderer;
+
+      // Natural Sky & Sunlight Illumination
+      const hemiLight = new THREE.HemisphereLight(0xe0f2fe, 0x3f6212, 0.85);
+      scene.add(hemiLight);
+      farm3D.hemiLight = hemiLight;
+
+      const ambientLight = new THREE.AmbientLight(0xfffbeb, 0.35);
+      scene.add(ambientLight);
+      farm3D.ambientLight = ambientLight;
+
+      const sunLight = new THREE.DirectionalLight(0xfff7ed, 1.25);
+      sunLight.position.set(14, 18, -12);
+      sunLight.castShadow = true;
+      sunLight.shadow.mapSize.width = 1024;
+      sunLight.shadow.mapSize.height = 1024;
+      scene.add(sunLight);
+      farm3D.sunLight = sunLight;
+
+      // Glowing Sun / Moon Orb in the Sky
+      const sunMoonMesh = new THREE.Mesh(
+        new THREE.SphereGeometry(1.6, 20, 20),
+        new THREE.MeshBasicMaterial({ color: 0xfef08a })
+      );
+      sunMoonMesh.position.set(18, 17, -22);
+      scene.add(sunMoonMesh);
+      farm3D.sunMoonMesh = sunMoonMesh;
+
+      // Drifting Fluffy Clouds
+      const cloudMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.9 });
+      [
+        [-12, 13, -16],
+        [4, 15, -20],
+        [15, 12.5, -14],
+        [-16, 14, 6]
+      ].forEach(([cx, cy, cz]) => {
+        const cloudGroup = new THREE.Group();
+        [
+          [0, 0, 0, 1.1],
+          [0.95, -0.15, 0.2, 0.85],
+          [-0.9, -0.1, -0.15, 0.8]
+        ].forEach(([ox, oy, oz, r]) => {
+          const puff = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 12), cloudMat);
+          puff.position.set(ox, oy, oz);
+          cloudGroup.add(puff);
+        });
+        cloudGroup.position.set(cx, cy, cz);
+        scene.add(cloudGroup);
+        farm3D.clouds.push(cloudGroup);
+      });
+
+      // Distant Western Ghats Rolling Green Hills Horizon
+      const hillMatFar = new THREE.MeshStandardMaterial({ color: 0x166534, roughness: 0.95 });
+      const hillMatNear = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.9 });
+      [
+        { x: -24, z: -26, r: 13, h: 10, mat: hillMatFar },
+        { x: -6, z: -30, r: 16, h: 12.5, mat: hillMatFar },
+        { x: 16, z: -27, r: 14, h: 11, mat: hillMatFar },
+        { x: -28, z: -8, r: 11, h: 7.5, mat: hillMatNear },
+        { x: 26, z: -10, r: 12, h: 8, mat: hillMatNear }
+      ].forEach(h => {
+        const cone = new THREE.Mesh(new THREE.ConeGeometry(h.r, h.h, 14), h.mat);
+        cone.position.set(h.x, h.h * 0.42 - 1.2, h.z);
+        scene.add(cone);
+      });
+
+      // Root Farm Group
+      const farmGroup = new THREE.Group();
+      scene.add(farmGroup);
+      farm3D.farmGroup = farmGroup;
+
+      // 1. Lush Meadow Terrain & Organic Farm Soil Island
+      const outerMeadow = new THREE.Mesh(
+        new THREE.CylinderGeometry(28, 30, 0.6, 32),
+        new THREE.MeshStandardMaterial({ color: 0x4d7c0f, roughness: 0.95 })
+      );
+      outerMeadow.position.y = -0.45;
+      outerMeadow.receiveShadow = true;
+      farmGroup.add(outerMeadow);
+
+      const grassBase = new THREE.Mesh(
+        new THREE.BoxGeometry(13.5, 0.42, 13.5),
+        new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.88 })
+      );
+      grassBase.position.y = -0.18;
+      grassBase.receiveShadow = true;
+      farmGroup.add(grassBase);
+
+      // 2. Flowing Irrigation Canal Stream & Pebbles
+      const waterStreamMat = new THREE.MeshStandardMaterial({
+        color: 0x0ea5e9,
+        emissive: 0x0284c7,
+        emissiveIntensity: 0.25,
+        roughness: 0.15,
+        metalness: 0.35
+      });
+      farm3D.waterStreamMat = waterStreamMat;
+
+      const streamMesh = new THREE.Mesh(
+        new THREE.BoxGeometry(13.2, 0.12, 0.95),
+        waterStreamMat
+      );
+      streamMesh.position.set(0, 0.04, 0.35);
+      farmGroup.add(streamMesh);
+
+      const pebbleMat = new THREE.MeshStandardMaterial({ color: 0x94a3b8, roughness: 0.8 });
+      for (let px = -5.8; px <= 5.8; px += 1.45) {
+        const pebble = new THREE.Mesh(new THREE.DodecahedronGeometry(0.18, 0), pebbleMat);
+        pebble.position.set(px, 0.08, -0.22);
+        farmGroup.add(pebble);
+      }
+
+      // Live Micro-Sprinkler Water Droplet Particles
+      const dropCount = 48;
+      const dropGeo = new THREE.BufferGeometry();
+      const dropPositions = new Float32Array(dropCount * 3);
+      for (let i = 0; i < dropCount; i++) {
+        dropPositions[i * 3] = (Math.random() - 0.5) * 9;
+        dropPositions[i * 3 + 1] = 0.3 + Math.random() * 1.4;
+        dropPositions[i * 3 + 2] = (Math.random() - 0.5) * 9;
+      }
+      dropGeo.setAttribute('position', new THREE.BufferAttribute(dropPositions, 3));
+      const dropMat = new THREE.PointsMaterial({
+        color: 0x7dd3fc,
+        size: 0.12,
+        transparent: true,
+        opacity: 0.8
+      });
+      const sprinklerDrops = new THREE.Points(dropGeo, dropMat);
+      farmGroup.add(sprinklerDrops);
+      farm3D.sprinklerDrops = sprinklerDrops;
+
+      // 3. Ploughed Soil Beds & Breeze-Swaying Lush Tomato Plants
+      const soilMat = new THREE.MeshStandardMaterial({ color: 0x5c3a21, roughness: 0.95 });
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x15803d, roughness: 0.62 });
+      const brightLeafMat = new THREE.MeshStandardMaterial({ color: 0x22c55e, roughness: 0.58 });
+      const tomatoMat = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 });
+
+      const bedOffsets = [-3.9, -1.9, 2.3, 4.3];
+      bedOffsets.forEach(zPos => {
+        const bed = new THREE.Mesh(new THREE.BoxGeometry(9.6, 0.28, 1.18), soilMat);
+        bed.position.set(0.4, 0.14, zPos);
+        bed.receiveShadow = true;
+        farmGroup.add(bed);
+
+        for (let x = -3.7; x <= 4.5; x += 1.25) {
+          const plant = new THREE.Group();
+          const stem = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.05, 0.08, 0.9, 8),
+            leafMat
+          );
+          stem.position.y = 0.55;
+          plant.add(stem);
+
+          const foliage1 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.44, 1), leafMat);
+          foliage1.position.set(0, 0.88, 0);
+          foliage1.castShadow = true;
+          plant.add(foliage1);
+
+          const foliage2 = new THREE.Mesh(new THREE.DodecahedronGeometry(0.32, 1), brightLeafMat);
+          foliage2.position.set(0.14, 1.15, -0.08);
+          plant.add(foliage2);
+
+          const fruit1 = new THREE.Mesh(new THREE.SphereGeometry(0.11, 10, 10), tomatoMat);
+          fruit1.position.set(0.28, 0.78, 0.22);
+          plant.add(fruit1);
+
+          const fruit2 = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 10), tomatoMat);
+          fruit2.position.set(-0.26, 0.72, -0.2);
+          plant.add(fruit2);
+
+          plant.position.set(x, 0.1, zPos);
+          plant.userData = { phase: x * 0.7 + zPos };
+          farmGroup.add(plant);
+          farm3D.cropPlants.push(plant);
+        }
+      });
+
+      // 4. Swaying Pollachi Coconut Palm Trees Around the Farm Perimeter
+      const trunkMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.9 });
+      const palmFrondMat = new THREE.MeshStandardMaterial({
+        color: 0x16a34a,
+        roughness: 0.65,
+        side: THREE.DoubleSide
+      });
+      const coconutMat = new THREE.MeshStandardMaterial({ color: 0x65a30d, roughness: 0.5 });
+
+      const palmPositions = [
+        [-5.6, -5.2, 1.0],
+        [5.7, -5.0, 1.15],
+        [-5.7, 5.1, 0.95],
+        [5.6, 5.2, 1.08]
+      ];
+      palmPositions.forEach(([px, pz, scale], idx) => {
+        const palmGroup = new THREE.Group();
+        palmGroup.position.set(px, 0, pz);
+        palmGroup.scale.setScalar(scale);
+
+        for (let seg = 0; seg < 6; seg++) {
+          const segMesh = new THREE.Mesh(
+            new THREE.CylinderGeometry(0.16 - seg * 0.012, 0.2 - seg * 0.012, 0.9, 8),
+            trunkMat
+          );
+          segMesh.position.set(Math.sin(seg * 0.18) * 0.22, 0.45 + seg * 0.82, 0);
+          segMesh.rotation.z = -0.06;
+          segMesh.castShadow = true;
+          palmGroup.add(segMesh);
+        }
+
+        const crown = new THREE.Group();
+        crown.position.set(0.18, 5.1, 0);
+        for (let f = 0; f < 7; f++) {
+          const angle = (f / 7) * Math.PI * 2;
+          const frond = new THREE.Mesh(
+            new THREE.ConeGeometry(0.32, 2.3, 5),
+            palmFrondMat
+          );
+          frond.position.set(Math.cos(angle) * 0.95, 0.15, Math.sin(angle) * 0.95);
+          frond.rotation.z = -Math.cos(angle) * 1.15;
+          frond.rotation.x = Math.sin(angle) * 1.15;
+          frond.castShadow = true;
+          crown.add(frond);
+        }
+
+        for (let c = 0; c < 3; c++) {
+          const nut = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), coconutMat);
+          nut.position.set(Math.cos(c * 2.1) * 0.22, -0.22, Math.sin(c * 2.1) * 0.22);
+          crown.add(nut);
+        }
+
+        crown.userData = { phase: idx * 1.5 };
+        palmGroup.add(crown);
+        farmGroup.add(palmGroup);
+        farm3D.palmCrowns.push(crown);
+      });
+
+      // 5. Soaring Birds & Fluttering Field Butterflies Over the Crops
+      const birdMat = new THREE.MeshBasicMaterial({ color: 0x1e293b, side: THREE.DoubleSide });
+      for (let b = 0; b < 4; b++) {
+        const bird = new THREE.Group();
+        const wingL = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.12), birdMat);
+        wingL.position.x = -0.18;
+        wingL.rotation.z = 0.25;
+        const wingR = new THREE.Mesh(new THREE.PlaneGeometry(0.35, 0.12), birdMat);
+        wingR.position.x = 0.18;
+        wingR.rotation.z = -0.25;
+        bird.add(wingL, wingR);
+        bird.userData = { radius: 5.5 + b * 1.2, speed: 0.35 + b * 0.06, offset: b * 1.6, height: 6.8 + (b % 2) * 1.1 };
+        scene.add(bird);
+        farm3D.birds.push(bird);
+      }
+
+      const butterflyColors = [0xfacc15, 0xf97316, 0x38bdf8, 0xf472b6, 0xfef08a];
+      for (let bf = 0; bf < 6; bf++) {
+        const butterfly = new THREE.Group();
+        const bMat = new THREE.MeshBasicMaterial({ color: butterflyColors[bf % butterflyColors.length], side: THREE.DoubleSide });
+        const bWingL = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.14), bMat);
+        bWingL.position.x = -0.08;
+        const bWingR = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.14), bMat);
+        bWingR.position.x = 0.08;
+        butterfly.add(bWingL, bWingR);
+        butterfly.userData = {
+          wingL: bWingL,
+          wingR: bWingR,
+          cx: (Math.random() - 0.5) * 6,
+          cz: (Math.random() - 0.5) * 6,
+          phase: bf * 1.3
+        };
+        farmGroup.add(butterfly);
+        farm3D.butterflies.push(butterfly);
+      }
+
+      // 6. Glowing Night Fireflies Particle System
+      const fireflyCount = 45;
+      const ffGeo = new THREE.BufferGeometry();
+      const ffPos = new Float32Array(fireflyCount * 3);
+      for (let i = 0; i < fireflyCount; i++) {
+        ffPos[i * 3] = (Math.random() - 0.5) * 12;
+        ffPos[i * 3 + 1] = 0.5 + Math.random() * 3.5;
+        ffPos[i * 3 + 2] = (Math.random() - 0.5) * 12;
+      }
+      ffGeo.setAttribute('position', new THREE.BufferAttribute(ffPos, 3));
+      const ffMat = new THREE.PointsMaterial({
+        color: 0xfef08a,
+        size: 0.18,
+        transparent: true,
+        opacity: 0.9
+      });
+      const fireflies = new THREE.Points(ffGeo, ffMat);
+      fireflies.visible = false;
+      farmGroup.add(fireflies);
+      farm3D.fireflies = fireflies;
+
+      // 7. Wooden Perimeter Fence Posts
+      const fenceMat = new THREE.MeshStandardMaterial({ color: 0x78350f, roughness: 0.85 });
+      for (let i = -5.8; i <= 5.8; i += 2.9) {
+        [-5.8, 5.8].forEach(edge => {
+          const postZ = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.3, 8), fenceMat);
+          postZ.position.set(i, 0.65, edge);
+          farmGroup.add(postZ);
+
+          const postX = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 1.3, 8), fenceMat);
+          postX.position.set(edge, 0.65, i);
+          farmGroup.add(postX);
+        });
+      }
+
+      // 8. CENTRAL EDGE-IOT & NIGHT-VISION SURVEILLANCE POLE
+      const poleGroup = new THREE.Group();
+      poleGroup.position.set(-1.8, 0, -0.45);
+      farmGroup.add(poleGroup);
+
+      const mast = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.12, 0.16, 4.6, 16),
+        new THREE.MeshStandardMaterial({ color: 0x94a3b8, metalness: 0.65, roughness: 0.3 })
+      );
+      mast.position.y = 2.3;
+      mast.castShadow = true;
+      poleGroup.add(mast);
+
+      const solarFrame = new THREE.Group();
+      solarFrame.position.set(0, 4.75, 0);
+      solarFrame.rotation.x = 0.42;
+      const solarBacking = new THREE.Mesh(
+        new THREE.BoxGeometry(2.1, 0.08, 1.45),
+        new THREE.MeshStandardMaterial({ color: 0xe2e8f0, metalness: 0.5 })
+      );
+      const solarCells = new THREE.Mesh(
+        new THREE.BoxGeometry(1.96, 0.09, 1.32),
+        new THREE.MeshStandardMaterial({ color: 0x0284c7, metalness: 0.4, roughness: 0.2 })
+      );
+      solarCells.position.y = 0.01;
+      solarFrame.add(solarBacking, solarCells);
+      poleGroup.add(solarFrame);
+
+      const ip65Box = new THREE.Mesh(
+        new THREE.BoxGeometry(0.75, 0.95, 0.55),
+        new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
+      );
+      ip65Box.position.set(0, 2.8, 0.25);
+      ip65Box.castShadow = true;
+      poleGroup.add(ip65Box);
+
+      const statusStrip = new THREE.Mesh(
+        new THREE.BoxGeometry(0.55, 0.1, 0.57),
+        new THREE.MeshStandardMaterial({ color: 0x16a34a, emissive: 0x15803d, emissiveIntensity: 0.6 })
+      );
+      statusStrip.position.set(0, 3.1, 0.25);
+      poleGroup.add(statusStrip);
+
+      const camHousing = new THREE.Mesh(
+        new THREE.BoxGeometry(0.45, 0.38, 0.72),
+        new THREE.MeshStandardMaterial({ color: 0x1e293b, metalness: 0.4 })
+      );
+      camHousing.position.set(0.48, 3.65, 0.25);
+      camHousing.rotation.y = 0.35;
+      camHousing.rotation.x = 0.22;
+      poleGroup.add(camHousing);
+
+      const irRing = new THREE.Mesh(
+        new THREE.TorusGeometry(0.14, 0.035, 10, 20),
+        new THREE.MeshStandardMaterial({ color: 0xef4444, emissive: 0xdc2626, emissiveIntensity: 0.9 })
+      );
+      irRing.position.set(0.6, 3.58, 0.58);
+      irRing.rotation.y = 0.35;
+      poleGroup.add(irRing);
+
+      const irConeGeo = new THREE.ConeGeometry(2.3, 5.2, 24, 1, true);
+      const irConeMat = new THREE.MeshBasicMaterial({
+        color: 0xef4444,
+        transparent: true,
+        opacity: 0.18,
+        side: THREE.DoubleSide
+      });
+      const irBeamMesh = new THREE.Mesh(irConeGeo, irConeMat);
+      irBeamMesh.position.set(1.5, 1.85, 2.55);
+      irBeamMesh.rotation.x = -1.15;
+      irBeamMesh.rotation.z = -0.32;
+      irBeamMesh.visible = false;
+      poleGroup.add(irBeamMesh);
+      farm3D.irBeamMesh = irBeamMesh;
+
+      const sirenHorn = new THREE.Mesh(
+        new THREE.ConeGeometry(0.28, 0.55, 16),
+        new THREE.MeshStandardMaterial({ color: 0xd97706, roughness: 0.35 })
+      );
+      sirenHorn.position.set(-0.48, 3.65, 0.25);
+      sirenHorn.rotation.z = Math.PI / 2.2;
+      poleGroup.add(sirenHorn);
+
+      const sirenBeaconMat = new THREE.MeshStandardMaterial({
+        color: 0xf59e0b,
+        emissive: 0xd97706,
+        emissiveIntensity: 0.4
+      });
+      const sirenBeacon = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), sirenBeaconMat);
+      sirenBeacon.position.set(0, 4.15, 0);
+      poleGroup.add(sirenBeacon);
+      farm3D.sirenBeaconMat = sirenBeaconMat;
+
+      const sirenRingMesh = new THREE.Mesh(
+        new THREE.RingGeometry(0.4, 0.52, 32),
+        new THREE.MeshBasicMaterial({ color: 0xfbbf24, transparent: true, opacity: 0.75, side: THREE.DoubleSide })
+      );
+      sirenRingMesh.position.set(0, 4.15, 0);
+      sirenRingMesh.rotation.x = Math.PI / 2;
+      sirenRingMesh.visible = false;
+      poleGroup.add(sirenRingMesh);
+      farm3D.sirenRingMesh = sirenRingMesh;
+
+      // 9. Soil NPK & Moisture Sensor Probe Embedded in Crop Bed
+      const probeGroup = new THREE.Group();
+      probeGroup.position.set(1.2, 0.25, -1.9);
+      const probeHead = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.22, 0.22, 0.35, 14),
+        new THREE.MeshStandardMaterial({ color: 0x0f172a })
+      );
+      probeHead.position.y = 0.45;
+      const npkLedMat = new THREE.MeshStandardMaterial({
+        color: 0x4ade80,
+        emissive: 0x22c55e,
+        emissiveIntensity: 0.9
+      });
+      const probeCap = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), npkLedMat);
+      probeCap.position.y = 0.65;
+      const metalRod = new THREE.Mesh(
+        new THREE.CylinderGeometry(0.04, 0.04, 0.6, 8),
+        new THREE.MeshStandardMaterial({ color: 0xcbd5e1, metalness: 0.8 })
+      );
+      metalRod.position.y = 0.1;
+      probeGroup.add(probeHead, probeCap, metalRod);
+      farmGroup.add(probeGroup);
+      farm3D.npkLedMat = npkLedMat;
+
+      // 10. Stylized Night Wildlife Intruder Marker
+      const monkeyGroup = new THREE.Group();
+      monkeyGroup.position.set(2.4, 0.45, 3.2);
+      const intruderMat = new THREE.MeshStandardMaterial({
+        color: 0xd97706,
+        emissive: 0xef4444,
+        emissiveIntensity: 0.35
+      });
+      const mBody = new THREE.Mesh(new THREE.SphereGeometry(0.36, 12, 12), intruderMat);
+      const mHead = new THREE.Mesh(new THREE.SphereGeometry(0.24, 12, 12), intruderMat);
+      mHead.position.set(0, 0.45, 0.12);
+      const alertHalo = new THREE.Mesh(
+        new THREE.RingGeometry(0.55, 0.68, 24),
+        new THREE.MeshBasicMaterial({ color: 0xef4444, side: THREE.DoubleSide })
+      );
+      alertHalo.rotation.x = Math.PI / 2;
+      alertHalo.position.y = -0.35;
+      monkeyGroup.add(mBody, mHead, alertHalo);
+      monkeyGroup.visible = false;
+      farmGroup.add(monkeyGroup);
+      farm3D.monkeyIntruderGroup = monkeyGroup;
+
+      // Mouse & Touch 360° Orbit Controls
+      canvas.addEventListener('mousedown', (e) => {
+        farm3D.isDragging = true;
+        farm3D.prevX = e.clientX;
+        farm3D.prevY = e.clientY;
+      });
+      window.addEventListener('mouseup', () => {
+        farm3D.isDragging = false;
+      });
+      window.addEventListener('mousemove', (e) => {
+        if (!farm3D.isDragging) return;
+        const dx = e.clientX - farm3D.prevX;
+        const dy = e.clientY - farm3D.prevY;
+        farm3D.prevX = e.clientX;
+        farm3D.prevY = e.clientY;
+        farm3D.theta -= dx * 0.008;
+        farm3D.phi = Math.max(0.35, Math.min(1.42, farm3D.phi - dy * 0.008));
+        updateFarm3DCameraPosition();
+      });
+
+      canvas.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 1) {
+          farm3D.isDragging = true;
+          farm3D.prevX = e.touches[0].clientX;
+          farm3D.prevY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+      canvas.addEventListener('touchend', () => {
+        farm3D.isDragging = false;
+      });
+      canvas.addEventListener('touchmove', (e) => {
+        if (!farm3D.isDragging || e.touches.length !== 1) return;
+        const dx = e.touches[0].clientX - farm3D.prevX;
+        const dy = e.touches[0].clientY - farm3D.prevY;
+        farm3D.prevX = e.touches[0].clientX;
+        farm3D.prevY = e.touches[0].clientY;
+        farm3D.theta -= dx * 0.009;
+        farm3D.phi = Math.max(0.35, Math.min(1.42, farm3D.phi - dy * 0.009));
+        updateFarm3DCameraPosition();
+      }, { passive: true });
+
+      window.addEventListener('resize', () => {
+        if (state.activeTab === 'farmer' && farm3D.initialized) {
+          const w = container.clientWidth || 720;
+          const h = container.clientHeight || 360;
+          farm3D.camera.aspect = w / h;
+          farm3D.camera.updateProjectionMatrix();
+          farm3D.renderer.setSize(w, h);
+        }
+      });
+
+      // Live Nature Animation Loop
+      let clockTick = 0;
+      function animateFarm3D() {
+        requestAnimationFrame(animateFarm3D);
+        if (state.activeTab !== 'farmer') return;
+
+        clockTick += 0.032;
+        if (farm3D.autoRotate && !farm3D.isDragging) {
+          farm3D.theta += 0.0032;
+          updateFarm3DCameraPosition();
+        }
+
+        // Gentle Tropical Breeze Swaying Coconut Palms
+        farm3D.palmCrowns.forEach(crown => {
+          const p = crown.userData.phase || 0;
+          crown.rotation.z = Math.sin(clockTick * 0.9 + p) * 0.06;
+          crown.rotation.x = Math.cos(clockTick * 0.7 + p) * 0.04;
+        });
+
+        // Subtle Wind Ripple Across Tomato Crop Canopy
+        farm3D.cropPlants.forEach(plant => {
+          const p = plant.userData.phase || 0;
+          plant.rotation.z = Math.sin(clockTick * 1.4 + p) * 0.045;
+        });
+
+        // Drifting Clouds
+        farm3D.clouds.forEach(cloud => {
+          cloud.position.x += 0.008;
+          if (cloud.position.x > 26) cloud.position.x = -26;
+        });
+
+        // Shimmering Irrigation Stream & Falling Sprinkler Droplets
+        if (farm3D.waterStreamMat) {
+          farm3D.waterStreamMat.emissiveIntensity = 0.2 + Math.sin(clockTick * 2.5) * 0.1;
+        }
+        if (farm3D.sprinklerDrops && farm3D.sprinklerDrops.visible) {
+          const posAttr = farm3D.sprinklerDrops.geometry.attributes.position;
+          for (let i = 0; i < posAttr.count; i++) {
+            let y = posAttr.getY(i) - 0.025;
+            if (y < 0.2) y = 1.65;
+            posAttr.setY(i, y);
+          }
+          posAttr.needsUpdate = true;
+        }
+
+        // Soaring Birds & Fluttering Butterflies in Daylight
+        farm3D.birds.forEach(bird => {
+          if (!bird.visible) return;
+          const u = bird.userData;
+          const angle = clockTick * u.speed + u.offset;
+          bird.position.set(
+            Math.cos(angle) * u.radius,
+            u.height + Math.sin(clockTick * 2 + u.offset) * 0.25,
+            Math.sin(angle) * u.radius
+          );
+          bird.rotation.y = -angle;
+        });
+
+        farm3D.butterflies.forEach(bf => {
+          if (!bf.visible) return;
+          const u = bf.userData;
+          const flap = Math.sin(clockTick * 14 + u.phase) * 0.65;
+          u.wingL.rotation.y = flap;
+          u.wingR.rotation.y = -flap;
+          bf.position.set(
+            u.cx + Math.cos(clockTick * 0.9 + u.phase) * 1.35,
+            1.35 + Math.sin(clockTick * 2.4 + u.phase) * 0.28,
+            u.cz + Math.sin(clockTick * 0.9 + u.phase) * 1.35
+          );
+          bf.rotation.y = -(clockTick * 0.9 + u.phase);
+        });
+
+        // Glowing Fireflies Floating at Night
+        if (farm3D.fireflies && farm3D.fireflies.visible) {
+          farm3D.fireflies.rotation.y = clockTick * 0.12;
+          farm3D.fireflies.position.y = Math.sin(clockTick * 1.5) * 0.15;
+        }
+
+        // Pulse NPK Sensor LED
+        if (farm3D.npkLedMat) {
+          farm3D.npkLedMat.emissiveIntensity = 0.65 + Math.sin(clockTick * 2) * 0.35;
+        }
+
+        // Night Mode Siren Wave & Intruder Motion
+        if (farm3D.mode === 'night') {
+          if (farm3D.sirenRingMesh) {
+            const scale = 1 + ((clockTick * 1.4) % 3.2);
+            farm3D.sirenRingMesh.scale.set(scale, scale, 1);
+            farm3D.sirenRingMesh.material.opacity = Math.max(0, 0.85 - scale * 0.22);
+          }
+          if (farm3D.sirenBeaconMat) {
+            farm3D.sirenBeaconMat.emissiveIntensity = 0.5 + Math.abs(Math.sin(clockTick * 4)) * 1.4;
+          }
+          if (farm3D.monkeyIntruderGroup) {
+            farm3D.monkeyIntruderGroup.position.y = 0.45 + Math.abs(Math.sin(clockTick * 3)) * 0.18;
+          }
+        }
+
+        farm3D.renderer.render(farm3D.scene, farm3D.camera);
+      }
+      animateFarm3D();
+    }
+
+    function updateFarm3DCameraPosition() {
+      if (!farm3D.camera) return;
+      const x = farm3D.radius * Math.sin(farm3D.phi) * Math.sin(farm3D.theta);
+      const y = farm3D.radius * Math.cos(farm3D.phi);
+      const z = farm3D.radius * Math.sin(farm3D.phi) * Math.cos(farm3D.theta);
+      farm3D.camera.position.set(x, y, z);
+      farm3D.camera.lookAt(0, 1.35, 0);
+    }
+
+    function setFarm3DMode(mode) {
+      farm3D.mode = mode;
+      const badge = document.getElementById('farm-3d-mode-badge');
+      const nightHud = document.getElementById('farm-3d-night-hud');
+      const dayBtn = document.getElementById('btn-3d-day');
+      const nightBtn = document.getElementById('btn-3d-night');
+
+      if (!badge) return;
+
+      if (mode === 'night') {
+        badge.textContent = 'Mode: Night IR-850nm, Fireflies & Monkey Guard';
+        badge.className = 'bg-red-100 text-red-900 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full';
+        nightHud.classList.remove('hidden');
+        dayBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 transition';
+        nightBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-red-700 text-white shadow-xs transition';
+
+        if (farm3D.initialized) {
+          farm3D.scene.background = new THREE.Color(0x04130a);
+          farm3D.scene.fog = new THREE.FogExp2(0x04130a, 0.026);
+          farm3D.hemiLight.color.setHex(0x14532d);
+          farm3D.hemiLight.intensity = 0.45;
+          farm3D.ambientLight.color.setHex(0x14532d);
+          farm3D.ambientLight.intensity = 0.4;
+          farm3D.sunLight.color.setHex(0x4ade80);
+          farm3D.sunLight.intensity = 0.45;
+          if (farm3D.sunMoonMesh) farm3D.sunMoonMesh.material.color.setHex(0xe2e8f0);
+          if (farm3D.irBeamMesh) farm3D.irBeamMesh.visible = true;
+          if (farm3D.sirenRingMesh) farm3D.sirenRingMesh.visible = true;
+          if (farm3D.monkeyIntruderGroup) farm3D.monkeyIntruderGroup.visible = true;
+          if (farm3D.fireflies) farm3D.fireflies.visible = true;
+          farm3D.birds.forEach(b => { b.visible = false; });
+          farm3D.butterflies.forEach(bf => { bf.visible = false; });
+        }
+      } else {
+        badge.textContent = 'Mode: Live Golden Day & Crop Canopy';
+        badge.className = 'bg-amber-100 text-amber-950 text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full';
+        nightHud.classList.add('hidden');
+        dayBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-[#15803d] text-white shadow-xs transition';
+        nightBtn.className = 'px-3 py-2 rounded-xl text-xs font-bold bg-slate-900 hover:bg-slate-800 text-emerald-300 border border-emerald-500/40 shadow-xs transition';
+
+        if (farm3D.initialized) {
+          farm3D.scene.background = new THREE.Color(0xbae6fd);
+          farm3D.scene.fog = new THREE.FogExp2(0xdbeafe, 0.017);
+          farm3D.hemiLight.color.setHex(0xe0f2fe);
+          farm3D.hemiLight.intensity = 0.85;
+          farm3D.ambientLight.color.setHex(0xfffbeb);
+          farm3D.ambientLight.intensity = 0.35;
+          farm3D.sunLight.color.setHex(0xfff7ed);
+          farm3D.sunLight.intensity = 1.25;
+          if (farm3D.sunMoonMesh) farm3D.sunMoonMesh.material.color.setHex(0xfef08a);
+          if (farm3D.irBeamMesh) farm3D.irBeamMesh.visible = false;
+          if (farm3D.sirenRingMesh) farm3D.sirenRingMesh.visible = false;
+          if (farm3D.monkeyIntruderGroup) farm3D.monkeyIntruderGroup.visible = false;
+          if (farm3D.fireflies) farm3D.fireflies.visible = false;
+          farm3D.birds.forEach(b => { b.visible = true; });
+          farm3D.butterflies.forEach(bf => { bf.visible = true; });
+          if (farm3D.sirenBeaconMat) farm3D.sirenBeaconMat.emissiveIntensity = 0.4;
+        }
+      }
+    }
+
+    function resetFarm3DCamera() {
+      farm3D.theta = 0.62;
+      farm3D.phi = 1.08;
+      farm3D.radius = 14.5;
+      updateFarm3DCameraPosition();
+    }
+
+    function toggleFarm3DAutoRotate() {
+      farm3D.autoRotate = !farm3D.autoRotate;
+    }
+
+    // 11. INITIAL BOOTSTRAP
+    window.addEventListener('load', () => {
       syncAllUIForAuth();
       renderMarketplace();
       renderBasket();
